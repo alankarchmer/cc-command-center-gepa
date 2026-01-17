@@ -1,0 +1,146 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "trades": [
+    {
+      "date": "2025-12-15",
+      "ticker": "JNJ",
+      "action": "TRIM",
+      "shares": 500,
+      "price": 158.50,
+      "proceeds_usd": 79250,
+      "reason": "MCF yield compressed below 8% on price appreciation",
+      "rule_triggered": "valuation_stop",
+      "notes": "Reduced position from 4.2% to 3.5%"
+    },
+    {
+      "date": "2025-11-20",
+      "ticker": "9984.T",
+      "action": "BUY",
+      "shares": 25000,
+      "price": 7800,
+      "cost_usd": 1300000,
+      "reason": "Added on weakness, MCF yield expanded to 10%+",
+      "rule_triggered": null,
+      "notes": "Increased position from 5.5% to 6.2%"
+    },
+    {
+      "date": "2025-11-05",
+      "ticker": "ORAN",
+      "action": "BUY",
+      "shares": 500000,
+      "price": 10.20,
+      "cost_usd": 5508000,
+      "reason": "Initial position, new thesis on fiber CapEx normalization",
+      "rule_triggered": null,
+      "notes": "Small position due to CapEx clarity concerns"
+    },
+    {
+      "date": "2025-10-20",
+      "ticker": "ITC.NS",
+      "action": "BUY",
+      "shares": 1100000,
+      "price": 465.00,
+      "cost_usd": 6082143,
+      "reason": "Initial position, EM consumer staples with high MCF yield",
+      "rule_triggered": null,
+      "notes": "INR weakness created attractive entry"
+    },
+    {
+      "date": "2025-09-15",
+      "ticker": "BASF.DE",
+      "action": "BUY",
+      "shares": 180000,
+      "price": 42.50,
+      "cost_usd": 8262000,
+      "reason": "Cyclical trough entry, clear CapEx visibility",
+      "rule_triggered": null,
+      "notes": "European energy crisis creating buying opportunity"
+    },
+    {
+      "date": "2025-08-10",
+      "ticker": "9984.T",
+      "action": "BUY",
+      "shares": 183000,
+      "price": 7200.00,
+      "cost_usd": 8784000,
+      "reason": "Initial position, discount to NAV with ARM optionality",
+      "rule_triggered": null,
+      "notes": "Position sized for medium CapEx clarity"
+    },
+    {
+      "date": "2025-07-22",
+      "ticker": "HSBC",
+      "action": "BUY",
+      "shares": 215400,
+      "price": 42.80,
+      "cost_usd": 9219120,
+      "reason": "Asia bank at attractive MCF yield, rate tailwind",
+      "rule_triggered": null,
+      "notes": "Initial position"
+    },
+    {
+      "date": "2025-06-15",
+      "ticker": "7203.T",
+      "action": "BUY",
+      "shares": 500000,
+      "price": 2150.00,
+      "cost_usd": 7166667,
+      "reason": "Japan value play, TSE reform catalyst",
+      "rule_triggered": null,
+      "notes": "Core position in Japan theme"
+    },
+    {
+      "date": "2025-05-05",
+      "ticker": "MO",
+      "action": "BUY",
+      "shares": 217300,
+      "price": 45.20,
+      "cost_usd": 9821960,
+      "reason": "US tobacco, regulatory moat, high MCF yield",
+      "rule_triggered": null,
+      "notes": "Paired with BTI for tobacco exposure"
+    },
+    {
+      "date": "2025-04-20",
+      "ticker": "NESN.SW",
+      "action": "BUY",
+      "shares": 95000,
+      "price": 95.50,
+      "cost_usd": 10080556,
+      "reason": "Defensive staples with stable MCF",
+      "rule_triggered": null,
+      "notes": "Core defensive holding"
+    },
+    {
+      "date": "2025-03-10",
+      "ticker": "BTI",
+      "action": "BUY",
+      "shares": 442800,
+      "price": 28.50,
+      "cost_usd": 12619800,
+      "reason": "High MCF yield tobacco, cash cow business",
+      "rule_triggered": null,
+      "notes": "Core value position"
+    },
+    {
+      "date": "2025-02-15",
+      "ticker": "JNJ",
+      "action": "BUY",
+      "shares": 56200,
+      "price": 148.00,
+      "cost_usd": 8317600,
+      "reason": "Healthcare staple, diversified cash flows",
+      "rule_triggered": null,
+      "notes": "Initial position"
+    }
+  ],
+  "summary": {
+    "total_trades_ytd": 2,
+    "total_trades_2025": 12,
+    "buys": 11,
+    "sells": 0,
+    "trims": 1,
+    "rule_triggered_trades": 1
+  }
+}

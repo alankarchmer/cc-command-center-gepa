@@ -1,0 +1,73 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "_methodology": "Daily factor returns based on proxy ETF returns",
+  "daily_factor_returns": [
+    {"date": "2026-01-17", "market": 0.0085, "rates": -0.0035, "dollar": 0.0015, "volatility": -0.052},
+    {"date": "2026-01-16", "market": -0.0045, "rates": 0.0020, "dollar": 0.0008, "volatility": 0.035},
+    {"date": "2026-01-15", "market": 0.0012, "rates": -0.0005, "dollar": 0.0003, "volatility": -0.008},
+    {"date": "2026-01-14", "market": 0.0035, "rates": -0.0018, "dollar": 0.0012, "volatility": -0.025},
+    {"date": "2026-01-13", "market": 0.0028, "rates": -0.0012, "dollar": 0.0005, "volatility": -0.018},
+    {"date": "2026-01-10", "market": -0.0062, "rates": 0.0045, "dollar": -0.0008, "volatility": 0.085},
+    {"date": "2026-01-09", "market": 0.0048, "rates": -0.0025, "dollar": 0.0010, "volatility": -0.042},
+    {"date": "2026-01-08", "market": 0.0015, "rates": -0.0008, "dollar": 0.0002, "volatility": -0.012},
+    {"date": "2026-01-07", "market": -0.0022, "rates": 0.0015, "dollar": 0.0005, "volatility": 0.028},
+    {"date": "2026-01-06", "market": 0.0055, "rates": -0.0032, "dollar": 0.0018, "volatility": -0.055},
+    {"date": "2026-01-03", "market": 0.0032, "rates": -0.0015, "dollar": 0.0008, "volatility": -0.022},
+    {"date": "2026-01-02", "market": 0.0018, "rates": -0.0008, "dollar": 0.0005, "volatility": -0.015},
+    {"date": "2025-12-31", "market": 0.0000, "rates": 0.0000, "dollar": 0.0000, "volatility": 0.000},
+    {"date": "2025-12-30", "market": -0.0012, "rates": 0.0005, "dollar": -0.0002, "volatility": 0.008},
+    {"date": "2025-12-27", "market": 0.0025, "rates": -0.0012, "dollar": 0.0005, "volatility": -0.018}
+  ],
+  "cumulative_factor_returns": {
+    "mtd": {
+      "market": 0.0230,
+      "rates": -0.0120,
+      "dollar": 0.0180,
+      "volatility": -0.185
+    },
+    "qtd": {
+      "market": 0.0230,
+      "rates": -0.0120,
+      "dollar": 0.0180,
+      "volatility": -0.185
+    },
+    "ytd": {
+      "market": 0.0230,
+      "rates": -0.0120,
+      "dollar": 0.0180,
+      "volatility": -0.185
+    },
+    "trailing_1m": {
+      "market": 0.0285,
+      "rates": -0.0145,
+      "dollar": 0.0220,
+      "volatility": -0.225
+    },
+    "trailing_3m": {
+      "market": 0.0542,
+      "rates": -0.0280,
+      "dollar": 0.0450,
+      "volatility": -0.420
+    }
+  },
+  "factor_contribution_to_portfolio": {
+    "mtd": {
+      "total_portfolio_return": 0.0215,
+      "market_contribution": 0.0205,
+      "rate_contribution": 0.0017,
+      "dollar_contribution": -0.0038,
+      "vol_contribution": 0.0009,
+      "residual": 0.0022,
+      "notes": "Portfolio slightly outperformed factor model prediction"
+    },
+    "today": {
+      "total_portfolio_return": 0.0082,
+      "market_contribution": 0.0076,
+      "rate_contribution": 0.0005,
+      "dollar_contribution": -0.0003,
+      "vol_contribution": 0.0003,
+      "residual": 0.0001
+    }
+  }
+}

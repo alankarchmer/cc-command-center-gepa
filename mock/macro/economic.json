@@ -1,0 +1,73 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "united_states": {
+    "gdp": {
+      "latest_qoq_annualized": 2.8,
+      "latest_yoy": 2.5,
+      "quarter": "Q3 2025",
+      "nowcast_q4": 2.2
+    },
+    "inflation": {
+      "cpi_yoy": 2.8,
+      "cpi_mom": 0.2,
+      "core_cpi_yoy": 3.2,
+      "core_cpi_mom": 0.25,
+      "pce_yoy": 2.5,
+      "core_pce_yoy": 2.8,
+      "latest_month": "December 2025"
+    },
+    "employment": {
+      "unemployment_rate": 4.1,
+      "nfp_latest": 180000,
+      "nfp_3m_avg": 165000,
+      "wage_growth_yoy": 4.0,
+      "jolts_openings_millions": 7.8,
+      "latest_month": "December 2025"
+    },
+    "consumer": {
+      "retail_sales_mom": 0.4,
+      "consumer_confidence": 108.5,
+      "personal_savings_rate": 4.8
+    },
+    "housing": {
+      "existing_home_sales_saar_millions": 4.2,
+      "case_shiller_yoy": 4.5,
+      "mortgage_rate_30y": 6.85
+    }
+  },
+  "global": {
+    "eurozone": {
+      "gdp_yoy": 0.8,
+      "cpi_yoy": 2.4,
+      "unemployment": 6.5,
+      "pmi_composite": 49.5
+    },
+    "china": {
+      "gdp_yoy": 4.8,
+      "cpi_yoy": 0.5,
+      "pmi_manufacturing": 50.2,
+      "retail_sales_yoy": 4.2
+    },
+    "japan": {
+      "gdp_yoy": 1.2,
+      "cpi_yoy": 2.8,
+      "unemployment": 2.5,
+      "boj_rate": 0.25
+    }
+  },
+  "leading_indicators": {
+    "us_lei_mom": -0.2,
+    "us_lei_6m_change": -1.5,
+    "ism_manufacturing": 49.8,
+    "ism_services": 53.2,
+    "yield_curve_signal": "neutral"
+  },
+  "regime_assessment": {
+    "economic_cycle": "late_expansion",
+    "recession_probability_12m": 0.25,
+    "growth_momentum": "decelerating",
+    "inflation_trend": "moderating",
+    "notes": "US economy showing resilience but growth decelerating. Inflation trending toward target but sticky in services. Labor market cooling gradually. Manufacturing weak, services strong."
+  }
+}

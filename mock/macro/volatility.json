@@ -1,0 +1,51 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "equity_volatility": {
+    "vix": 15.80,
+    "vix_change": -0.87,
+    "vix_change_pct": -5.2,
+    "vix_1y_percentile": 25,
+    "vix_5y_percentile": 35,
+    "vix_10d_avg": 16.50,
+    "vix_30d_avg": 17.20,
+    "vvix": 85.20,
+    "vix9d": 14.50,
+    "vix3m": 17.80
+  },
+  "term_structure": {
+    "shape": "contango",
+    "vix_vix3m_ratio": 0.89,
+    "notes": "Normal contango term structure indicates low near-term stress"
+  },
+  "rate_volatility": {
+    "move": 98.50,
+    "move_1y_percentile": 45,
+    "move_change": -2.30,
+    "notes": "Rate volatility moderate, below 2023 highs"
+  },
+  "fx_volatility": {
+    "eurusd_1m_iv": 7.80,
+    "usdjpy_1m_iv": 10.50,
+    "gbpusd_1m_iv": 8.20,
+    "em_fx_vol_index": 9.50
+  },
+  "history": [
+    {"date": "2026-01-17", "vix": 15.80, "move": 98.50, "vvix": 85.20},
+    {"date": "2026-01-16", "vix": 16.67, "move": 100.80, "vvix": 88.50},
+    {"date": "2026-01-15", "vix": 16.15, "move": 99.20, "vvix": 86.80},
+    {"date": "2026-01-14", "vix": 15.95, "move": 98.80, "vvix": 85.50},
+    {"date": "2026-01-13", "vix": 16.25, "move": 99.50, "vvix": 87.20},
+    {"date": "2026-01-10", "vix": 18.20, "move": 105.20, "vvix": 92.50},
+    {"date": "2026-01-09", "vix": 16.85, "move": 101.50, "vvix": 89.20},
+    {"date": "2026-01-08", "vix": 16.45, "move": 100.20, "vvix": 87.80},
+    {"date": "2026-01-07", "vix": 16.90, "move": 102.50, "vvix": 90.50},
+    {"date": "2026-01-06", "vix": 15.50, "move": 97.80, "vvix": 84.20}
+  ],
+  "regime_assessment": {
+    "equity_vol_regime": "low_vol",
+    "rate_vol_regime": "normal",
+    "overall_risk_regime": "risk_on",
+    "notes": "VIX below 16 and in 25th percentile suggests complacency. Term structure in normal contango. Environment favorable for carry trades and risk assets."
+  }
+}

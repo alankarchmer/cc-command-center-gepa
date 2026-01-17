@@ -1,0 +1,2 @@
+# No external dependencies - uses Python stdlib only
+# json, pathlib, datetime, argparse are all built-in

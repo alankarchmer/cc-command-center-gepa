@@ -1,0 +1,49 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "spreads": {
+    "us_hy_oas": 325,
+    "us_ig_oas": 95,
+    "us_hy_bb": 185,
+    "us_hy_ccc": 850,
+    "em_corporate": 285,
+    "em_sovereign": 245
+  },
+  "spread_percentiles": {
+    "us_hy_oas_1y_pct": 35,
+    "us_hy_oas_5y_pct": 42,
+    "us_ig_oas_1y_pct": 40,
+    "us_ig_oas_5y_pct": 45
+  },
+  "spread_changes": {
+    "us_hy_oas_1d": -5,
+    "us_hy_oas_1w": -12,
+    "us_hy_oas_1m": -25,
+    "us_ig_oas_1d": -2,
+    "us_ig_oas_1w": -5,
+    "us_ig_oas_1m": -10
+  },
+  "default_rates": {
+    "us_hy_trailing_12m": 2.80,
+    "us_hy_forecast_12m": 3.20,
+    "leveraged_loan_default": 3.50
+  },
+  "history": [
+    {"date": "2026-01-17", "us_hy_oas": 325, "us_ig_oas": 95},
+    {"date": "2026-01-16", "us_hy_oas": 330, "us_ig_oas": 97},
+    {"date": "2026-01-15", "us_hy_oas": 328, "us_ig_oas": 96},
+    {"date": "2026-01-14", "us_hy_oas": 332, "us_ig_oas": 98},
+    {"date": "2026-01-13", "us_hy_oas": 335, "us_ig_oas": 99},
+    {"date": "2026-01-10", "us_hy_oas": 345, "us_ig_oas": 102},
+    {"date": "2026-01-09", "us_hy_oas": 340, "us_ig_oas": 100},
+    {"date": "2026-01-08", "us_hy_oas": 338, "us_ig_oas": 99},
+    {"date": "2026-01-07", "us_hy_oas": 342, "us_ig_oas": 101},
+    {"date": "2026-01-06", "us_hy_oas": 337, "us_ig_oas": 100}
+  ],
+  "regime_assessment": {
+    "credit_regime": "benign",
+    "spread_trend": "tightening",
+    "default_cycle": "mid_cycle",
+    "notes": "Credit spreads tight by historical standards. HY OAS at 325bp is below long-term average of ~400bp. No stress signals but valuations rich. Default rates elevated but contained."
+  }
+}

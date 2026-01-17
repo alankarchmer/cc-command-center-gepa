@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "BTI",
+  "name": "British American Tobacco",
+  "currency": "USD",
+  "exchange": "NYSE",
+  "history": [
+    {"date": "2026-01-17", "open": 32.45, "high": 32.68, "low": 31.95, "close": 32.15, "volume": 8500000, "adj_close": 32.15},
+    {"date": "2026-01-16", "open": 32.20, "high": 32.55, "low": 32.08, "close": 32.45, "volume": 7800000, "adj_close": 32.45},
+    {"date": "2026-01-15", "open": 32.35, "high": 32.48, "low": 32.05, "close": 32.20, "volume": 8200000, "adj_close": 32.20},
+    {"date": "2026-01-14", "open": 32.10, "high": 32.45, "low": 32.02, "close": 32.35, "volume": 7500000, "adj_close": 32.35},
+    {"date": "2026-01-13", "open": 31.95, "high": 32.18, "low": 31.85, "close": 32.10, "volume": 8800000, "adj_close": 32.10},
+    {"date": "2026-01-10", "open": 32.25, "high": 32.35, "low": 31.82, "close": 31.95, "volume": 9500000, "adj_close": 31.95},
+    {"date": "2026-01-09", "open": 31.85, "high": 32.38, "low": 31.78, "close": 32.25, "volume": 8200000, "adj_close": 32.25},
+    {"date": "2026-01-08", "open": 31.70, "high": 31.95, "low": 31.62, "close": 31.85, "volume": 7800000, "adj_close": 31.85},
+    {"date": "2026-01-07", "open": 31.82, "high": 31.90, "low": 31.55, "close": 31.70, "volume": 8500000, "adj_close": 31.70},
+    {"date": "2026-01-06", "open": 31.45, "high": 31.88, "low": 31.40, "close": 31.82, "volume": 9200000, "adj_close": 31.82},
+    {"date": "2026-01-03", "open": 31.25, "high": 31.55, "low": 31.18, "close": 31.45, "volume": 7200000, "adj_close": 31.45},
+    {"date": "2026-01-02", "open": 31.10, "high": 31.32, "low": 31.02, "close": 31.25, "volume": 6500000, "adj_close": 31.25},
+    {"date": "2025-12-31", "open": 31.15, "high": 31.22, "low": 31.00, "close": 31.10, "volume": 5200000, "adj_close": 31.10},
+    {"date": "2025-12-30", "open": 31.25, "high": 31.35, "low": 31.08, "close": 31.15, "volume": 6800000, "adj_close": 31.15},
+    {"date": "2025-12-27", "open": 31.05, "high": 31.32, "low": 30.98, "close": 31.25, "volume": 7200000, "adj_close": 31.25},
+    {"date": "2025-12-26", "open": 30.88, "high": 31.12, "low": 30.82, "close": 31.05, "volume": 5800000, "adj_close": 31.05},
+    {"date": "2025-12-24", "open": 30.75, "high": 30.95, "low": 30.68, "close": 30.88, "volume": 4500000, "adj_close": 30.88},
+    {"date": "2025-12-23", "open": 30.95, "high": 31.02, "low": 30.65, "close": 30.75, "volume": 7800000, "adj_close": 30.75},
+    {"date": "2025-12-20", "open": 30.65, "high": 31.05, "low": 30.58, "close": 30.95, "volume": 8500000, "adj_close": 30.95},
+    {"date": "2025-12-19", "open": 30.85, "high": 30.92, "low": 30.55, "close": 30.65, "volume": 8200000, "adj_close": 30.65}
+  ],
+  "statistics": {
+    "period_return_pct": 4.89,
+    "volatility_20d": 0.0098,
+    "avg_volume_20d": 7475000,
+    "high_20d": 32.68,
+    "low_20d": 30.55
+  }
+}

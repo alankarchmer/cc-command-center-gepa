@@ -1,0 +1,56 @@
+{
+  "mcpServers": {
+
+    "alpha-vantage": {
+      "type": "http",
+      "url": "https://mcp.alphavantage.co/mcp?apikey=${ALPHA_VANTAGE_KEY}",
+      "description": "Real-time quotes, historical data, technical indicators, earnings calendar"
+    },
+
+    "sec-edgar": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "SEC_EDGAR_USER_AGENT=${SEC_EDGAR_USER_AGENT}",
+        "stefanoamorelli/sec-edgar-mcp:latest"
+      ],
+      "description": "10-K/10-Q content, XBRL parsing, insider transactions"
+    },
+
+    "yahoo-finance": {
+      "command": "uvx",
+      "args": ["mcp-yahoo-finance"],
+      "description": "Stock prices, options, news, financial statements"
+    },
+
+    "postgres-portfolio": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URI}"],
+      "description": "Internal portfolio database, positions, trades"
+    },
+
+    "google-sheets": {
+      "command": "npx",
+      "args": ["-y", "mcp-google-sheets"],
+      "env": {
+        "GOOGLE_CREDENTIALS": "${GOOGLE_CREDENTIALS}"
+      },
+      "description": "Portfolio tracking spreadsheets"
+    },
+
+    "financial-news": {
+      "command": "npx",
+      "args": ["-y", "@mbelinky/x-mcp-server"],
+      "env": {
+        "X_API_KEY": "${X_API_KEY}"
+      },
+      "description": "Financial Twitter monitoring"
+    },
+
+    "fred": {
+      "command": "uvx",
+      "args": ["fred-mcp", "--api-key", "${FRED_API_KEY}"],
+      "description": "Federal Reserve economic data for macro analysis"
+    }
+  }
+}

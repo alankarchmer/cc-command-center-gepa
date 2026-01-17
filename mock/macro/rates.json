@@ -1,0 +1,57 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "_source": "Mock FRED data",
+  "current": {
+    "fed_funds_rate": 4.25,
+    "fed_funds_target_upper": 4.50,
+    "fed_funds_target_lower": 4.25,
+    "us_10y": 4.45,
+    "us_2y": 4.15,
+    "us_3m": 4.35,
+    "us_30y": 4.62,
+    "us_5y": 4.28,
+    "real_10y_tips": 2.05,
+    "breakeven_10y": 2.40
+  },
+  "spreads": {
+    "us_2s10s": 0.30,
+    "us_3m10y": 0.10,
+    "us_5s30s": 0.34,
+    "ted_spread": 0.18
+  },
+  "international": {
+    "germany_10y": 2.45,
+    "uk_10y": 4.28,
+    "japan_10y": 1.05,
+    "us_germany_spread": 2.00,
+    "us_japan_spread": 3.40
+  },
+  "history": [
+    {"date": "2026-01-17", "fed_funds": 4.25, "us_10y": 4.45, "us_2y": 4.15, "us_2s10s": 0.30},
+    {"date": "2026-01-16", "fed_funds": 4.25, "us_10y": 4.48, "us_2y": 4.18, "us_2s10s": 0.30},
+    {"date": "2026-01-15", "fed_funds": 4.25, "us_10y": 4.46, "us_2y": 4.16, "us_2s10s": 0.30},
+    {"date": "2026-01-14", "fed_funds": 4.25, "us_10y": 4.44, "us_2y": 4.14, "us_2s10s": 0.30},
+    {"date": "2026-01-13", "fed_funds": 4.25, "us_10y": 4.42, "us_2y": 4.12, "us_2s10s": 0.30},
+    {"date": "2026-01-10", "fed_funds": 4.25, "us_10y": 4.52, "us_2y": 4.20, "us_2s10s": 0.32},
+    {"date": "2026-01-09", "fed_funds": 4.25, "us_10y": 4.48, "us_2y": 4.18, "us_2s10s": 0.30},
+    {"date": "2026-01-08", "fed_funds": 4.25, "us_10y": 4.45, "us_2y": 4.16, "us_2s10s": 0.29},
+    {"date": "2026-01-07", "fed_funds": 4.25, "us_10y": 4.47, "us_2y": 4.17, "us_2s10s": 0.30},
+    {"date": "2026-01-06", "fed_funds": 4.25, "us_10y": 4.42, "us_2y": 4.14, "us_2s10s": 0.28}
+  ],
+  "fed_expectations": {
+    "next_meeting": "2026-01-29",
+    "expected_action": "Hold",
+    "probability_cut_25bp": 0.15,
+    "probability_hold": 0.82,
+    "probability_hike_25bp": 0.03,
+    "terminal_rate_implied": 4.00,
+    "cuts_priced_2026": 1.5
+  },
+  "regime_assessment": {
+    "yield_curve": "mildly_positive",
+    "real_rates": "restrictive",
+    "policy_stance": "restrictive",
+    "notes": "Yield curve has uninverted, suggesting recession risk has declined. Real rates remain restrictive at 2%+. Fed on hold, markets pricing gradual cuts."
+  }
+}

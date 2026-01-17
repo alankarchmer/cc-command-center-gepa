@@ -1,0 +1,157 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "_calculation_period": "90 trading days",
+  "_methodology": "Pairwise Pearson correlation on daily returns",
+  "correlation_matrix": {
+    "7203.T": {
+      "7203.T": 1.00,
+      "NESN.SW": 0.20,
+      "BTI": 0.15,
+      "HSBC": 0.35,
+      "MO": 0.12,
+      "JNJ": 0.18,
+      "9984.T": 0.55,
+      "BASF.DE": 0.42,
+      "ITC.NS": 0.28,
+      "ORAN": 0.22
+    },
+    "NESN.SW": {
+      "7203.T": 0.20,
+      "NESN.SW": 1.00,
+      "BTI": 0.45,
+      "HSBC": 0.25,
+      "MO": 0.40,
+      "JNJ": 0.52,
+      "9984.T": 0.08,
+      "BASF.DE": 0.35,
+      "ITC.NS": 0.32,
+      "ORAN": 0.38
+    },
+    "BTI": {
+      "7203.T": 0.15,
+      "NESN.SW": 0.45,
+      "BTI": 1.00,
+      "HSBC": 0.22,
+      "MO": 0.72,
+      "JNJ": 0.35,
+      "9984.T": 0.05,
+      "BASF.DE": 0.18,
+      "ITC.NS": 0.48,
+      "ORAN": 0.28
+    },
+    "HSBC": {
+      "7203.T": 0.35,
+      "NESN.SW": 0.25,
+      "BTI": 0.22,
+      "HSBC": 1.00,
+      "MO": 0.18,
+      "JNJ": 0.30,
+      "9984.T": 0.42,
+      "BASF.DE": 0.45,
+      "ITC.NS": 0.35,
+      "ORAN": 0.32
+    },
+    "MO": {
+      "7203.T": 0.12,
+      "NESN.SW": 0.40,
+      "BTI": 0.72,
+      "HSBC": 0.18,
+      "MO": 1.00,
+      "JNJ": 0.38,
+      "9984.T": 0.02,
+      "BASF.DE": 0.15,
+      "ITC.NS": 0.42,
+      "ORAN": 0.25
+    },
+    "JNJ": {
+      "7203.T": 0.18,
+      "NESN.SW": 0.52,
+      "BTI": 0.35,
+      "HSBC": 0.30,
+      "MO": 0.38,
+      "JNJ": 1.00,
+      "9984.T": 0.15,
+      "BASF.DE": 0.28,
+      "ITC.NS": 0.25,
+      "ORAN": 0.32
+    },
+    "9984.T": {
+      "7203.T": 0.55,
+      "NESN.SW": 0.08,
+      "BTI": 0.05,
+      "HSBC": 0.42,
+      "MO": 0.02,
+      "JNJ": 0.15,
+      "9984.T": 1.00,
+      "BASF.DE": 0.35,
+      "ITC.NS": 0.18,
+      "ORAN": 0.12
+    },
+    "BASF.DE": {
+      "7203.T": 0.42,
+      "NESN.SW": 0.35,
+      "BTI": 0.18,
+      "HSBC": 0.45,
+      "MO": 0.15,
+      "JNJ": 0.28,
+      "9984.T": 0.35,
+      "BASF.DE": 1.00,
+      "ITC.NS": 0.30,
+      "ORAN": 0.40
+    },
+    "ITC.NS": {
+      "7203.T": 0.28,
+      "NESN.SW": 0.32,
+      "BTI": 0.48,
+      "HSBC": 0.35,
+      "MO": 0.42,
+      "JNJ": 0.25,
+      "9984.T": 0.18,
+      "BASF.DE": 0.30,
+      "ITC.NS": 1.00,
+      "ORAN": 0.28
+    },
+    "ORAN": {
+      "7203.T": 0.22,
+      "NESN.SW": 0.38,
+      "BTI": 0.28,
+      "HSBC": 0.32,
+      "MO": 0.25,
+      "JNJ": 0.32,
+      "9984.T": 0.12,
+      "BASF.DE": 0.40,
+      "ITC.NS": 0.28,
+      "ORAN": 1.00
+    }
+  },
+  "correlation_clusters": {
+    "tobacco_cluster": {
+      "tickers": ["BTI", "MO", "ITC.NS"],
+      "avg_pairwise_correlation": 0.54,
+      "combined_weight_pct": 12.1,
+      "status": "within_limit",
+      "max_allowed_pct": 30
+    },
+    "japan_cluster": {
+      "tickers": ["7203.T", "9984.T"],
+      "avg_pairwise_correlation": 0.55,
+      "combined_weight_pct": 11.6,
+      "status": "within_limit",
+      "max_allowed_pct": 30
+    },
+    "european_defensive_cluster": {
+      "tickers": ["NESN.SW", "ORAN", "BASF.DE"],
+      "avg_pairwise_correlation": 0.38,
+      "combined_weight_pct": 9.5,
+      "status": "within_limit",
+      "max_allowed_pct": 30
+    }
+  },
+  "portfolio_diversification_metrics": {
+    "average_pairwise_correlation": 0.29,
+    "effective_number_of_bets": 7.2,
+    "concentration_ratio_top3": 0.47,
+    "herfindahl_index": 0.12
+  }
+}

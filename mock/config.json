@@ -1,0 +1,64 @@
+{
+  "_mock": true,
+  "mock_version": "1.0.0",
+  "created_date": "2026-01-17",
+  "as_of_date": "2026-01-17",
+  "simulation_description": "Mock portfolio for Polaris Capital MCF strategy testing",
+  "data_sources": {
+    "market_data": "Synthetic based on real tickers as of Jan 2026",
+    "fundamentals": "Based on actual company reports with synthetic adjustments",
+    "macro_data": "Realistic macro environment for Jan 2026"
+  },
+  "portfolio_summary": {
+    "total_positions": 10,
+    "portfolio_nav_usd": 25850000,
+    "cash_pct": 38.5,
+    "invested_pct": 61.5,
+    "currency": "USD",
+    "weighted_avg_mcf_yield": 9.7,
+    "geographic_allocation": {
+      "developed_intl": 51.5,
+      "united_states": 7.6,
+      "emerging_markets": 2.5
+    },
+    "sector_allocation": {
+      "consumer_staples": 16.3,
+      "financials": 10.6,
+      "industrials": 8.0,
+      "healthcare": 3.5,
+      "telecom": 2.1
+    }
+  },
+  "test_scenarios": {
+    "position_size_breach": {
+      "ticker": "9984.T",
+      "current_size": 6.8,
+      "threshold": 7.0,
+      "description": "Approaching rebalancing threshold (6.8% < 7.0%, no alert)"
+    },
+    "mcf_yield_warning": {
+      "ticker": "JNJ",
+      "current_mcf_yield": 7.2,
+      "threshold": 8.0,
+      "description": "Below minimum MCF yield threshold"
+    },
+    "near_max_position": {
+      "ticker": "BTI",
+      "current_size": 5.5,
+      "max_at_cost": 5.0,
+      "description": "Approaching max position limit"
+    }
+  },
+  "tickers": [
+    "7203.T",
+    "NESN.SW",
+    "BTI",
+    "HSBC",
+    "MO",
+    "JNJ",
+    "9984.T",
+    "BASF.DE",
+    "ITC.NS",
+    "ORAN"
+  ]
+}

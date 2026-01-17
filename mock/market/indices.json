@@ -1,0 +1,105 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "_last_update": "2026-01-17T16:00:00Z",
+  "indices": {
+    "SPY": {
+      "ticker": "SPY",
+      "name": "SPDR S&P 500 ETF Trust",
+      "price": 485.20,
+      "change": 4.12,
+      "change_pct": 0.85,
+      "ytd_return_pct": 2.3,
+      "fifty_two_week_high": 498.50,
+      "fifty_two_week_low": 412.80,
+      "description": "Market beta proxy"
+    },
+    "TLT": {
+      "ticker": "TLT",
+      "name": "iShares 20+ Year Treasury Bond ETF",
+      "price": 92.50,
+      "change": -0.32,
+      "change_pct": -0.35,
+      "ytd_return_pct": -1.2,
+      "fifty_two_week_high": 102.80,
+      "fifty_two_week_low": 85.20,
+      "description": "Rate sensitivity proxy"
+    },
+    "DXY": {
+      "ticker": "DXY",
+      "name": "US Dollar Index",
+      "price": 108.45,
+      "change": 0.16,
+      "change_pct": 0.15,
+      "ytd_return_pct": 1.8,
+      "fifty_two_week_high": 112.50,
+      "fifty_two_week_low": 98.80,
+      "description": "Dollar exposure proxy"
+    },
+    "VIX": {
+      "ticker": "VIX",
+      "name": "CBOE Volatility Index",
+      "price": 15.80,
+      "change": -0.87,
+      "change_pct": -5.2,
+      "ytd_high": 22.50,
+      "ytd_low": 12.80,
+      "percentile_1y": 25,
+      "description": "Volatility beta proxy"
+    },
+    "IEF": {
+      "ticker": "IEF",
+      "name": "iShares 7-10 Year Treasury Bond ETF",
+      "price": 98.20,
+      "change": -0.15,
+      "change_pct": -0.15,
+      "ytd_return_pct": -0.5,
+      "description": "Intermediate rate proxy"
+    },
+    "GLD": {
+      "ticker": "GLD",
+      "name": "SPDR Gold Shares",
+      "price": 242.50,
+      "change": 1.85,
+      "change_pct": 0.77,
+      "ytd_return_pct": 3.2,
+      "description": "Gold/inflation hedge proxy"
+    },
+    "EEM": {
+      "ticker": "EEM",
+      "name": "iShares MSCI Emerging Markets ETF",
+      "price": 42.80,
+      "change": 0.35,
+      "change_pct": 0.82,
+      "ytd_return_pct": 1.5,
+      "description": "EM equity proxy"
+    },
+    "EFA": {
+      "ticker": "EFA",
+      "name": "iShares MSCI EAFE ETF",
+      "price": 78.50,
+      "change": 0.42,
+      "change_pct": 0.54,
+      "ytd_return_pct": 2.1,
+      "description": "Developed intl equity proxy"
+    }
+  },
+  "factor_returns_today": {
+    "market": 0.0085,
+    "rates": -0.0035,
+    "dollar": 0.0015,
+    "volatility": -0.052
+  },
+  "factor_returns_wtd": {
+    "market": 0.0145,
+    "rates": -0.0082,
+    "dollar": 0.0048,
+    "volatility": -0.125
+  },
+  "factor_returns_mtd": {
+    "market": 0.0230,
+    "rates": -0.0120,
+    "dollar": 0.0180,
+    "volatility": -0.185
+  }
+}

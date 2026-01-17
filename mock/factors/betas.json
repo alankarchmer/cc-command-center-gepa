@@ -1,0 +1,147 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "_calculation_period": "252 trading days",
+  "_methodology": "Rolling 1-year regression against factor proxies",
+  "factor_proxies": {
+    "market": "SPY (S&P 500 ETF)",
+    "rates": "TLT (20+ Year Treasury)",
+    "dollar": "DXY (US Dollar Index)",
+    "volatility": "VIX (CBOE Volatility Index)"
+  },
+  "betas": {
+    "7203.T": {
+      "ticker": "7203.T",
+      "market_beta": 1.05,
+      "rate_beta": -0.15,
+      "dollar_beta": -0.45,
+      "vol_beta": -0.08,
+      "size_factor": "large",
+      "value_factor": 0.35,
+      "momentum_factor": 0.12,
+      "r_squared": 0.72,
+      "notes": "High dollar sensitivity due to JPY exposure"
+    },
+    "NESN.SW": {
+      "ticker": "NESN.SW",
+      "market_beta": 0.55,
+      "rate_beta": -0.20,
+      "dollar_beta": -0.25,
+      "vol_beta": -0.15,
+      "size_factor": "large",
+      "value_factor": 0.25,
+      "momentum_factor": -0.05,
+      "r_squared": 0.58,
+      "notes": "Defensive, low market beta"
+    },
+    "BTI": {
+      "ticker": "BTI",
+      "market_beta": 0.65,
+      "rate_beta": -0.25,
+      "dollar_beta": 0.10,
+      "vol_beta": -0.20,
+      "size_factor": "large",
+      "value_factor": 0.55,
+      "momentum_factor": 0.08,
+      "r_squared": 0.48,
+      "notes": "Defensive value, low correlation to market"
+    },
+    "HSBC": {
+      "ticker": "HSBC",
+      "market_beta": 1.15,
+      "rate_beta": 0.35,
+      "dollar_beta": -0.15,
+      "vol_beta": -0.05,
+      "size_factor": "large",
+      "value_factor": 0.40,
+      "momentum_factor": 0.15,
+      "r_squared": 0.68,
+      "notes": "Rate-sensitive bank, benefits from higher rates"
+    },
+    "MO": {
+      "ticker": "MO",
+      "market_beta": 0.45,
+      "rate_beta": -0.30,
+      "dollar_beta": 0.05,
+      "vol_beta": -0.25,
+      "size_factor": "large",
+      "value_factor": 0.60,
+      "momentum_factor": -0.02,
+      "r_squared": 0.42,
+      "notes": "Very defensive, bond-like characteristics"
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "market_beta": 0.70,
+      "rate_beta": -0.18,
+      "dollar_beta": 0.08,
+      "vol_beta": -0.12,
+      "size_factor": "large",
+      "value_factor": 0.15,
+      "momentum_factor": 0.10,
+      "r_squared": 0.62,
+      "notes": "Healthcare defensive with some growth characteristics"
+    },
+    "9984.T": {
+      "ticker": "9984.T",
+      "market_beta": 1.45,
+      "rate_beta": -0.35,
+      "dollar_beta": -0.30,
+      "vol_beta": 0.25,
+      "size_factor": "large",
+      "value_factor": 0.05,
+      "momentum_factor": 0.35,
+      "r_squared": 0.75,
+      "notes": "High beta, tech-adjacent due to ARM/Vision Fund"
+    },
+    "BASF.DE": {
+      "ticker": "BASF.DE",
+      "market_beta": 1.20,
+      "rate_beta": -0.10,
+      "dollar_beta": -0.20,
+      "vol_beta": -0.02,
+      "size_factor": "large",
+      "value_factor": 0.45,
+      "momentum_factor": -0.08,
+      "r_squared": 0.65,
+      "notes": "Cyclical industrial, higher beta"
+    },
+    "ITC.NS": {
+      "ticker": "ITC.NS",
+      "market_beta": 0.85,
+      "rate_beta": -0.05,
+      "dollar_beta": -0.35,
+      "vol_beta": -0.10,
+      "size_factor": "large",
+      "value_factor": 0.50,
+      "momentum_factor": 0.20,
+      "r_squared": 0.55,
+      "notes": "EM exposure, INR sensitivity"
+    },
+    "ORAN": {
+      "ticker": "ORAN",
+      "market_beta": 0.75,
+      "rate_beta": -0.22,
+      "dollar_beta": -0.18,
+      "vol_beta": -0.08,
+      "size_factor": "large",
+      "value_factor": 0.35,
+      "momentum_factor": -0.05,
+      "r_squared": 0.52,
+      "notes": "Telecom defensive, moderate rate sensitivity"
+    }
+  },
+  "portfolio_weighted_betas": {
+    "market_beta": 0.89,
+    "rate_beta": -0.14,
+    "dollar_beta": -0.21,
+    "vol_beta": -0.05,
+    "notes": "Portfolio is slightly defensive with negative dollar exposure (international tilt)"
+  },
+  "target_exposures": {
+    "market_beta": {"min": 0.7, "max": 1.0, "current": 0.89, "status": "in_range"},
+    "rate_beta": {"min": -0.3, "max": 0.1, "current": -0.14, "status": "in_range"},
+    "dollar_beta": {"min": -0.4, "max": 0.1, "current": -0.21, "status": "in_range"},
+    "vol_beta": {"min": -0.2, "max": 0.1, "current": -0.05, "status": "in_range"}
+  }
+}

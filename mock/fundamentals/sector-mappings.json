@@ -1,0 +1,220 @@
+{
+  "_mock": true,
+  "_as_of_date": "2026-01-17",
+  "mappings": {
+    "7203.T": {
+      "ticker": "7203.T",
+      "name": "Toyota Motor Corporation",
+      "gics_sector": "Industrials",
+      "gics_sector_code": "20",
+      "gics_industry_group": "Capital Goods",
+      "gics_industry_group_code": "2010",
+      "gics_industry": "Automobiles & Components",
+      "gics_industry_code": "201010",
+      "gics_sub_industry": "Automobile Manufacturers",
+      "gics_sub_industry_code": "20101010",
+      "country": "JP",
+      "region": "Asia Pacific",
+      "market_type": "Developed"
+    },
+    "NESN.SW": {
+      "ticker": "NESN.SW",
+      "name": "Nestle SA",
+      "gics_sector": "Consumer Staples",
+      "gics_sector_code": "30",
+      "gics_industry_group": "Food, Beverage & Tobacco",
+      "gics_industry_group_code": "3010",
+      "gics_industry": "Food Products",
+      "gics_industry_code": "301010",
+      "gics_sub_industry": "Packaged Foods & Meats",
+      "gics_sub_industry_code": "30101020",
+      "country": "CH",
+      "region": "Europe",
+      "market_type": "Developed"
+    },
+    "BTI": {
+      "ticker": "BTI",
+      "name": "British American Tobacco",
+      "gics_sector": "Consumer Staples",
+      "gics_sector_code": "30",
+      "gics_industry_group": "Food, Beverage & Tobacco",
+      "gics_industry_group_code": "3010",
+      "gics_industry": "Tobacco",
+      "gics_industry_code": "301020",
+      "gics_sub_industry": "Tobacco",
+      "gics_sub_industry_code": "30102010",
+      "country": "GB",
+      "region": "Europe",
+      "market_type": "Developed"
+    },
+    "HSBC": {
+      "ticker": "HSBC",
+      "name": "HSBC Holdings PLC",
+      "gics_sector": "Financials",
+      "gics_sector_code": "40",
+      "gics_industry_group": "Banks",
+      "gics_industry_group_code": "4010",
+      "gics_industry": "Banks",
+      "gics_industry_code": "401010",
+      "gics_sub_industry": "Diversified Banks",
+      "gics_sub_industry_code": "40101010",
+      "country": "GB",
+      "region": "Europe",
+      "market_type": "Developed"
+    },
+    "MO": {
+      "ticker": "MO",
+      "name": "Altria Group Inc",
+      "gics_sector": "Consumer Staples",
+      "gics_sector_code": "30",
+      "gics_industry_group": "Food, Beverage & Tobacco",
+      "gics_industry_group_code": "3010",
+      "gics_industry": "Tobacco",
+      "gics_industry_code": "301020",
+      "gics_sub_industry": "Tobacco",
+      "gics_sub_industry_code": "30102010",
+      "country": "US",
+      "region": "North America",
+      "market_type": "Developed"
+    },
+    "JNJ": {
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson",
+      "gics_sector": "Healthcare",
+      "gics_sector_code": "35",
+      "gics_industry_group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "gics_industry_group_code": "3520",
+      "gics_industry": "Pharmaceuticals",
+      "gics_industry_code": "352010",
+      "gics_sub_industry": "Pharmaceuticals",
+      "gics_sub_industry_code": "35201010",
+      "country": "US",
+      "region": "North America",
+      "market_type": "Developed"
+    },
+    "9984.T": {
+      "ticker": "9984.T",
+      "name": "SoftBank Group Corp",
+      "gics_sector": "Financials",
+      "gics_sector_code": "40",
+      "gics_industry_group": "Diversified Financials",
+      "gics_industry_group_code": "4020",
+      "gics_industry": "Diversified Financial Services",
+      "gics_industry_code": "402010",
+      "gics_sub_industry": "Multi-Sector Holdings",
+      "gics_sub_industry_code": "40201020",
+      "country": "JP",
+      "region": "Asia Pacific",
+      "market_type": "Developed"
+    },
+    "BASF.DE": {
+      "ticker": "BASF.DE",
+      "name": "BASF SE",
+      "gics_sector": "Industrials",
+      "gics_sector_code": "20",
+      "gics_industry_group": "Materials",
+      "gics_industry_group_code": "1510",
+      "gics_industry": "Chemicals",
+      "gics_industry_code": "151010",
+      "gics_sub_industry": "Diversified Chemicals",
+      "gics_sub_industry_code": "15101020",
+      "country": "DE",
+      "region": "Europe",
+      "market_type": "Developed"
+    },
+    "ITC.NS": {
+      "ticker": "ITC.NS",
+      "name": "ITC Limited",
+      "gics_sector": "Consumer Staples",
+      "gics_sector_code": "30",
+      "gics_industry_group": "Food, Beverage & Tobacco",
+      "gics_industry_group_code": "3010",
+      "gics_industry": "Tobacco",
+      "gics_industry_code": "301020",
+      "gics_sub_industry": "Tobacco",
+      "gics_sub_industry_code": "30102010",
+      "country": "IN",
+      "region": "Asia Pacific",
+      "market_type": "Emerging"
+    },
+    "ORAN": {
+      "ticker": "ORAN",
+      "name": "Orange SA",
+      "gics_sector": "Communication Services",
+      "gics_sector_code": "50",
+      "gics_industry_group": "Telecommunication Services",
+      "gics_industry_group_code": "5010",
+      "gics_industry": "Diversified Telecommunication Services",
+      "gics_industry_code": "501010",
+      "gics_sub_industry": "Integrated Telecommunication Services",
+      "gics_sub_industry_code": "50101020",
+      "country": "FR",
+      "region": "Europe",
+      "market_type": "Developed"
+    }
+  },
+  "sector_summary": {
+    "Consumer Staples": {
+      "count": 4,
+      "tickers": ["NESN.SW", "BTI", "MO", "ITC.NS"],
+      "total_weight_pct": 16.3
+    },
+    "Financials": {
+      "count": 2,
+      "tickers": ["HSBC", "9984.T"],
+      "total_weight_pct": 10.6
+    },
+    "Industrials": {
+      "count": 2,
+      "tickers": ["7203.T", "BASF.DE"],
+      "total_weight_pct": 8.0
+    },
+    "Healthcare": {
+      "count": 1,
+      "tickers": ["JNJ"],
+      "total_weight_pct": 3.5
+    },
+    "Communication Services": {
+      "count": 1,
+      "tickers": ["ORAN"],
+      "total_weight_pct": 2.1
+    }
+  },
+  "country_summary": {
+    "GB": {
+      "count": 2,
+      "tickers": ["BTI", "HSBC"],
+      "total_weight_pct": 9.3
+    },
+    "JP": {
+      "count": 2,
+      "tickers": ["7203.T", "9984.T"],
+      "total_weight_pct": 11.6
+    },
+    "US": {
+      "count": 2,
+      "tickers": ["MO", "JNJ"],
+      "total_weight_pct": 7.6
+    },
+    "CH": {
+      "count": 1,
+      "tickers": ["NESN.SW"],
+      "total_weight_pct": 4.2
+    },
+    "DE": {
+      "count": 1,
+      "tickers": ["BASF.DE"],
+      "total_weight_pct": 3.2
+    },
+    "FR": {
+      "count": 1,
+      "tickers": ["ORAN"],
+      "total_weight_pct": 2.1
+    },
+    "IN": {
+      "count": 1,
+      "tickers": ["ITC.NS"],
+      "total_weight_pct": 2.5
+    }
+  }
+}
