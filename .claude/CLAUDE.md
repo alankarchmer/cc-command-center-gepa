@@ -324,20 +324,20 @@ Decision traces are captured **automatically** in the execution path—no manual
 
 | Command | Auto-Logs | When |
 |---------|-----------|------|
-| `/research` | `ENTRY` | When position is opened |
+| `/research` | `ENTRY` | When user explicitly decides to open position |
 | `/trim` | `REBALANCE` | When position size changes |
 | `/override` | `OVERRIDE` | When rule is overridden |
-| `/classify-capex` | `CAPEX_RECLASS` | When CapEx estimate changes |
-| `/drift-check` | `THESIS_UPDATE` | When drift is detected |
+| `/classify-capex` | `CAPEX_RECLASS` | When CapEx estimate changes materially (>15% or clarity rating changes) |
+| `/drift-check` | `THESIS_UPDATE` | When drift detected (🟡/🔴) OR on scheduled periodic reviews |
 | `/regime-check` | `REGIME_SHIFT` | When regime classification changes |
 
 **Manual Commands (still available):**
 
 | Command | Purpose |
 |---------|---------|
-| `/log-entry TICKER` | Manually log entry (if not via /research) |
-| `/log-exit TICKER` | Manually log exit with evaluation |
-| `/log-rebalance TICKER` | Manually log rebalancing |
+| `/log-entry TICKER` | Manually log entry (only if entering position without using /research) |
+| `/log-exit TICKER` | **Required:** Manually log exit with outcome evaluation (not auto-logged) |
+| `/log-rebalance TICKER` | Manually log rebalancing (only if trimming without using /trim) |
 | `/query-decisions [filters]` | Search decision history |
 | `/find-precedent [situation]` | Find similar past decisions |
 | `/decision-audit TICKER` | Full decision timeline for position |

@@ -37,13 +37,18 @@ For each position, check against all sell discipline rules:
 
 #### Hard Rules (Report as CRITICAL)
 
-| Rule | Trigger | Check |
-|------|---------|-------|
-| S1: MCF Yield Floor | MCF Yield < 6% | From health_check.py MCF yields |
-| S2: MCF Yield Extreme | MCF Yield < 5% | From health_check.py MCF yields |
-| S3: MCF Deterioration | 2 consecutive quarters declining | From mcf_tracker.py check |
-| S4: Position Concentration | Position > 7% | From health_check.py position sizes |
-| S5: Thesis Broken | CapEx Clarity = LOW | From position files |
+| Rule | Trigger | Required Action | Check |
+|------|---------|-----------------|-------|
+| S1: MCF Yield Floor | MCF Yield < 6% | MANDATORY REVIEW within 48 hours | From health_check.py MCF yields |
+| S2: MCF Yield Critical | MCF Yield < 5% | ADD TO "MUST TRIM" LIST - immediate action | From health_check.py MCF yields |
+| S3: MCF Deterioration | 2 consecutive quarters declining | HALVE POSITION | From mcf_tracker.py check |
+| S4: Position Concentration | Position > 7% | TRIM TO 5% | From health_check.py position sizes |
+| S5: Thesis Broken | CapEx Clarity = LOW | Position size limit 0.75x standard | From position files |
+
+**Rule Severity:**
+- **S1 (6% floor):** Warning level - requires review and decision within 48 hours
+- **S2 (5% floor):** Critical level - position must be trimmed or explicit override documented
+- Both track yield compression from entry, indicating you're now paying for growth you said you wouldn't pay for
 
 #### Soft Rules (Report as WARNING)
 
@@ -68,7 +73,7 @@ Output the following format:
 - **Days in Violation:** X
 - **Required Action:** [specific action]
 - **Deadline:** [date]
-- **Execute:** `/enforce-sell [ticker]` or `/override [ticker] "[rationale]"`
+- **Execute:** `/trim [ticker] [percent]` or `/override [ticker] "[rationale]"`
 
 [Repeat for each violation]
 
@@ -125,7 +130,7 @@ If any HARD RULE violations exist, output a clear action list:
 ```markdown
 ## Required Actions
 
-1. **[TICKER]**: [Rule violated] - Execute `/enforce-sell [TICKER]` or `/override [TICKER] "[rationale]"` by [deadline]
+1. **[TICKER]**: [Rule violated] - Execute `/trim [TICKER] [percent]` or `/override [TICKER] "[rationale]"` by [deadline]
 2. [Repeat for each violation]
 
 **Warning:** Inaction is tracked and will affect accountability metrics.

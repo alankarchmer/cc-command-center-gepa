@@ -462,6 +462,8 @@ Most commands auto-log decision traces when significant actions occur:
 | Reclassifying CapEx | `/classify-capex` | CAPEX_RECLASS |
 | Regime changes | `/regime-check` | REGIME_SHIFT |
 
+**Note:** Exiting positions requires manual logging via `/log-exit TICKER` - this is intentional because exits need post-hoc evaluation and outcome analysis that can't be fully automated at the moment of sale.
+
 ### Finding Precedents Before Decisions
 
 Before making major decisions, search for similar past decisions:

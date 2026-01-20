@@ -47,7 +47,7 @@ This system uses two types of Claude Code capabilities.
 
 ### Slash Commands (Explicit)
 
-**Slash commands require explicit invocation** with `/command`. The system includes 31 commands organized by function:
+**Slash commands require explicit invocation** with `/command`. The system includes 37 commands organized by function:
 
 #### Daily Operations
 | Command | Description |

@@ -146,7 +146,14 @@ Output an alert:
 
 ### Step 9: Auto-Log CAPEX_RECLASS Decision Trace
 
-**AUTOMATIC (when classification changes):** If Maintenance CapEx estimate or CapEx Clarity changed materially, create a CAPEX_RECLASS decision trace:
+**AUTOMATIC (when classification changes):** If Maintenance CapEx estimate or CapEx Clarity changed **materially**, create a CAPEX_RECLASS decision trace.
+
+**Material Change Definition:**
+- Maintenance CapEx estimate changed by **>15%** from previous estimate, OR
+- CapEx Clarity rating changed (e.g., HIGH → MEDIUM, MEDIUM → LOW), OR
+- MCF Yield changed by **>100 basis points** (1.0 percentage point)
+
+If changes are below these thresholds, update the position file but skip auto-logging to avoid noise.
 
 ```python
 import sys

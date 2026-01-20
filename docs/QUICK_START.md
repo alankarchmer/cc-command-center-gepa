@@ -48,7 +48,12 @@ This tells you if any positions violate sell rules:
 /research TICKER "your thesis"
 ```
 
-This creates a **watchlist file** with MCF analysis, bull/base/bear cases to help you decide. If you then decide to enter the position, tell the system and it will **auto-log an ENTRY decision trace** capturing your reasoning and precedents, then move the file from watchlist to positions.
+This creates a **watchlist file** with MCF analysis and bull/base/bear cases to help you decide.
+
+**If you then decide to enter** (e.g., "let's buy it", "open a position"), the system will:
+- Search for relevant precedents
+- **Auto-log an ENTRY decision trace** with full context
+- Move the file from watchlist to positions
 
 ### Thorough Version (1 hour)
 
