@@ -47,7 +47,7 @@ This system uses two types of Claude Code capabilities.
 
 ### Slash Commands (Explicit)
 
-**Slash commands require explicit invocation** with `/command`. The system includes 37 commands organized by function:
+**Slash commands require explicit invocation** with `/command`. The system includes 38 commands organized by function:
 
 #### Daily Operations
 | Command | Description |
@@ -61,6 +61,7 @@ This system uses two types of Claude Code capabilities.
 | Command | Description |
 |---------|-------------|
 | `/research <ticker>` | Initialize research on a new investment idea |
+| `/watchlist` | View all positions under consideration with current status |
 | `/classify-capex <ticker> [depth]` | Deep CapEx classification (quick/standard/deep) |
 | `/stress-test <ticker>` | Run Devil's Advocate analysis on thesis |
 | `/peer-mcf <ticker>` | Compare MCF estimates to peer group |

@@ -114,6 +114,33 @@ You must either comply with the rule or document an override.
 
 ## Researching a New Position
 
+### Managing Your Watchlist
+
+Before diving into specific research, understand that the system separates research from ownership:
+
+**Watchlist** (`watchlist/` directory):
+- Positions you're analyzing but haven't bought yet
+- MCF estimates, thesis, entry targets documented
+- No decision traces created (no commitment)
+
+**Positions** (`positions/` directory):
+- Positions you own
+- Entry logged with decision trace
+- Monitored against sell discipline rules
+
+**View your watchlist anytime:**
+```
+/watchlist
+```
+
+This shows:
+- All positions under consideration
+- How close each is to your entry target
+- Which need analysis refresh (>30 days old)
+- What next steps remain (stress test, CapEx classification, etc.)
+
+---
+
 ### Step 1: Initial Research
 
 When you hear about a potential investment, start with:
@@ -651,6 +678,7 @@ When a change is approved:
 | Command | When to Use |
 |---------|-------------|
 | `/research TICKER` | Initial look at new idea |
+| `/watchlist` | Review all positions under consideration |
 | `/classify-capex TICKER` | Deep CapEx analysis |
 | `/stress-test TICKER` | Challenge your thesis |
 | `/peer-mcf TICKER` | Validate estimates |

@@ -134,6 +134,7 @@ Searches for precedents, then auto-logs an **OVERRIDE decision trace**. You'll b
 | Daily briefing | `/morning-brief` |
 | Check rules | `/discipline-check` |
 | Research new stock | `/research TICKER` |
+| View watchlist | `/watchlist` |
 | Deep CapEx analysis | `/classify-capex TICKER` |
 | Stress test thesis | `/stress-test TICKER` |
 | Check for drift | `/drift-check TICKER` |
