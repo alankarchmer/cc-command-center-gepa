@@ -106,11 +106,45 @@ When companies don't disclose Maintenance vs. Growth CapEx separately, estimate 
 - Better opportunities emerge with higher yields → rotate capital
 
 ### Sell Discipline
+
 We sell when:
 1. Maintenance Cash Flow yield no longer meets our threshold (price ran up)
 2. Business fundamentals deteriorated (Maintenance Cash Flow declined)
 3. Maintenance CapEx requirements increased permanently
 4. Found better risk-adjusted Maintenance Cash Flow yield elsewhere
+
+### Formal Sell Discipline Rules
+
+The command center enforces these rules through `/discipline-check`:
+
+**Hard Rules (Trigger Mandatory Action):**
+
+| Rule | Trigger | Required Action |
+|------|---------|-----------------|
+| S1: MCF Yield Floor | MCF yield < 6% | MANDATORY REVIEW within 48 hours |
+| S2: Critical Floor | MCF yield < 5% | ADD TO "MUST TRIM" LIST |
+| S3: MCF Deterioration | 2 consecutive quarters declining MCF | HALVE POSITION |
+| S4: Concentration | Position > 7% of portfolio | TRIM TO 5% |
+
+**Soft Rules (Review Required):**
+
+| Rule | Trigger | Required Action |
+|------|---------|-----------------|
+| S5: Time Decay | Position >12 months without catalyst | Quarterly review required |
+| S6: Profit Taking | Position up >50% from entry | Free upside analysis |
+| S7: Correlation | Correlated positions (>0.7) exceed 25% | Diversification review |
+| S8: CapEx Uncertainty | CapEx Clarity LOW | Position size limit 0.75x |
+
+### Override Accountability
+
+Rules can be overridden, but with accountability:
+
+1. **Document Rationale:** `/override TICKER "reason"` records decision
+2. **30-Day Follow-up:** System automatically schedules review
+3. **Outcome Tracking:** Success/failure recorded in `data/overrides.json`
+4. **Monthly Review:** `/override-review` shows patterns and costs
+
+**Philosophy:** Overriding isn't wrong—but track outcomes to learn. If override success rate falls below 50%, tighten adherence.
 
 ---
 
@@ -229,12 +263,176 @@ Sectors where Maintenance vs. Growth CapEx is inherently ambiguous:
 
 ---
 
+## Analytical Laboratory
+
+The command center includes a framework evolution system in `.claude/laboratory/`:
+
+**Purpose:** Enable systematic methodology improvement with evidence, not intuition.
+
+**Process:**
+```
+PROPOSED → UNDER_REVIEW → TESTING → APPROVED → IMPLEMENTED
+              ↓              ↓         ↓
+           REJECTED      REJECTED   DEFERRED
+```
+
+**Key Files:**
+- `FRAMEWORK_CHANGELOG.md` — Version history of methodology changes
+- `FRAMEWORK_PROPOSALS.md` — Pending change proposals with evidence
+- `hypotheses/` — Testable hypotheses for improvement
+
+**Commands:**
+- `/lab-stress-test` — Challenge framework assumptions
+- `/lab-debate "proposition"` — Structured debate on methodology questions
+- `/lab-hypothesis [area]` — Generate testable hypotheses
+- `/lab-changelog view|add|propose` — Manage framework evolution
+
+**Principle:** The framework is living, but changes require evidence. We evolve systematically, not reactively.
+
+---
+
+## Decision Trace System
+
+The command center captures a **context graph** of all investment decisions—not just what was decided, but the full reasoning that led to each decision.
+
+**Why Decision Traces Matter:**
+
+Traditional systems capture outcomes (buy, sell, hold) but lose the reasoning. When a similar situation arises, you have to recreate the analysis from scratch. Decision traces preserve:
+- What inputs informed the decision
+- What policy/rule was evaluated
+- What alternatives were considered
+- Why the chosen path was selected
+- What precedent was referenced
+- How the decision performed
+
+**Decision Types:**
+
+| Type | Description | Use When |
+|------|-------------|----------|
+| `ENTRY` | Position entry decision | Opening a new position |
+| `EXIT` | Position exit (full/partial) | Closing or trimming |
+| `REBALANCE` | Size adjustment | Concentration rules, profit taking |
+| `OVERRIDE` | Rule exception | Deviating from sell discipline |
+| `VALUATION` | MCF calculation | Initial or revised MCF estimate |
+| `THESIS_UPDATE` | Thesis evolution | Investment thesis changed |
+| `CAPEX_RECLASS` | CapEx reclassification | Maintenance vs Growth changed |
+| `REGIME_SHIFT` | Macro regime change | Portfolio-wide implications |
+
+**Automatic Logging:**
+
+Decision traces are captured **automatically** in the execution path—no manual logging required:
+
+| Command | Auto-Logs | When |
+|---------|-----------|------|
+| `/research` | `ENTRY` | When position is opened |
+| `/trim` | `REBALANCE` | When position size changes |
+| `/override` | `OVERRIDE` | When rule is overridden |
+| `/classify-capex` | `CAPEX_RECLASS` | When CapEx estimate changes |
+| `/drift-check` | `THESIS_UPDATE` | When drift is detected |
+| `/regime-check` | `REGIME_SHIFT` | When regime classification changes |
+
+**Manual Commands (still available):**
+
+| Command | Purpose |
+|---------|---------|
+| `/log-entry TICKER` | Manually log entry (if not via /research) |
+| `/log-exit TICKER` | Manually log exit with evaluation |
+| `/log-rebalance TICKER` | Manually log rebalancing |
+| `/query-decisions [filters]` | Search decision history |
+| `/find-precedent [situation]` | Find similar past decisions |
+| `/decision-audit TICKER` | Full decision timeline for position |
+
+**Trace Structure:**
+
+```json
+{
+  "trace_id": "DT-2026-0001",
+  "timestamp": "2026-01-20T14:30:00Z",
+  "decision_type": "ENTRY",
+  "entity": "7203.T",
+  "inputs": {
+    "market_data": {...},
+    "mcf_analysis": {...},
+    "macro_context": {...},
+    "portfolio_context": {...}
+  },
+  "policy_applied": {
+    "rule": "Entry requires MCF yield >8%",
+    "policy_version": "CLAUDE.md v1.0"
+  },
+  "alternatives_considered": [...],
+  "decision": {...},
+  "rationale": "Full explanation...",
+  "precedent_ref": {
+    "trace_id": "DT-2025-0042",
+    "outcome": "VALIDATED"
+  },
+  "tags": ["japan", "auto", "tse-reform"]
+}
+```
+
+**Precedent Search:**
+
+Before making decisions, search for relevant precedents:
+```bash
+python3 scripts/precedent_matcher.py match '{"decision_type": "ENTRY", "tags": ["japan", "auto"]}'
+```
+
+Precedents are scored by:
+- Tag similarity (geography, sector, thesis overlap)
+- Decision type match
+- Entity similarity
+- Outcome quality (validated decisions are more useful)
+
+**Outcome Evaluation:**
+
+Every decision has a scheduled follow-up (default 30 days). Outcomes are:
+- `VALIDATED`: Decision proved correct
+- `COST_MONEY`: Decision proved incorrect
+- `NEUTRAL`: Break-even or inconclusive
+- `POSITION_CLOSED`: Exited for external reasons
+
+**Integration with Override System:**
+
+The existing `/override` command now creates decision traces, capturing:
+- What rule was overridden
+- What precedent informed the override
+- Whether similar overrides worked historically
+
+**Key Files:**
+- `data/decision_traces.json` — Master decision trace log
+- `scripts/decision_tracker.py` — Core trace management
+- `scripts/precedent_matcher.py` — Semantic precedent search
+
+**Principle:** Decisions are assets. By capturing the full context, we build institutional memory that compounds over time. Every decision teaches the next one.
+
+---
+
 ## Reference Files
 
+**Portfolio Data:**
 - See @positions/ for active holdings with MCF calculations
 - See @watchlist/ for candidates with preliminary MCF screens
-- See @models/ for Maintenance CapEx estimation templates by sector
-- See @screens/ for global MCF yield screening criteria
+
+**Analysis:**
+- See @analysis/capex/ for CapEx classification reports
+- See @analysis/earnings/ for earnings MCF extractions
+- See @.claude/screens/ for global MCF yield screening criteria
+
+**Decision System:**
+- See @data/decision_traces.json for full decision context graph
+- See @data/overrides.json for override accountability log (legacy)
+- See @data/mcf_history.json for historical MCF tracking
+
+**Framework Evolution:**
+- See @.claude/laboratory/ for framework evolution tracking
+
+**Scripts:**
+- See @scripts/decision_tracker.py for decision trace management
+- See @scripts/precedent_matcher.py for semantic precedent search
+- See @scripts/health_check.py for portfolio risk checks
+- See @scripts/override_tracker.py for override accountability
+- See @scripts/mcf_tracker.py for MCF deterioration tracking
 
 ---
 
@@ -277,5 +475,5 @@ Sectors where Maintenance vs. Growth CapEx is inherently ambiguous:
 
 ---
 
-*Last Updated: January 17, 2026*
+*Last Updated: January 20, 2026*
 *Next Scheduled Review: February 1, 2026*

@@ -1,0 +1,124 @@
+name: Morning Briefing
+
+on:
+  schedule:
+    # Run at 6 AM ET (11:00 UTC) on weekdays
+    - cron: '0 11 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: 'Send notification (true/false)'
+        required: false
+        default: 'true'
+
+jobs:
+  generate-briefing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r scripts/requirements.txt
+
+      - name: Set up environment
+        run: |
+          echo "BRIEFING_DATE=$(date +%Y-%m-%d)" >> $GITHUB_ENV
+          echo "BRIEFING_TIME=$(date +%H:%M)" >> $GITHUB_ENV
+
+      - name: Run health check
+        id: health
+        run: |
+          python3 scripts/health_check.py > health_check.json
+          echo "Health check completed"
+
+      - name: Check MCF deterioration
+        id: mcf
+        run: |
+          python3 scripts/mcf_tracker.py check > mcf_check.json
+          echo "MCF check completed"
+
+      - name: Check override status
+        id: overrides
+        run: |
+          python3 scripts/override_tracker.py status > override_status.json
+          echo "Override check completed"
+
+      - name: Generate briefing
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # In production, this would run:
+          # claude -p "/morning-brief" --output-format stream > briefing.md
+
+          mkdir -p reports/daily
+
+          # Placeholder briefing generation
+          cat << 'EOF' > reports/daily/morning-brief-${{ env.BRIEFING_DATE }}.md
+          # Morning Briefing - ${{ env.BRIEFING_DATE }}
+
+          **Generated:** ${{ env.BRIEFING_TIME }} ET
+          **Status:** Automated generation
+
+          ## Portfolio Status
+
+          Health check and MCF analysis completed.
+          See attached JSON files for details.
+
+          ## Next Steps
+
+          - Review health_check.json for position alerts
+          - Review mcf_check.json for deterioration signals
+          - Review override_status.json for pending follow-ups
+
+          ---
+          *Automated briefing - full analysis requires Claude Code CLI*
+          EOF
+
+          echo "Briefing generated"
+
+      - name: Upload briefing artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: morning-briefing-${{ env.BRIEFING_DATE }}
+          path: |
+            reports/daily/morning-brief-${{ env.BRIEFING_DATE }}.md
+            health_check.json
+            mcf_check.json
+            override_status.json
+          retention-days: 30
+
+      - name: Send notification
+        if: github.event.inputs.notify != 'false'
+        run: |
+          # Extract critical alerts from health check
+          CRITICAL_COUNT=$(cat health_check.json | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d.get('alerts',{}).get('critical',[])))" 2>/dev/null || echo "0")
+
+          if [ "$CRITICAL_COUNT" -gt "0" ]; then
+            echo "Critical alerts detected: $CRITICAL_COUNT"
+            # In production:
+            # curl -X POST ${{ secrets.SLACK_WEBHOOK }} \
+            #   -H "Content-Type: application/json" \
+            #   -d "{\"text\": \"Morning Briefing - ${{ env.BRIEFING_DATE }}: $CRITICAL_COUNT critical alerts require attention\"}"
+          else
+            echo "No critical alerts"
+            # In production:
+            # curl -X POST ${{ secrets.SLACK_WEBHOOK }} \
+            #   -H "Content-Type: application/json" \
+            #   -d "{\"text\": \"Morning Briefing - ${{ env.BRIEFING_DATE }}: All systems green\"}"
+          fi
+
+      - name: Commit briefing
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add reports/daily/morning-brief-${{ env.BRIEFING_DATE }}.md || true
+          git commit -m "Add morning briefing for ${{ env.BRIEFING_DATE }}" || echo "No changes to commit"
+          # git push  # Uncomment to auto-push

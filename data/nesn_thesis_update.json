@@ -1,0 +1,123 @@
+{
+  "decision_type": "THESIS_UPDATE",
+  "entity": "NESN.SW",
+  "inputs": {
+    "current_position": {
+      "entry_date": "2025-04-20",
+      "entry_price_chf": 95.50,
+      "current_price_chf": 98.20,
+      "size_pct": 4.2,
+      "pnl_pct": 2.8
+    },
+    "original_mcf_analysis": {
+      "operating_cf_b_chf": 18.5,
+      "maintenance_capex_b_chf": 3.2,
+      "mcf_b_chf": 15.3,
+      "mcf_yield_pct": 8.8,
+      "capex_clarity": "HIGH",
+      "method": "Depreciation proxy + 3% factory maintenance"
+    },
+    "stress_test_findings": {
+      "glp1_drug_impact": {
+        "current_us_adoption_pct": 23,
+        "projected_2030_adoption_pct": 35,
+        "demand_decline_per_user_pct": 8,
+        "categories_at_risk": ["snacks", "confectionery", "frozen_meals"],
+        "source": "JP Morgan, Cornell, Food Dive"
+      },
+      "china_deterioration": {
+        "q3_2025_organic_growth_pct": -10.4,
+        "ytd_organic_growth_pct": -6.1,
+        "management_assessment": "distribution model broken, up to 1 year headwind",
+        "group_impact_bps": -80
+      },
+      "private_label_competition": {
+        "europe_share_pct": 38.5,
+        "growth_rate_vs_brands": "6% vs 4%",
+        "consumer_perception": "89% adjusted shopping toward private label",
+        "real_internal_growth_pct": 0.2
+      },
+      "leadership_turmoil": {
+        "ceo_changes_12mo": 2,
+        "chairman_forced_out": true,
+        "stock_decline_2022_2024_pct": -40,
+        "activist_pressure": "Third Point (Dan Loeb) called out board complacency"
+      },
+      "chf_translation_headwind": {
+        "h1_2025_fx_impact_pct": -4.7,
+        "usd_chf_q2_move_pct": 10,
+        "eur_chf_low": 0.918,
+        "cfo_warning": "CHF strength could weigh on margins"
+      },
+      "input_cost_inflation": {
+        "cocoa_peak_price_kg": 10.75,
+        "coffee_price_status": "10-year highs",
+        "gross_margin_decline_bps": -60,
+        "confectionery_volume_decline_pct": -2.1
+      }
+    },
+    "macro_context": {
+      "regime": "STAGFLATION_RISK",
+      "chf_strength": "STRUCTURAL",
+      "commodity_inflation": "ELEVATED_BUT_EASING",
+      "glp1_adoption": "ACCELERATING"
+    },
+    "portfolio_context": {
+      "defensive_allocation_pct": 12.5,
+      "consumer_staples_pct": 8.2,
+      "health_check_alerts": []
+    }
+  },
+  "policy_applied": {
+    "rule": "Devil's Advocate stress test for positions >4% and/or after material negative news",
+    "policy_version": "CLAUDE.md v1.0 - thesis-challenger skill",
+    "trigger": "Manual request for NESN.SW thesis challenge"
+  },
+  "alternatives_considered": [
+    {
+      "option": "Maintain thesis unchanged (defensive staples, pricing power, stable MCF)",
+      "rejected_because": "Multiple structural threats (GLP-1, China collapse, private label) not reflected in original thesis"
+    },
+    {
+      "option": "Exit position entirely",
+      "rejected_because": "Stock already declined 40% from 2022 peak; some risks priced in; company has assets"
+    },
+    {
+      "option": "Reduce position from 4.2% to 2.5% and downgrade conviction",
+      "selected": "Appropriate response given material thesis degradation"
+    }
+  ],
+  "decision": {
+    "action": "UPDATE_THESIS",
+    "thesis_durability_score": 38,
+    "thesis_durability_scale": 100,
+    "recommended_actions": [
+      "Reduce position from 4.2% to 2.5% max",
+      "Reclassify CapEx Clarity from HIGH to MEDIUM (marketing maintenance not captured)",
+      "Revise MCF estimate: True MCF likely 4-5% yield, not 8.5% (when marketing included)",
+      "Add GLP-1 adoption rates to quarterly monitoring",
+      "Set thesis kill criteria: If organic growth turns negative ex-China for 2 quarters, exit"
+    ],
+    "conviction_change": "HIGH_CONVICTION -> MEDIUM_CONVICTION",
+    "position_category_change": "CORE_HOLDING -> OPPORTUNISTIC"
+  },
+  "rationale": "Devil's advocate analysis revealed material structural threats not adequately captured in original thesis:\n\n1. GLP-1 Drug Secular Demand Decline: 23% of US households currently on weight loss drugs, projected to 35% by 2030. JP Morgan data shows 8% lower food consumption per user, with snacks/confectionery hit hardest (-10%). This is NOT a temporary headwind—it's permanent demand destruction for Nestlé's categories.\n\n2. MCF Calculation Materially Overstated: Using depreciation (CHF 3.2B) as Maintenance CapEx proxy ignores CHF 8-9B annual marketing spend required to maintain brand equity against surging private label. True MCF yield likely 4-5%, not 8.5%. CapEx Clarity should be MEDIUM, not HIGH.\n\n3. China 'Growth for Free' Is Now 'Drag for Pain': Greater China down -10.4% in Q3, -6.1% YTD. Management admitted distribution model is broken. This isn't optionality—it's a structural problem.\n\n4. Private Label Momentum Accelerating: European private label hit 38.5% share, growing 6% vs 4% for brands. Nestlé's own chairman admitted they 'went too far' with pricing. Real internal growth of 0.2% = zero volume growth. Pricing power narrative is questionable.\n\n5. Leadership Chaos Introduces Execution Risk: Two CEO changes in 12 months, chairman forced out by activists. New CEO (Navratil) and new Chairman (Isla) are wildcards during period requiring operational excellence.\n\n6. CHF Structural Headwind: -4.7% FX drag in H1 2025. CHF strengthened 10% vs USD in Q2 alone. This is a permanent tax on returns for CHF-reporting company with global revenues.\n\nThe original 'defensive with stable MCF' thesis is challenged on multiple fronts. While stock has already declined 40% (some risks priced), structural demand decline (GLP-1) + overstated MCF calculation + broken China + eroding pricing power = position should be reduced to 'show me' size until thesis stabilizes.",
+  "precedent_ref": {},
+  "tags": [
+    "nesn.sw",
+    "nestle",
+    "consumer-staples",
+    "defensive",
+    "thesis-degradation",
+    "glp1-risk",
+    "private-label-pressure",
+    "china-weakness",
+    "chf-headwind",
+    "mcf-overstated",
+    "stress-test",
+    "devils-advocate",
+    "conviction-downgrade"
+  ],
+  "outcome_eval_days": 90,
+  "scheduled_review_note": "Review after Q1 2026 earnings to assess: (1) GLP-1 volume impact, (2) China trajectory, (3) Private label share trends, (4) New leadership execution"
+}

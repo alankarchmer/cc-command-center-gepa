@@ -48,3 +48,36 @@ Report using the verified data:
 - Do NOT calculate percentages manually
 - Do NOT determine alert levels - use what the script provides
 - Do NOT round or modify values from the JSON
+
+---
+
+## Auto-Save Report
+
+After presenting the health check results, save them for historical tracking.
+
+**Write report file:** `reports/health/[TODAY'S DATE]-health-check.md`
+
+Add YAML frontmatter at the top:
+
+```yaml
+---
+type: health-check
+date: [TODAY'S DATE]
+status: [ok/warnings/critical]
+critical_count: [N]
+warning_count: [N]
+info_count: [N]
+---
+```
+
+Then include the full health check output (alerts, portfolio summary tables).
+
+**Update health index:** Append a new row to `reports/health/_index.md`:
+```
+| [TODAY'S DATE] | [ok/warnings/critical] | [N] | [N] | [Link to file] |
+```
+
+**Update master index:** Append to recent activity in `reports/_master-index.md`:
+```
+| [TODAY'S DATE] | health-check | Portfolio | [STATUS] - [N] critical, [N] warnings | [Link] |
+```

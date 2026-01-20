@@ -54,3 +54,37 @@ TOP DETRACTORS:
 - Do NOT calculate attribution manually (beta × factor return)
 - Do NOT compute residuals yourself
 - Do NOT determine top/bottom contributors by sorting - use the script's arrays
+
+---
+
+## Auto-Save Report
+
+After presenting the P&L attribution, save it for historical tracking.
+
+**Write report file:** `reports/pnl/[TODAY'S DATE]-pnl-[period].md`
+
+Where `[period]` is the period argument (today, wtd, mtd, ytd).
+
+Add YAML frontmatter at the top:
+
+```yaml
+---
+type: pnl-attribution
+date: [TODAY'S DATE]
+period: [period]
+portfolio_return: [X%]
+benchmark_return: [X%]
+---
+```
+
+Then include the full P&L attribution output (summary, factor attribution, contributors/detractors).
+
+**Update P&L index:** Append a new row to `reports/pnl/_index.md`:
+```
+| [TODAY'S DATE] | [period] | [Portfolio Return]% | [Benchmark Return]% | [Link to file] |
+```
+
+**Update master index:** Append to recent activity in `reports/_master-index.md`:
+```
+| [TODAY'S DATE] | pnl-[period] | Portfolio | [Portfolio Return]% vs [Benchmark]% | [Link] |
+```

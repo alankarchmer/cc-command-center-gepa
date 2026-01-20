@@ -1,0 +1,99 @@
+name: Earnings Call Monitor
+
+on:
+  schedule:
+    # Run at 10 PM ET (3 AM UTC) on weekdays - after most US earnings calls
+    - cron: '0 3 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: 'Specific ticker to process (optional)'
+        required: false
+
+jobs:
+  check-earnings:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up environment
+        run: |
+          echo "CHECK_DATE=$(date +%Y-%m-%d)" >> $GITHUB_ENV
+
+      - name: Get position tickers
+        id: tickers
+        run: |
+          # Extract tickers from position files
+          TICKERS=$(ls positions/*.md 2>/dev/null | xargs -I{} basename {} .md | tr '\n' ' ')
+          echo "tickers=$TICKERS" >> $GITHUB_OUTPUT
+          echo "Found positions: $TICKERS"
+
+      - name: Check for earnings today
+        id: earnings
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # This step would check Yahoo Finance for earnings dates
+          # and identify any positions that reported today
+
+          echo "Checking for earnings on ${{ env.CHECK_DATE }}..."
+
+          # Placeholder for actual implementation
+          # In production, this would:
+          # 1. For each ticker, call yahoo-finance get_earning_dates
+          # 2. Check if any have today's date
+          # 3. Output list of tickers that reported
+
+          mkdir -p analysis/earnings
+
+          echo "# Earnings Check - ${{ env.CHECK_DATE }}" > earnings_check.md
+          echo "" >> earnings_check.md
+          echo "## Positions Checked" >> earnings_check.md
+
+          for ticker in ${{ steps.tickers.outputs.tickers }}; do
+            echo "- $ticker" >> earnings_check.md
+          done
+
+          # Check if specific ticker was requested
+          if [ -n "${{ github.event.inputs.ticker }}" ]; then
+            echo "Processing specific ticker: ${{ github.event.inputs.ticker }}"
+            echo "specific_ticker=${{ github.event.inputs.ticker }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Process new transcripts
+        if: steps.earnings.outputs.has_earnings == 'true' || github.event.inputs.ticker != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # In production, this would run:
+          # claude -p "/parse-earnings $ticker $quarter"
+
+          echo "Processing earnings transcripts..."
+          echo "" >> earnings_check.md
+          echo "## Transcripts Processed" >> earnings_check.md
+          echo "No automatic processing in this version." >> earnings_check.md
+
+      - name: Check for MCF impacts
+        run: |
+          # Check if any processed transcripts show MCF changes >5%
+          # If so, flag for immediate review
+
+          echo "" >> earnings_check.md
+          echo "## MCF Impact Assessment" >> earnings_check.md
+          echo "Pending transcript processing." >> earnings_check.md
+
+      - name: Upload check artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: earnings-check-${{ env.CHECK_DATE }}
+          path: earnings_check.md
+          retention-days: 30
+
+      - name: Notify on significant findings
+        if: contains(steps.earnings.outputs.has_mcf_impact, 'true')
+        run: |
+          echo "Significant MCF impact detected - notification would be sent"
+          # In production:
+          # curl -X POST ${{ secrets.SLACK_WEBHOOK }} -d @alert.json
