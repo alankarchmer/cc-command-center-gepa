@@ -234,13 +234,15 @@ This could indicate genuine value OR optimistic CapEx estimation.
 
 ### Step 5: Decision and Entry
 
-If you decide to invest, the `/research` command will:
+After completing your research, **you decide** whether to invest. If you tell the system to enter the position (e.g., "let's buy it", "open a position"), the `/research` command will then:
 
 1. Search for relevant precedents (past similar entries)
 2. Move from watchlist to position
 3. Document entry price, thesis, and stop criteria
 4. **Auto-log an ENTRY decision trace** with full context
 5. Set up monitoring
+
+**Important:** The `/research` command creates a **watchlist file** first and only moves it to positions if you explicitly decide to invest. The research phase helps you decide; the entry phase executes your decision.
 
 The position file in `positions/TTE.PA.md` becomes your single source of truth, and the decision trace in `data/decision_traces.json` captures *why* you made this decision and what alternatives you considered.
 
