@@ -1,6 +1,34 @@
 # Portfolio Command Center - CLAUDE.md
 # Polaris Capital Management
 
+---
+
+## Model Usage Rules
+
+**Cost management is essential.** Use the appropriate model tier for each task:
+
+| Task Type | Model | Examples |
+|-----------|-------|----------|
+| **Haiku** | Quick, simple tasks | Price lookups, simple formatting, index updates |
+| **Sonnet** | Analysis & commands | `/research`, `/stress-test`, `/morning-brief`, MCF calculations, earnings analysis, all subagent tasks |
+| **Opus** | Code development only | Building new features, writing new scripts, complex refactoring of the command center itself |
+
+**Default Rule:** When spawning Task agents for portfolio analysis, research, or command execution, **always specify `model: "sonnet"`** (or `model: "haiku"` for trivial tasks).
+
+**Opus is reserved for:**
+- Writing new Python scripts
+- Creating new skills/commands
+- Architectural changes to the command center
+- Complex debugging of system code
+
+**Never use Opus for:**
+- Running existing commands (`/research`, `/stress-test`, etc.)
+- Portfolio analysis or MCF calculations
+- Morning briefings or earnings extraction
+- Any routine analytical work
+
+---
+
 ## Investment Philosophy
 
 Polaris Capital is a global value fund built on a **Maintenance Cash Flow** framework. We do not pay for growth. We buy businesses at prices justified entirely by their current steady-state earnings power—any growth that materializes is upside we got for free.
@@ -408,11 +436,72 @@ The existing `/override` command now creates decision traces, capturing:
 
 ---
 
+## Dual Framework Research
+
+The command center supports **two research frameworks** for different purposes:
+
+### 1. Polaris MCF Framework (Primary)
+
+**Command:** `/research TICKER`
+**Storage:** `watchlist/` and `positions/`
+
+The core Polaris value approach. Use for companies being evaluated for the MCF portfolio.
+
+| Metric | Target |
+|--------|--------|
+| MCF Yield | 8-10%+ |
+| P/MCF | <12.5x |
+| CapEx Clarity | High preferred |
+
+### 2. Asymmetric Compounder Framework (Exploratory)
+
+**Command:** `/explore TICKER`
+**Storage:** `watchlist-exploratory/`
+
+A growth/quality framework for tracking potential compounders **outside** the MCF lens. Derived from Sands Capital, Baillie Gifford, Bessemer, and Coatue.
+
+**Use when:**
+- Researching growth stocks that don't fit MCF criteria
+- Tracking ideas for future reference if Polaris evolves
+- Analyzing high-quality businesses at growth multiples
+
+**The 7-Point Scorecard:**
+
+| # | Test | Pass Criteria |
+|---|------|---------------|
+| 1 | Opportunity | Massive TAM + #1 position |
+| 2 | Efficiency | Rule of X > 40 |
+| 3 | Stickiness | NRR > 115% |
+| 4 | Unit Economics | LTV/CAC > 3x |
+| 5 | Moat | Network effect / Data / Switching costs |
+| 6 | Culture | Founder-led |
+| 7 | Valuation | Y5 FCF Yield 3-5% on entry |
+
+**Key Metrics:**
+- **Rule of X:** $(Growth\% \times 2) + FCF\ Margin\% > 40$
+- **NRR:** Net Revenue Retention >115%
+- **LTV/CAC:** >3x lifetime value vs acquisition cost
+
+**Important:** Exploratory research does NOT create decision traces. These are not Polaris positions.
+
+### When to Use Each
+
+| Situation | Command |
+|-----------|---------|
+| Evaluating for Polaris MCF portfolio | `/research` |
+| Growth stock for future reference | `/explore` |
+| Company doesn't fit value but interesting | `/explore` |
+| High-growth tech with no current FCF | `/explore` |
+| Potential compounder to revisit later | `/explore` |
+
+---
+
 ## Reference Files
 
 **Portfolio Data:**
 - See @positions/ for active holdings with MCF calculations
 - See @watchlist/ for candidates with preliminary MCF screens
+- See @watchlist-exploratory/ for growth/compounder ideas (non-MCF)
 
 **Analysis:**
 - See @analysis/capex/ for CapEx classification reports

@@ -39,7 +39,7 @@
       },
       "alternatives_considered": [
         {
-          "option": "Wait for pullback to \u00a52600",
+          "option": "Wait for pullback to ¥2600",
           "rejected_because": "Risk of missing position; entry yield already >10%"
         },
         {
@@ -245,7 +245,7 @@
         "conviction_change": "HIGH_CONVICTION -> MEDIUM_CONVICTION",
         "position_category_change": "CORE_HOLDING -> OPPORTUNISTIC"
       },
-      "rationale": "Devil's advocate analysis revealed material structural threats not adequately captured in original thesis:\n\n1. GLP-1 Drug Secular Demand Decline: 23% of US households currently on weight loss drugs, projected to 35% by 2030. JP Morgan data shows 8% lower food consumption per user, with snacks/confectionery hit hardest (-10%). This is NOT a temporary headwind\u2014it's permanent demand destruction for Nestl\u00e9's categories.\n\n2. MCF Calculation Materially Overstated: Using depreciation (CHF 3.2B) as Maintenance CapEx proxy ignores CHF 8-9B annual marketing spend required to maintain brand equity against surging private label. True MCF yield likely 4-5%, not 8.5%. CapEx Clarity should be MEDIUM, not HIGH.\n\n3. China 'Growth for Free' Is Now 'Drag for Pain': Greater China down -10.4% in Q3, -6.1% YTD. Management admitted distribution model is broken. This isn't optionality\u2014it's a structural problem.\n\n4. Private Label Momentum Accelerating: European private label hit 38.5% share, growing 6% vs 4% for brands. Nestl\u00e9's own chairman admitted they 'went too far' with pricing. Real internal growth of 0.2% = zero volume growth. Pricing power narrative is questionable.\n\n5. Leadership Chaos Introduces Execution Risk: Two CEO changes in 12 months, chairman forced out by activists. New CEO (Navratil) and new Chairman (Isla) are wildcards during period requiring operational excellence.\n\n6. CHF Structural Headwind: -4.7% FX drag in H1 2025. CHF strengthened 10% vs USD in Q2 alone. This is a permanent tax on returns for CHF-reporting company with global revenues.\n\nThe original 'defensive with stable MCF' thesis is challenged on multiple fronts. While stock has already declined 40% (some risks priced), structural demand decline (GLP-1) + overstated MCF calculation + broken China + eroding pricing power = position should be reduced to 'show me' size until thesis stabilizes.",
+      "rationale": "Devil's advocate analysis revealed material structural threats not adequately captured in original thesis:\n\n1. GLP-1 Drug Secular Demand Decline: 23% of US households currently on weight loss drugs, projected to 35% by 2030. JP Morgan data shows 8% lower food consumption per user, with snacks/confectionery hit hardest (-10%). This is NOT a temporary headwind—it's permanent demand destruction for Nestlé's categories.\n\n2. MCF Calculation Materially Overstated: Using depreciation (CHF 3.2B) as Maintenance CapEx proxy ignores CHF 8-9B annual marketing spend required to maintain brand equity against surging private label. True MCF yield likely 4-5%, not 8.5%. CapEx Clarity should be MEDIUM, not HIGH.\n\n3. China 'Growth for Free' Is Now 'Drag for Pain': Greater China down -10.4% in Q3, -6.1% YTD. Management admitted distribution model is broken. This isn't optionality—it's a structural problem.\n\n4. Private Label Momentum Accelerating: European private label hit 38.5% share, growing 6% vs 4% for brands. Nestlé's own chairman admitted they 'went too far' with pricing. Real internal growth of 0.2% = zero volume growth. Pricing power narrative is questionable.\n\n5. Leadership Chaos Introduces Execution Risk: Two CEO changes in 12 months, chairman forced out by activists. New CEO (Navratil) and new Chairman (Isla) are wildcards during period requiring operational excellence.\n\n6. CHF Structural Headwind: -4.7% FX drag in H1 2025. CHF strengthened 10% vs USD in Q2 alone. This is a permanent tax on returns for CHF-reporting company with global revenues.\n\nThe original 'defensive with stable MCF' thesis is challenged on multiple fronts. While stock has already declined 40% (some risks priced), structural demand decline (GLP-1) + overstated MCF calculation + broken China + eroding pricing power = position should be reduced to 'show me' size until thesis stabilizes.",
       "precedent_ref": {},
       "outcome_eval": {
         "scheduled_review": "2026-04-20",
@@ -271,6 +271,119 @@
         "conviction-downgrade"
       ],
       "created_at": "2026-01-20T15:12:28.483856"
+    },
+    {
+      "trace_id": "DT-2026-0004",
+      "timestamp": "2026-01-21T14:30:00.000000",
+      "decision_type": "VALUATION",
+      "entity": "VST",
+      "inputs": {
+        "market_data": {
+          "price": 159,
+          "market_cap_usd_b": 57,
+          "pe_ttm": 56.64,
+          "pe_forward": 17.04,
+          "52w_high": 219.82,
+          "52w_low": 90.51,
+          "decline_from_high_pct": -27.7
+        },
+        "mcf_analysis": {
+          "operating_cf_m": 4563,
+          "maintenance_capex_estimates": {
+            "depreciation_proxy": 2685,
+            "historical_trough_2022": 1301,
+            "management_guidance_implied": 1000,
+            "nuclear_adjusted_realistic": 1225
+          },
+          "mcf_base_case_m": 3338,
+          "mcf_yield_pct": 5.9,
+          "capex_clarity": "LOW",
+          "method": "Four-method triangulation: depreciation proxy, historical trough, management guidance, nuclear-adjusted"
+        },
+        "business_context": {
+          "capacity_mw": 41000,
+          "fleet_mix": "Nuclear (6 reactors, 4 sites), natural gas, coal (retiring), solar, battery storage",
+          "retail_customers_m": 5,
+          "recent_deals": "Meta 20-year nuclear PPA (Jan 2026), Cogentrix acquisition $4.7B",
+          "debt_issuance": "$2.25B senior secured notes (Jan 2026)"
+        },
+        "macro_context": {
+          "ai_power_demand": "STRUCTURAL_TAILWIND",
+          "nuclear_renaissance": "EMERGING_THEME",
+          "regulatory_risk": "WHITE_HOUSE_PRICE_CAP_THREAT",
+          "stock_reaction_to_wh_threat": -8
+        },
+        "portfolio_context": {
+          "existing_utilities_exposure_pct": 0,
+          "existing_us_exposure_pct": 30,
+          "health_check_alerts": []
+        }
+      },
+      "policy_applied": {
+        "rule": "Entry requires MCF yield >8%, CapEx Clarity HIGH preferred. Utilities sector flagged as 'cautious' due to CapEx ambiguity.",
+        "policy_version": "CLAUDE.md v1.0",
+        "threshold_met": false
+      },
+      "alternatives_considered": [
+        {
+          "option": "Enter position immediately at $159",
+          "rejected_because": "MCF yield 5.9% is 200-400 bps below 8-10% hurdle rate. CapEx Clarity is LOW (nuclear maintenance unpredictable, management incentive to overstate growth CapEx). Paying for growth story, not current cash flows."
+        },
+        {
+          "option": "Add to watchlist with $120 entry trigger",
+          "rejected_because": "Even at $120, MCF yield only 7.0% - still below threshold. Need $100-116 for 8-10% yield."
+        },
+        {
+          "option": "Enter small 1-2% position to 'get in the game'",
+          "rejected_because": "Framework discipline requires meeting MCF yield threshold. Small position violates 'we don't pay for growth' principle."
+        },
+        {
+          "option": "Add to watchlist with $100 deep dive trigger (9.4% MCF yield)",
+          "selected": "Appropriate. At $100, VST enters our buy zone IF CapEx clarity improves. Allows patience to work in our favor."
+        }
+      ],
+      "decision": {
+        "action": "PASS - ADD TO WATCHLIST",
+        "watchlist_entry_trigger": 120,
+        "deep_dive_trigger": 100,
+        "target_mcf_yield_entry": 9.0,
+        "max_position_size_pct": 3.0,
+        "required_price_decline_pct": 37
+      },
+      "rationale": "VST is a high-quality utility with genuine nuclear/AI/battery optionality, but it FAILS our Maintenance Cash Flow framework on three disqualifying grounds:\n\n1. MCF YIELD: 5.9% vs. 8-10% required - Stock must fall 37% to $100 to reach acceptable 9.4% yield. At current price, we're paying for growth story (AI data center demand, nuclear renaissance, battery storage expansion), which violates our core principle: 'We assume zero real growth and value companies exclusively on Maintenance Cash Flow.'\n\n2. CAPEX CLARITY: LOW - Nuclear maintenance is lumpy and unpredictable ($50-100M per refueling outage every 18-24 months, plus major component replacement cycles). Company doesn't disclose maintenance vs. growth breakdown. Management guidance implies only $1.0-1.1B maintenance CapEx for 41,000 MW fleet (~$27/kW), which seems optimistic given nuclear-heavy mix. Our nuclear-adjusted estimate of $1.2-1.5B is more realistic but has low confidence. From CLAUDE.md: 'Sectors where Maintenance vs. Growth CapEx is inherently ambiguous: Utilities (regulatory CapEx classification unclear)' - VST is textbook example.\n\n3. PAYING FOR GROWTH: Forward P/E 17x and current valuation ($57B) price in sustained AI power demand, successful nuclear uprates, battery storage economics improvement. Meta nuclear deal is legitimately valuable (20-year PPA), but we're being asked to pay full price for the story today. Bull case requires growth CapEx to earn high returns - we can't underwrite this with confidence.\n\nCOMPARISON TO PORTFOLIO: VST is inferior to every current holding on MCF yield and CapEx clarity. Even JNJ (under review for 7.2% yield compression) offers better risk-adjusted MCF.\n\nGROWTH FOR FREE ANALYSIS: If we could buy at 8-10% MCF yield, the optionality would be attractive (Meta deal repeatability, nuclear uprates, battery storage at scale, AI structural demand). But at $159, this growth is NOT free - we're paying full price.\n\nPATIENCE IS OUR EDGE: When VST disappoints on growth (CapEx overruns, regulatory headwinds, coal closure costs exceed estimates, nuclear maintenance surprise), growth investors will panic-sell. If we buy at 8-10% MCF yield, we'll still earn acceptable returns on current cash flows, and any growth that materializes is pure bonus.\n\nDEVIL'S ADVOCATE CONSIDERED: Smart growth investors can absolutely justify buying VST here (AI power demand is real, nuclear is only carbon-free baseload, Meta deal validates thesis, optionality is enormous). But we're NOT growth investors. Our framework explicitly refuses to pay for growth optionality, no matter how compelling.\n\nRECOMMENDATION: Add to watchlist with $100 deep dive trigger. If price reaches that level, conduct full 10-K CapEx analysis, nuclear refueling schedule review, and peer comparison to Constellation Energy (CEG). Until then, maintain discipline and wait for Mr. Market to offer us the business at a price justified by current cash flows alone.",
+      "precedent_ref": {
+        "similar_passes": [
+          "NESN.SW original entry thesis (consumer staple with growth optionality) - later found MCF was overstated due to marketing maintenance",
+          "JNJ entry at 8.1% MCF yield (worked) vs. current 7.2% yield compression (under review)"
+        ],
+        "lesson": "CapEx Clarity matters enormously. Utilities (like pharma with R&D) have inherent maintenance vs. growth ambiguity. Even when growth story is compelling, paying for it today creates asymmetric risk to downside."
+      },
+      "outcome_eval": {
+        "scheduled_review": "2026-02-15",
+        "success_criteria": "Track stock price vs. $120 and $100 triggers. Monitor quarterly CapEx disclosures for clarity improvement. Assess if regulatory risk (White House intervention) materializes or fades.",
+        "actual_outcome": null,
+        "outcome_date": null,
+        "outcome_notes": null,
+        "value_added_bps": null
+      },
+      "tags": [
+        "vst",
+        "vistra",
+        "utilities",
+        "nuclear",
+        "power-generation",
+        "ai-data-centers",
+        "battery-storage",
+        "mcf-below-threshold",
+        "capex-clarity-low",
+        "growth-story",
+        "regulatory-risk",
+        "watchlist",
+        "pass",
+        "patience-discipline",
+        "us"
+      ],
+      "created_at": "2026-01-21T14:30:00.000000"
     }
   ],
   "indices": {
@@ -283,6 +396,9 @@
       ],
       "NESN.SW": [
         "DT-2026-0003"
+      ],
+      "VST": [
+        "DT-2026-0004"
       ]
     },
     "by_type": {
@@ -292,6 +408,9 @@
       ],
       "THESIS_UPDATE": [
         "DT-2026-0003"
+      ],
+      "VALUATION": [
+        "DT-2026-0004"
       ]
     },
     "by_date": {
@@ -299,6 +418,9 @@
         "DT-2026-0001",
         "DT-2026-0002",
         "DT-2026-0003"
+      ],
+      "2026-01-21": [
+        "DT-2026-0004"
       ]
     },
     "by_tag": {
@@ -359,6 +481,51 @@
       ],
       "conviction-downgrade": [
         "DT-2026-0003"
+      ],
+      "vst": [
+        "DT-2026-0004"
+      ],
+      "vistra": [
+        "DT-2026-0004"
+      ],
+      "utilities": [
+        "DT-2026-0004"
+      ],
+      "nuclear": [
+        "DT-2026-0004"
+      ],
+      "power-generation": [
+        "DT-2026-0004"
+      ],
+      "ai-data-centers": [
+        "DT-2026-0004"
+      ],
+      "battery-storage": [
+        "DT-2026-0004"
+      ],
+      "mcf-below-threshold": [
+        "DT-2026-0004"
+      ],
+      "capex-clarity-low": [
+        "DT-2026-0004"
+      ],
+      "growth-story": [
+        "DT-2026-0004"
+      ],
+      "regulatory-risk": [
+        "DT-2026-0004"
+      ],
+      "watchlist": [
+        "DT-2026-0004"
+      ],
+      "pass": [
+        "DT-2026-0004"
+      ],
+      "patience-discipline": [
+        "DT-2026-0004"
+      ],
+      "us": [
+        "DT-2026-0004"
       ]
     },
     "precedent_chains": {}

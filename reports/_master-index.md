@@ -1,9 +1,9 @@
 # Research & Reports Index
 
-*Last updated: 2026-01-19*
+*Last updated: 2026-01-21*
 
 ## Quick Stats
-- Research reports: 0
+- Research reports: 2
 - Screens saved: 0
 - Last health check: -
 - Last macro assessment: -
@@ -12,13 +12,21 @@
 
 | Date | Type | Subject | Key Finding | Link |
 |------|------|---------|-------------|------|
-| - | - | - | - | - |
+| 2026-01-21 | research | HII | MCF Yield 3.5% @ $415 - PASS (Target: $180 for 8%) | [Link](research/HII/mcf-analysis.md) |
+| 2026-01-21 | explore | HII | 2/7 Compounder Score - Framework mismatch | [Link](research-exploratory/HII/2026-01-21-explore.md) |
+| 2026-01-21 | research | VST | MCF Yield 5.9% - WATCHLIST | [Link](research/VST/2026-01-21-research.md) |
 
 ## By Category
 
+### Polaris MCF Framework
 - **Research:** [reports/research/_index.md](research/_index.md)
 - **Screens:** [reports/screens/_index.md](screens/_index.md)
 - **Health Checks:** [reports/health/_index.md](health/_index.md)
+
+### Exploratory (Non-MCF)
+- **Exploratory Research:** [reports/research-exploratory/_index.md](research-exploratory/_index.md) *(Asymmetric Compounder framework)*
+
+### Cross-Framework
 - **Macro Assessments:** [reports/macro/_index.md](macro/_index.md)
 - **P&L Attribution:** [reports/pnl/_index.md](pnl/_index.md)
 - **Ad-hoc Queries:** [reports/adhoc/_index.md](adhoc/_index.md)
