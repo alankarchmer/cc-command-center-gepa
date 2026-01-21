@@ -60,7 +60,8 @@ This system uses two types of Claude Code capabilities.
 #### Research Commands
 | Command | Description |
 |---------|-------------|
-| `/research <ticker>` | Initialize research on a new investment idea |
+| `/research <ticker>` | Initialize research on a new investment idea (MCF framework) |
+| `/explore <ticker>` | Research using Asymmetric Compounder framework (growth/quality) |
 | `/watchlist` | View all positions under consideration with current status |
 | `/classify-capex <ticker> [depth]` | Deep CapEx classification (quick/standard/deep) |
 | `/stress-test <ticker>` | Run Devil's Advocate analysis on thesis |

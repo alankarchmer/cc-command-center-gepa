@@ -8,12 +8,13 @@ A practical guide to using the Polaris Capital command center for daily operatio
 
 1. [Daily Workflow](#daily-workflow)
 2. [Researching a New Position](#researching-a-new-position)
-3. [Monitoring Existing Positions](#monitoring-existing-positions)
-4. [Earnings Season Workflow](#earnings-season-workflow)
-5. [Managing Sell Discipline](#managing-sell-discipline)
-6. [Decision Traces and Precedents](#decision-traces-and-precedents)
-7. [Evolving the Framework](#evolving-the-framework)
-8. [Quick Reference](#quick-reference)
+3. [Exploratory Research (Non-MCF)](#exploratory-research-non-mcf)
+4. [Monitoring Existing Positions](#monitoring-existing-positions)
+5. [Earnings Season Workflow](#earnings-season-workflow)
+6. [Managing Sell Discipline](#managing-sell-discipline)
+7. [Decision Traces and Precedents](#decision-traces-and-precedents)
+8. [Evolving the Framework](#evolving-the-framework)
+9. [Quick Reference](#quick-reference)
 
 ---
 
@@ -272,6 +273,73 @@ After completing your research, **you decide** whether to invest. If you tell th
 **Important:** The `/research` command creates a **watchlist file** first and only moves it to positions if you explicitly decide to invest. The research phase helps you decide; the entry phase executes your decision.
 
 The position file in `positions/TTE.PA.md` becomes your single source of truth, and the decision trace in `data/decision_traces.json` captures *why* you made this decision and what alternatives you considered.
+
+---
+
+## Exploratory Research (Non-MCF)
+
+Not every interesting company fits the MCF value framework. For tracking high-quality growth companies outside our core mandate, use the Asymmetric Compounder framework.
+
+### When to Use `/explore` vs `/research`
+
+| Situation | Command | Framework |
+|-----------|---------|-----------|
+| Evaluating for Polaris MCF portfolio | `/research` | Maintenance Cash Flow |
+| Growth stock for future reference | `/explore` | Asymmetric Compounder |
+| Company doesn't fit value but interesting | `/explore` | Asymmetric Compounder |
+| High-growth tech with no current FCF | `/explore` | Asymmetric Compounder |
+| Potential compounder to revisit later | `/explore` | Asymmetric Compounder |
+
+### Using `/explore`
+
+```
+/explore TICKER "why this company is interesting"
+```
+
+**Example:**
+
+```
+/explore CRWD "Dominant cybersecurity platform, high NRR, may be interesting if valuation compresses"
+```
+
+This will:
+1. Run the 7-Point Asymmetric Compounder scorecard
+2. Calculate growth/quality metrics (Rule of X, NRR, LTV/CAC)
+3. Assess competitive moat
+4. Create a file in `watchlist-exploratory/CRWD.md`
+
+### The 7-Point Scorecard
+
+| # | Test | Pass Criteria |
+|---|------|---------------|
+| 1 | Opportunity | Massive TAM + #1 position |
+| 2 | Efficiency | Rule of X > 40 |
+| 3 | Stickiness | NRR > 115% |
+| 4 | Unit Economics | LTV/CAC > 3x |
+| 5 | Moat | Network effect / Data / Switching costs |
+| 6 | Culture | Founder-led |
+| 7 | Valuation | Y5 FCF Yield 3-5% on entry |
+
+**Key Metrics:**
+- **Rule of X:** $(Growth\% \times 2) + FCF\ Margin\% > 40$
+- **NRR:** Net Revenue Retention >115%
+- **LTV/CAC:** >3x lifetime value vs acquisition cost
+
+### Important Differences from `/research`
+
+| Aspect | `/research` | `/explore` |
+|--------|-------------|------------|
+| Framework | MCF value | Asymmetric Compounder |
+| Storage | `watchlist/` → `positions/` | `watchlist-exploratory/` only |
+| Decision traces | Yes (when position opened) | No |
+| Position file template | MCF-focused | Growth/quality-focused |
+| Purpose | Active evaluation for portfolio | Tracking for future reference |
+
+**Note:** `/explore` does NOT create decision traces because these are not Polaris positions. This is intentional—exploratory research is for tracking ideas outside our mandate, not for active portfolio management.
+
+### When Exploratory Becomes Actionable
+
+If a company you've been tracking via `/explore` eventually becomes interesting for the MCF portfolio (e.g., valuation compresses, growth matures), run `/research` to evaluate through the MCF lens. Don't convert exploratory files directly—the frameworks measure different things.
 
 ---
 
@@ -677,7 +745,8 @@ When a change is approved:
 
 | Command | When to Use |
 |---------|-------------|
-| `/research TICKER` | Initial look at new idea |
+| `/research TICKER` | Initial look at new idea (MCF framework) |
+| `/explore TICKER` | Track growth/quality ideas outside MCF mandate |
 | `/watchlist` | Review all positions under consideration |
 | `/classify-capex TICKER` | Deep CapEx analysis |
 | `/stress-test TICKER` | Challenge your thesis |
