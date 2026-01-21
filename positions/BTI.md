@@ -11,7 +11,7 @@
 | Position Category | Core Holding |
 
 ## ALERTS
-- **Near Max Position:** Current size 5.5% approaching 5% at-cost limit (entered at lower cost basis)
+- **Near Max Position:** Current size 5.5% approaching 6% at-cost limit (entered at lower cost basis)
 
 ## Valuation
 | Metric | At Entry | Current |
