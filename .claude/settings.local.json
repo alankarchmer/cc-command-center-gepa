@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(find:*)",
-      "WebSearch"
+      "WebSearch",
+      "mcp__exa__web_search_advanced_exa"
     ]
   }
 }
