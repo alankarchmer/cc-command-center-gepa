@@ -90,7 +90,7 @@
 
 ---
 
-## 📋 Command Cheat Sheet
+## 📋 Skill Usage Examples
 
 ### Get Stock Price
 ```

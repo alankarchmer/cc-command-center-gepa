@@ -204,10 +204,16 @@ The system serves two personas: a **Claude Code Manager** (power user maintainin
 }
 ```
 
-**For the Portfolio Manager**, pre-built slash commands provide simplified access:
+**For the Portfolio Manager**, pre-built skills provide simplified access:
 
 ```markdown
-# .claude/commands/user/portfolio-check.md
+# .claude/skills/portfolio-check/SKILL.md
+---
+name: portfolio-check
+description: Quick portfolio overview with risk flags
+disable-model-invocation: true
+---
+
 Review my current portfolio and provide:
 1. Total value and top 5 holdings by percentage
 2. Sector allocation with any overweights flagged
@@ -215,7 +221,7 @@ Review my current portfolio and provide:
 Keep response concise and actionable. No jargon.
 ```
 
-The PM invokes `/user:portfolio-check` for instant analysis without understanding the underlying architecture. A Haiku-powered subagent handles simple queries for faster responses:
+The PM invokes `/portfolio-check` for instant analysis without understanding the underlying architecture. A Haiku-powered subagent handles simple queries for faster responses:
 
 ```yaml
 # .claude/agents/portfolio-assistant.md
@@ -308,10 +314,9 @@ portfolio-command-center/
 ├── .claude/
 │   ├── CLAUDE.md              # Main project context
 │   ├── agents/                # Subagent definitions
-│   ├── commands/              # Slash commands
+│   ├── skills/                # All skills (auto-triggered + invocable)
 │   └── rules/                 # Domain-specific rules
 ├── .mcp.json                  # Data source configs
-├── skills/                    # Custom skill packages
 ├── tests/                     # Validation suite
 └── CHANGELOG.md               # Version history
 ```

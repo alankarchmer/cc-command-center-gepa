@@ -1228,17 +1228,15 @@ portfolio-command-center/
 │   │   ├── pnl-analyst.md           # Attribution analysis
 │   │   ├── screener.md              # Natural language screening
 │   │   └── macro-analyst.md         # Regime assessment
-│   ├── commands/
-│   │   └── user/
-│   │       ├── research.md          # Initialize new research
-│   │       ├── stress-test.md       # Run devil's advocate
-│   │       ├── health-check.md      # Portfolio risk check
-│   │       ├── trim.md              # Reduce position
-│   │       ├── explain-pnl.md       # P&L attribution
-│   │       ├── screen.md            # Run stock screen
-│   │       ├── save-screen.md       # Save screen definition
-│   │       ├── macro.md             # Macro regime report
-│   │       └── regime-check.md      # Quick regime check
+│   ├── skills/                      # All skills (39 total)
+│   │   ├── research/SKILL.md       # Initialize new research
+│   │   ├── stress-test/SKILL.md    # Devil's advocate analysis
+│   │   ├── health-check/SKILL.md   # Portfolio risk check
+│   │   ├── trim/SKILL.md           # Reduce position
+│   │   ├── screen/SKILL.md         # Run stock screen
+│   │   ├── macro/SKILL.md          # Macro regime report
+│   │   ├── mcf-valuation/SKILL.md  # Auto-triggered MCF analysis
+│   │   └── ...                      # (39 skills total)
 │   ├── screens/                     # Saved screen definitions
 │   │   └── quality-growth.md
 │   └── rules/
@@ -1308,10 +1306,10 @@ portfolio-command-center/
 
 ---
 
-## Quick Reference: All Slash Commands
+## Quick Reference: All Skills
 
-| Command | Purpose | Subagent Used |
-|---------|---------|---------------|
+| Skill | Purpose | Subagent Used |
+|-------|---------|---------------|
 | `/research [ticker]` | Initialize new investment research | equity-researcher |
 | `/stress-test [ticker]` | Run devil's advocate analysis | devils-advocate |
 | `/health-check` | Daily portfolio risk check | risk-monitor |

@@ -29,25 +29,23 @@ For detailed workflow examples, see the [Quick Start Guide](docs/QUICK_START.md)
 
 ---
 
-## Skills vs Slash Commands
+## Available Skills
 
-This system uses two types of Claude Code capabilities.
+All capabilities are implemented as **skills** in `.claude/skills/`. Some activate automatically when Claude recognizes your intent, while most require explicit `/skill-name` invocation.
 
-### Skills (Automatic)
+### Auto-Triggered Skills
 
-**Skills activate automatically** when Claude recognizes your request matches a skill's purpose.
+These skills activate automatically when Claude recognizes your request:
 
 | Skill | Triggers when you ask about... |
 |-------|-------------------------------|
 | **mcf-valuation** | Cash flow analysis, MCF yield, maintenance CapEx, valuation |
-| **portfolio-health** | Portfolio risk, position sizes, concentration limits |
-| **thesis-challenger** | Bear cases, what could go wrong, stress testing |
-| **macro-regime** | Market conditions, economic cycle, risk-on/off |
-| **stock-screening** | Finding investment ideas, filtering by MCF criteria |
+| **stress-test** | Bear cases, what could go wrong, stress testing |
+| **company-research** | Company discovery, finding companies matching criteria |
 
-### Slash Commands (Explicit)
+### Invocable Skills (`/skill-name`)
 
-**Slash commands require explicit invocation** with `/command`. The system includes 38 commands organized by function:
+Invoke these with `/name`. The system includes 39 skills organized by function:
 
 #### Daily Operations
 | Command | Description |
@@ -145,8 +143,7 @@ This system uses two types of Claude Code capabilities.
 │   │   ├── screener.md              # Natural language screening
 │   │   ├── thesis-drift-detector.md # Value-to-growth drift detection
 │   │   └── watchlist-monitor.md     # Daily surveillance
-│   ├── commands/user/               # 31 slash commands
-│   ├── skills/                      # Auto-triggered capabilities (5)
+│   ├── skills/                      # All capabilities (39 skills)
 │   ├── screens/                     # Saved screen definitions
 │   ├── rules/                       # Risk rules and constraints
 │   └── laboratory/                  # Framework evolution system

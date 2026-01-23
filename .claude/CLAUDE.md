@@ -10,19 +10,19 @@
 | Task Type | Model | Examples |
 |-----------|-------|----------|
 | **Haiku** | Quick, simple tasks | Price lookups, simple formatting, index updates |
-| **Sonnet** | Analysis & commands | `/research`, `/stress-test`, `/morning-brief`, MCF calculations, earnings analysis, all subagent tasks |
+| **Sonnet** | Analysis & skills | `/research`, `/stress-test`, `/morning-brief`, MCF calculations, earnings analysis, all subagent tasks |
 | **Opus** | Code development only | Building new features, writing new scripts, complex refactoring of the command center itself |
 
 **Default Rule:** When spawning Task agents for portfolio analysis, research, or command execution, **always specify `model: "sonnet"`** (or `model: "haiku"` for trivial tasks).
 
 **Opus is reserved for:**
 - Writing new Python scripts
-- Creating new skills/commands
+- Creating new skills
 - Architectural changes to the command center
 - Complex debugging of system code
 
 **Never use Opus for:**
-- Running existing commands (`/research`, `/stress-test`, etc.)
+- Running existing skills (`/research`, `/stress-test`, etc.)
 - Portfolio analysis or MCF calculations
 - Morning briefings or earnings extraction
 - Any routine analytical work
@@ -70,7 +70,7 @@
 
 **Default Rules:**
 
-1. **For `/research` and `/explore` commands:**
+1. **For `/research` and `/explore` skills:**
    - Use **Alpha Vantage** for all financial data (prices, statements, ratios)
    - Use **Exa MCP** for company discovery and qualitative context
    - Use **Parallel Deep Research** for comprehensive thesis analysis
@@ -375,7 +375,7 @@ PROPOSED → UNDER_REVIEW → TESTING → APPROVED → IMPLEMENTED
 - `FRAMEWORK_PROPOSALS.md` — Pending change proposals with evidence
 - `hypotheses/` — Testable hypotheses for improvement
 
-**Commands:**
+**Skills:**
 - `/lab-stress-test` — Challenge framework assumptions
 - `/lab-debate "proposition"` — Structured debate on methodology questions
 - `/lab-hypothesis [area]` — Generate testable hypotheses
@@ -416,8 +416,8 @@ Traditional systems capture outcomes (buy, sell, hold) but lose the reasoning. W
 
 Decision traces are captured **automatically** in the execution path—no manual logging required:
 
-| Command | Auto-Logs | When |
-|---------|-----------|------|
+| Skill | Auto-Logs | When |
+|-------|-----------|------|
 | `/research` | `ENTRY` | When user explicitly decides to open position |
 | `/trim` | `REBALANCE` | When position size changes |
 | `/override` | `OVERRIDE` | When rule is overridden |
@@ -425,10 +425,10 @@ Decision traces are captured **automatically** in the execution path—no manual
 | `/drift-check` | `THESIS_UPDATE` | When drift detected (🟡/🔴) OR on scheduled periodic reviews |
 | `/regime-check` | `REGIME_SHIFT` | When regime classification changes |
 
-**Manual Commands (still available):**
+**Manual Skills (available for explicit logging):**
 
-| Command | Purpose |
-|---------|---------|
+| Skill | Purpose |
+|-------|---------|
 | `/log-entry TICKER` | Manually log entry (only if entering position without using /research) |
 | `/log-exit TICKER` | **Required:** Manually log exit with outcome evaluation (not auto-logged) |
 | `/log-rebalance TICKER` | Manually log rebalancing (only if trimming without using /trim) |

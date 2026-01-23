@@ -127,7 +127,7 @@ Searches for precedents, then auto-logs an **OVERRIDE decision trace**. You'll b
 
 ---
 
-## Command Cheat Sheet
+## Skill Reference
 
 | Task | Command |
 |------|---------|
@@ -164,7 +164,7 @@ Searches for precedents, then auto-logs an **OVERRIDE decision trace**. You'll b
 
 - Read the full [Workflow Guide](./WORKFLOW_GUIDE.md) for detailed examples
 - Review [CLAUDE.md](../.claude/CLAUDE.md) for complete investment philosophy
-- Explore the Laboratory commands (`/lab-*`) for framework evolution
+- Explore the Laboratory skills (`/lab-*`) for framework evolution
 
 ---
 

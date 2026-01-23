@@ -734,17 +734,17 @@ When a change is approved:
 
 ## Quick Reference
 
-### Daily Commands
+### Daily Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/morning-brief` | Start of each trading day |
 | `/discipline-check` | Weekly or when concerned |
 
-### Research Commands
+### Research Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/research TICKER` | Initial look at new idea (MCF framework) |
 | `/explore TICKER` | Track growth/quality ideas outside MCF mandate |
 | `/watchlist` | Review all positions under consideration |
@@ -752,40 +752,40 @@ When a change is approved:
 | `/stress-test TICKER` | Challenge your thesis |
 | `/peer-mcf TICKER` | Validate estimates |
 
-### Monitoring Commands
+### Monitoring Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/drift-check TICKER` | Check single position for drift |
 | `/portfolio-drift` | Quarterly portfolio review |
 | `/free-upside` | Validate "growth for free" philosophy |
 
-### Earnings Commands
+### Earnings Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/parse-earnings TICKER` | After earnings call |
 | `/earnings-season` | During earnings season |
 
-### Discipline Commands
+### Discipline Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/trim TICKER %` | Reduce position size |
 | `/override TICKER "reason"` | Document rule exception |
 | `/override-review` | Monthly accountability |
 
 ### Geographic/Thematic
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/japan-governance` | Monitor Japan positions |
 | `/macro` | Macro environment check |
 
-### Laboratory Commands
+### Laboratory Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/lab-stress-test` | Challenge framework |
 | `/lab-research "question"` | Deep dive research |
 | `/lab-debate "proposition"` | Structured debate |
@@ -793,10 +793,10 @@ When a change is approved:
 | `/lab-alternative "framework"` | Explore alternatives |
 | `/lab-changelog` | Track framework evolution |
 
-### Decision Trace Commands
+### Decision Trace Skills
 
-| Command | When to Use |
-|---------|-------------|
+| Skill | When to Use |
+|-------|-------------|
 | `/query-decisions` | Search decision history |
 | `/find-precedent` | Find similar past decisions |
 | `/decision-audit TICKER` | Full position decision timeline |
