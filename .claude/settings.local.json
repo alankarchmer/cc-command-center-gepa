@@ -6,11 +6,14 @@
       "mcp__exa__web_search_advanced_exa",
       "mcp__alphavantage__TOOL_LIST",
       "mcp__alphavantage__TOOL_GET",
-      "mcp__alphavantage__TOOL_CALL"
+      "mcp__alphavantage__TOOL_CALL",
+      "Bash(ls:*)",
+      "mcp__exa__company_research"
     ]
   },
   "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
-    "alphavantage"
+    "alphavantage",
+    "exa"
   ]
 }

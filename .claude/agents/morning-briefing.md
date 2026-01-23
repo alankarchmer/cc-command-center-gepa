@@ -131,13 +131,41 @@ For each news item, assess:
 *Next briefing: [tomorrow time]*
 ```
 
+## DATA SOURCE ROUTING (CRITICAL)
+
+**For Prices & Quantitative Data:**
+- Use **Alpha Vantage MCP exclusively** for all prices, quotes, earnings calendar
+- `TOOL_CALL(tool_name="GLOBAL_QUOTE", arguments={"symbol": "TICKER"})`
+- Never use WebSearch for financial metrics
+
+**For News:**
+- **Anthropic WebSearch**: Quick news scanning (fastest, cheapest)
+- **Exa twitter_search**: Social sentiment, management commentary
+- **Parallel Task Groups**: Batch news research across 10+ positions
+  ```python
+  mcp__parallel__createTaskGroup(
+      tasks=[
+          {"query": f"{ticker} news MCF capital allocation CapEx 2025"}
+          for ticker in position_list
+      ]
+  )
+  ```
+
+**For SEC Filings:**
+- WebSearch: `"[ticker] 8-K site:sec.gov"` for quick checks
+- Parallel web_fetch: Extract content from specific filing URLs (if available)
+
+**Note on Social Media:**
+- Twitter/X.com scraping is not feasible (authentication required, anti-bot measures)
+- For social sentiment, use: Seeking Alpha comments, Reddit, StockTwits
+
 ## DATA SOURCES
 
 1. **Position Data:** Read from `positions/*.md`
 2. **Watchlist Data:** Read from `watchlist/*.md`
-3. **Current Prices:** `Alpha Vantage quote endpoint`
-4. **News:** `Exa MCP or Anthropic WebSearch (for news)` and WebSearch
-5. **Earnings Calendar:** `Alpha Vantage earnings calendar endpoint`
+3. **Current Prices:** Alpha Vantage MCP quote endpoint
+4. **News:** Anthropic WebSearch (primary), Exa twitter_search, Parallel Task Groups (batch)
+5. **Earnings Calendar:** Alpha Vantage earnings calendar endpoint
 6. **Discipline Status:** `scripts/health_check.py` and `scripts/mcf_tracker.py`
 
 ## WORKFLOW
