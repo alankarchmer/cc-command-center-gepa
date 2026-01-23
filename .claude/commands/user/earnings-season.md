@@ -6,7 +6,7 @@ description: Process all portfolio company earnings for the current week
 
 ### Step 1: Identify This Week's Earnings
 
-Use `mcp__yahoo-finance__get_earning_dates` for each position to identify companies reporting this week.
+Use `Alpha Vantage earnings calendar endpoint` for each position to identify companies reporting this week.
 
 Read all position files from `positions/*.md` to get the ticker list.
 

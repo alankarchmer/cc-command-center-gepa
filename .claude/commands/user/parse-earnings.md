@@ -15,7 +15,7 @@ arguments:
 
 If $ARGUMENTS.quarter is provided, use it.
 Otherwise, determine the most recent earnings quarter for $ARGUMENTS.ticker:
-- Use `mcp__yahoo-finance__get_earning_dates` to find recent earnings dates
+- Use `Alpha Vantage earnings calendar endpoint` to find recent earnings dates
 - Select the most recent completed quarter
 
 ### Step 2: Obtain Transcript

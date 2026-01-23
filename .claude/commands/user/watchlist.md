@@ -38,7 +38,7 @@ For each watchlist file, read and extract:
 For each ticker, use Yahoo Finance MCP to get current price:
 
 ```
-mcp__yahoo-finance__get_current_stock_price symbol=$TICKER
+Alpha Vantage quote endpoint symbol=$TICKER
 ```
 
 Calculate:

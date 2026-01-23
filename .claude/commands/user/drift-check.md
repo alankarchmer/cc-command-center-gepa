@@ -28,9 +28,9 @@ For new positions, use `/research $ARGUMENTS.ticker` first.
 ### Step 2: Fetch Current Data
 
 Use MCP tools to get current data:
-- `mcp__yahoo-finance__get_current_stock_price` for current price
-- `mcp__yahoo-finance__get_news` for recent coverage
-- `mcp__yahoo-finance__get_recommendations` for analyst sentiment
+- `Alpha Vantage quote endpoint` for current price
+- `Exa MCP or Anthropic WebSearch (for news)` for recent coverage
+- `Exa MCP or WebSearch (for analyst sentiment)` for analyst sentiment
 
 Calculate:
 - Current market cap

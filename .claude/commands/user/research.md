@@ -13,14 +13,14 @@ arguments:
 
 ### Step 1: Gather Initial Data
 
-Use the Yahoo Finance MCP tools to fetch financial data for $ARGUMENTS.ticker:
+Use the Alpha Vantage MCP tools to fetch financial data for $ARGUMENTS.ticker:
 
 **Required data:**
-- Current stock price: `mcp__yahoo-finance__get_current_stock_price`
-- Historical prices (1 year): `mcp__yahoo-finance__get_historical_stock_prices` with period="1y"
-- Income statement: `mcp__yahoo-finance__get_income_statement`
-- Cash flow statement: `mcp__yahoo-finance__get_cashflow`
-- Recent news: `mcp__yahoo-finance__get_news`
+- Current stock price: Alpha Vantage quote endpoint
+- Historical prices (1 year): Alpha Vantage time series data
+- Income statement: Alpha Vantage income statement endpoint
+- Cash flow statement: Alpha Vantage cash flow endpoint
+- Recent news: Use Exa MCP or Anthropic WebSearch for company news (NOT Alpha Vantage)
 
 ### Step 2: Dispatch Research Agent
 

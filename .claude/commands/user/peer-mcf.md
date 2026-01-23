@@ -38,8 +38,8 @@ Use WebSearch to identify 3-5 relevant peers:
 ### Step 3: Fetch Peer Financials
 
 For each peer, use MCP tools to get:
-- `mcp__yahoo-finance__get_cashflow` for CapEx and Operating CF
-- `mcp__yahoo-finance__get_income_statement` for Depreciation
+- `Alpha Vantage cash flow endpoint` for CapEx and Operating CF
+- `Alpha Vantage income statement endpoint` for Depreciation
 
 Calculate for each peer:
 - CapEx / Depreciation ratio

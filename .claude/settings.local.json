@@ -3,7 +3,14 @@
     "allow": [
       "Bash(find:*)",
       "WebSearch",
-      "mcp__exa__web_search_advanced_exa"
+      "mcp__exa__web_search_advanced_exa",
+      "mcp__alphavantage__TOOL_LIST",
+      "mcp__alphavantage__TOOL_GET",
+      "mcp__alphavantage__TOOL_CALL"
     ]
-  }
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "alphavantage"
+  ]
 }

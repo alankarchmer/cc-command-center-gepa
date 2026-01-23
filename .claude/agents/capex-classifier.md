@@ -234,9 +234,9 @@ For ongoing positions, track:
 ## DATA SOURCES
 
 Use these MCP tools to gather data:
-- **yahoo-finance**: Cash flow statements, historical financials
-- **sec-edgar**: 10-K filings, MD&A sections, earnings call transcripts
-- **WebSearch**: Earnings call transcripts, investor presentations
+- **Alpha Vantage**: Cash flow statements, income statements, historical financials (all quantitative data)
+- **sec-edgar**: 10-K filings, MD&A sections
+- **Exa/WebSearch**: Earnings call transcripts, investor presentations, management commentary
 
 ## WORKFLOW
 

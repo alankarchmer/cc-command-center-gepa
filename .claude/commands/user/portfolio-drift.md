@@ -18,7 +18,7 @@ For each position, extract:
 ### Step 2: Fetch Current Prices
 
 Use MCP tools to get current prices for all positions:
-- `mcp__yahoo-finance__get_current_stock_price` for each ticker
+- `Alpha Vantage quote endpoint` for each ticker
 
 Calculate current MCF yield for each position.
 

@@ -135,9 +135,9 @@ For each news item, assess:
 
 1. **Position Data:** Read from `positions/*.md`
 2. **Watchlist Data:** Read from `watchlist/*.md`
-3. **Current Prices:** `mcp__yahoo-finance__get_current_stock_price`
-4. **News:** `mcp__yahoo-finance__get_news` and WebSearch
-5. **Earnings Calendar:** `mcp__yahoo-finance__get_earning_dates`
+3. **Current Prices:** `Alpha Vantage quote endpoint`
+4. **News:** `Exa MCP or Anthropic WebSearch (for news)` and WebSearch
+5. **Earnings Calendar:** `Alpha Vantage earnings calendar endpoint`
 6. **Discipline Status:** `scripts/health_check.py` and `scripts/mcf_tracker.py`
 
 ## WORKFLOW

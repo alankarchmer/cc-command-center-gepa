@@ -341,18 +341,29 @@ For live data, configure API keys in `.env`:
 ```bash
 MOCK_MODE=false
 ALPHA_VANTAGE_KEY=your_key
+EXA_API_KEY=your_key
 FRED_API_KEY=your_key
 DATABASE_URI=postgresql://...
 # See .env.template for all options
 ```
 
-MCP servers configured in `.mcp.json`:
-- Alpha Vantage (quotes, historical data)
-- SEC EDGAR (10-K/10-Q filings)
-- Yahoo Finance (prices, financials)
-- FRED (economic data)
-- Google Sheets (portfolio tracking)
-- PostgreSQL (portfolio database)
+### MCP Servers
+
+**Data Sources (Project-Local):**
+- **Alpha Vantage** - Real-time quotes, historical prices, financial statements, earnings data (quantitative finance data)
+- **Exa MCP** - Company discovery, semantic search, qualitative research
+- **Parallel Task MCP** - Deep research reports, batch data enrichment
+- **Parallel Search MCP** - Quick web searches, content extraction from URLs
+- SEC EDGAR - 10-K/10-Q filings, XBRL parsing
+- FRED - Federal Reserve economic data
+- Google Sheets - Portfolio tracking spreadsheets
+- PostgreSQL - Internal portfolio database
+
+**Routing Logic:**
+- **Quantitative data** (prices, financials, ratios) → Alpha Vantage
+- **Qualitative research** (news, discovery, analysis) → Exa, Parallel, WebSearch
+
+See `.claude/QUICK_REFERENCE_DATA_SOURCES.md` for detailed routing guide.
 
 ---
 

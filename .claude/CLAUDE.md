@@ -29,33 +29,67 @@
 
 ---
 
-## Web Search Tool Selection
+## Data Source Routing Rules
 
-**You have three web search tools available. Use them according to this decision matrix:**
+**CRITICAL: Use the right tool for the right data type.**
+
+### Quantitative Finance Data → Alpha Vantage MCP ONLY
+
+**For ALL quantitative/numerical financial data, use Alpha Vantage MCP exclusively:**
+
+| Data Type | Alpha Vantage Tool | Use For |
+|-----------|-------------------|---------|
+| **Real-time prices** | Stock quotes | Current price, daily updates, portfolio valuation |
+| **Historical prices** | Time series data | Price history, charts, volatility calculations |
+| **Financials** | Income statements, balance sheets, cash flow | MCF calculations, fundamental analysis |
+| **Market data** | Trading volume, market cap, ratios | Screening, valuation metrics |
+| **Earnings data** | EPS, earnings dates | Quarterly tracking, calendar planning |
+
+**Alpha Vantage connection:** `https://mcp.alphavantage.co/mcp?apikey=V7F2S1AIKWDXVD3G`
+
+**NEVER use Yahoo Finance, Parallel, Exa, or WebSearch for:**
+- Stock prices (current or historical)
+- Financial statements (income, balance sheet, cash flow)
+- Market cap, P/E ratios, or other quantitative metrics
+- Trading volume or technical indicators
+- Dividend data or earnings dates
+
+---
+
+### Qualitative Research → Web Search Tools
+
+**For non-quantitative research, use this decision matrix:**
 
 | Use Case | Tool | When to Use | Example |
 |----------|------|-------------|---------|
 | **Company Discovery** | Exa MCP (`web_search_advanced_exa`) | Finding companies by criteria, building lists, semantic company search | "Find all Japanese auto suppliers with market cap >$1B" |
-| **Deep Research** | Parallel Task MCP (`create_deep_research_task`) | Comprehensive research reports requiring synthesis across many sources | "Deep research on Toyota's capital allocation strategy" |
-| **Quick Facts** | Anthropic WebSearch | Simple factual queries, recent news, quick validation | "What was Tesla's latest earnings date?" |
+| **Deep Research** | Parallel Task MCP (`createDeepResearch`) | Comprehensive research reports requiring synthesis across many sources | "Deep research on Toyota's capital allocation strategy" |
+| **Quick Facts** | Anthropic WebSearch | Simple factual queries, recent news, quick validation | "What is Toyota's latest sustainability initiative?" |
 | **Content Extraction** | Parallel Search MCP (`web_fetch`) | Extracting content from specific URLs | "Fetch the 10-K filing from this SEC link" |
-| **Multi-Query Research** | Parallel Task MCP (`create_task_group`) | Batch research across multiple items | "Research all 10 watchlist companies for earnings updates" |
+| **Multi-Query Research** | Parallel Task MCP (`createTaskGroup`) | Batch research across multiple items | "Research all 10 watchlist companies for governance updates" |
 
 **Default Rules:**
 
-1. **For `/research` and `/explore` commands:** Use Exa MCP for company discovery, then Parallel Deep Research for comprehensive analysis
-2. **For quick factual checks during analysis:** Use Anthropic WebSearch (fastest, cheapest)
+1. **For `/research` and `/explore` commands:**
+   - Use **Alpha Vantage** for all financial data (prices, statements, ratios)
+   - Use **Exa MCP** for company discovery and qualitative context
+   - Use **Parallel Deep Research** for comprehensive thesis analysis
+2. **For quick factual checks:** Use Anthropic WebSearch (fastest, cheapest)
 3. **For batch enrichment workflows:** Use Parallel Task MCP with task groups
-4. **When in doubt:** Start with Exa for discovery, then escalate to Parallel Deep Research if deeper synthesis needed
+4. **When in doubt:**
+   - Quantitative/numerical → Alpha Vantage
+   - Qualitative/narrative → Start with Exa for discovery, then escalate to Parallel Deep Research
 
 **Cost Optimization:**
-- Anthropic WebSearch: Cheapest, use for simple queries
-- Exa MCP: Moderate cost, best for structured company data
-- Parallel MCPs: Higher cost but highest quality for complex research
+- Alpha Vantage: Primary source for all finance data
+- Anthropic WebSearch: Cheapest, use for simple non-financial queries
+- Exa MCP: Moderate cost, best for structured company discovery
+- Parallel MCPs: Higher cost but highest quality for complex qualitative research
 
 **Quality Hierarchy:**
+- Stock data/financials → Alpha Vantage MCP
 - Simple fact → Anthropic WebSearch
-- Company data → Exa MCP
+- Company discovery → Exa MCP
 - Deep synthesis → Parallel Deep Research
 - Batch work → Parallel Task Groups
 

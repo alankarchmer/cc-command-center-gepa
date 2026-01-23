@@ -16,7 +16,7 @@ Read all watchlist files from `watchlist/*.md`:
 ### Step 2: Fetch Current Prices
 
 For all positions and watchlist names:
-- Use `mcp__yahoo-finance__get_current_stock_price` to get current prices
+- Use `Alpha Vantage quote endpoint` to get current prices
 - Calculate overnight changes (vs. prior close if available)
 
 ### Step 3: Calculate MCF Yield Changes
@@ -36,7 +36,7 @@ Identify positions with:
 ### Step 5: Search MCF-Relevant News
 
 For each position, search for overnight news:
-- Use `mcp__yahoo-finance__get_news` for each ticker
+- Use `Exa MCP or Anthropic WebSearch (for news)` for each ticker
 - Filter for MCF-relevant items:
   - CapEx announcements
   - Cash flow guidance
@@ -48,7 +48,7 @@ For each position, search for overnight news:
 
 ### Step 6: Check Earnings Calendar
 
-Use `mcp__yahoo-finance__get_earning_dates` to identify:
+Use `Alpha Vantage earnings calendar endpoint` to identify:
 - Positions reporting today
 - Positions reporting this week
 - Key dates on the calendar

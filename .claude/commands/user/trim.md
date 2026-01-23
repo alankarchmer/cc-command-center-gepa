@@ -28,7 +28,7 @@ Read `positions/$ARGUMENTS.ticker.md` to extract:
 ### Step 2: Get Current Price
 
 Use Yahoo Finance MCP to get the current market price:
-- `mcp__yahoo-finance__get_current_stock_price` with symbol=$ARGUMENTS.ticker
+- `Alpha Vantage quote endpoint` with symbol=$ARGUMENTS.ticker
 
 ### Step 3: Calculate New Position Size
 

@@ -13,14 +13,14 @@ arguments:
 
 ### Step 1: Gather Financial Data
 
-Use MCP tools to fetch 5 years of financial data for $ARGUMENTS.ticker:
+Use Alpha Vantage MCP to fetch 5 years of financial data for $ARGUMENTS.ticker:
 
 **Required data:**
-- Cash flow statement (yearly): `mcp__yahoo-finance__get_cashflow` with freq="yearly"
-- Cash flow statement (quarterly): `mcp__yahoo-finance__get_cashflow` with freq="quarterly"
-- Income statement: `mcp__yahoo-finance__get_income_statement`
-- Current stock price: `mcp__yahoo-finance__get_current_stock_price`
-- Recent news: `mcp__yahoo-finance__get_news`
+- Cash flow statement (yearly): Alpha Vantage cash flow endpoint (annual)
+- Cash flow statement (quarterly): Alpha Vantage cash flow endpoint (quarterly)
+- Income statement: Alpha Vantage income statement endpoint
+- Current stock price: Alpha Vantage quote endpoint
+- Recent news: Use Exa MCP or Anthropic WebSearch (NOT Alpha Vantage)
 
 ### Step 2: Determine Analysis Depth
 
