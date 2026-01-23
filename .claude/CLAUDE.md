@@ -29,6 +29,38 @@
 
 ---
 
+## Web Search Tool Selection
+
+**You have three web search tools available. Use them according to this decision matrix:**
+
+| Use Case | Tool | When to Use | Example |
+|----------|------|-------------|---------|
+| **Company Discovery** | Exa MCP (`web_search_advanced_exa`) | Finding companies by criteria, building lists, semantic company search | "Find all Japanese auto suppliers with market cap >$1B" |
+| **Deep Research** | Parallel Task MCP (`create_deep_research_task`) | Comprehensive research reports requiring synthesis across many sources | "Deep research on Toyota's capital allocation strategy" |
+| **Quick Facts** | Anthropic WebSearch | Simple factual queries, recent news, quick validation | "What was Tesla's latest earnings date?" |
+| **Content Extraction** | Parallel Search MCP (`web_fetch`) | Extracting content from specific URLs | "Fetch the 10-K filing from this SEC link" |
+| **Multi-Query Research** | Parallel Task MCP (`create_task_group`) | Batch research across multiple items | "Research all 10 watchlist companies for earnings updates" |
+
+**Default Rules:**
+
+1. **For `/research` and `/explore` commands:** Use Exa MCP for company discovery, then Parallel Deep Research for comprehensive analysis
+2. **For quick factual checks during analysis:** Use Anthropic WebSearch (fastest, cheapest)
+3. **For batch enrichment workflows:** Use Parallel Task MCP with task groups
+4. **When in doubt:** Start with Exa for discovery, then escalate to Parallel Deep Research if deeper synthesis needed
+
+**Cost Optimization:**
+- Anthropic WebSearch: Cheapest, use for simple queries
+- Exa MCP: Moderate cost, best for structured company data
+- Parallel MCPs: Higher cost but highest quality for complex research
+
+**Quality Hierarchy:**
+- Simple fact → Anthropic WebSearch
+- Company data → Exa MCP
+- Deep synthesis → Parallel Deep Research
+- Batch work → Parallel Task Groups
+
+---
+
 ## Investment Philosophy
 
 Polaris Capital is a global value fund built on a **Maintenance Cash Flow** framework. We do not pay for growth. We buy businesses at prices justified entirely by their current steady-state earnings power—any growth that materializes is upside we got for free.
