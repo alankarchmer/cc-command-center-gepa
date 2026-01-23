@@ -231,6 +231,6 @@ If initial screen returns too many or too few results:
 ## Integration
 
 After screening:
-- `/research [TICKER]` - Full due diligence
+- `/company-research [TICKER]` - Full due diligence
 - `/stress-test [TICKER]` - Challenge the thesis
 - `/save-screen [name]` - Save for reuse
