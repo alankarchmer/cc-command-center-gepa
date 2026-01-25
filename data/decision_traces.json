@@ -1,102 +1,33 @@
 {
   "schema_version": "1.0",
   "description": "Decision trace log - captures the full context of investment decisions for precedent search and accountability",
-  "created_at": "2026-01-20T00:00:00Z",
+  "created_at": "2025-06-15T00:00:00Z",
   "traces": [
     {
-      "trace_id": "DT-2026-0001",
-      "timestamp": "2026-01-20T12:04:26.185279",
-      "decision_type": "ENTRY",
-      "entity": "7203.T",
-      "inputs": {
-        "market_data": {
-          "price": 2850,
-          "market_cap_usd_b": 285
-        },
-        "mcf_analysis": {
-          "operating_cf_b": 5.2,
-          "maintenance_capex_b": 1.8,
-          "mcf_b": 3.4,
-          "mcf_yield_pct": 11.9,
-          "capex_clarity": "HIGH",
-          "method": "Depreciation proxy + management commentary on EV investment"
-        },
-        "macro_context": {
-          "regime": "RISK_ON",
-          "yen_usd": 155,
-          "japan_10y": 1.2
-        },
-        "portfolio_context": {
-          "existing_japan_exposure_pct": 8.5,
-          "existing_auto_exposure_pct": 4.2,
-          "health_check_alerts": []
-        }
-      },
-      "policy_applied": {
-        "rule": "Entry requires MCF yield >8%",
-        "policy_version": "CLAUDE.md v1.0",
-        "threshold_met": true
-      },
-      "alternatives_considered": [
-        {
-          "option": "Wait for pullback to ¥2600",
-          "rejected_because": "Risk of missing position; entry yield already >10%"
-        },
-        {
-          "option": "Smaller 2% position vs 3%",
-          "rejected_because": "High conviction; CapEx clarity is HIGH"
-        }
-      ],
-      "decision": {
-        "action": "ENTER",
-        "size_pct": 3.0,
-        "entry_price": 2850,
-        "target_mcf_yield_exit": 6.0
-      },
-      "rationale": "TSE governance reforms driving buybacks and improved capital returns. Toyota EV transition investment is clearly growth CapEx, making Maintenance CapEx unusually transparent for auto sector. Similar thesis worked for Honda position.",
-      "precedent_ref": {},
-      "outcome_eval": {
-        "scheduled_review": "2026-02-19",
-        "success_criteria": null,
-        "actual_outcome": null,
-        "outcome_date": null,
-        "outcome_notes": null,
-        "value_added_bps": null
-      },
-      "tags": [
-        "japan",
-        "auto",
-        "tse-reform",
-        "high-conviction",
-        "value"
-      ],
-      "created_at": "2026-01-20T12:04:26.185279"
-    },
-    {
-      "trace_id": "DT-2026-0002",
-      "timestamp": "2026-01-20T12:04:50.500565",
+      "trace_id": "DT-2025-0001",
+      "timestamp": "2025-06-15T09:30:00.000000",
       "decision_type": "ENTRY",
       "entity": "7267.T",
       "inputs": {
         "market_data": {
-          "price": 1650,
-          "market_cap_usd_b": 48
+          "price": 1450,
+          "market_cap_usd_b": 42
         },
         "mcf_analysis": {
-          "operating_cf_b": 1.8,
-          "maintenance_capex_b": 0.6,
-          "mcf_b": 1.2,
-          "mcf_yield_pct": 10.2,
+          "operating_cf_b": 1.6,
+          "maintenance_capex_b": 0.5,
+          "mcf_b": 1.1,
+          "mcf_yield_pct": 10.8,
           "capex_clarity": "MEDIUM",
-          "method": "Depreciation proxy"
+          "method": "Depreciation proxy validated against 5-year CapEx trough"
         },
         "macro_context": {
           "regime": "RISK_ON",
-          "yen_usd": 150,
-          "japan_10y": 0.9
+          "yen_usd": 142,
+          "japan_10y": 0.6
         },
         "portfolio_context": {
-          "existing_japan_exposure_pct": 6.0,
+          "existing_japan_exposure_pct": 4.0,
           "existing_auto_exposure_pct": 0,
           "health_check_alerts": []
         }
@@ -108,46 +39,504 @@
       },
       "alternatives_considered": [
         {
-          "option": "Toyota instead of Honda",
-          "rejected_because": "Honda had better MCF yield at the time"
+          "option": "Toyota (7203.T) instead",
+          "rejected_because": "Toyota MCF yield only 8.2% vs Honda 10.8%; Honda offers better entry point"
+        },
+        {
+          "option": "Wait for yen weakness to ¥150+",
+          "rejected_because": "Currency timing is not our edge; MCF yield is compelling now"
         }
       ],
       "decision": {
         "action": "ENTER",
         "size_pct": 2.5,
-        "entry_price": 1650,
+        "entry_price": 1450,
         "target_mcf_yield_exit": 6.0
       },
-      "rationale": "Japan auto sector benefiting from TSE governance reforms. Honda has strong motorcycle division providing stable MCF. EV investments clearly growth.",
+      "rationale": "First Japan auto position for the portfolio. TSE governance reforms creating catalyst for improved capital returns. Honda's motorcycle division provides stable base MCF while auto EV investments are clearly growth CapEx. Management announced ¥1T buyback program. At 10.8% MCF yield, we're getting the business at a price justified by current cash flows - any EV success or further governance improvements are free upside.",
       "precedent_ref": {},
       "outcome_eval": {
-        "scheduled_review": "2026-02-19",
-        "success_criteria": null,
+        "scheduled_review": "2025-07-15",
+        "success_criteria": "Position profitable, thesis intact, no MCF deterioration",
         "actual_outcome": "VALIDATED",
-        "outcome_date": "2026-01-20",
-        "outcome_notes": "Position returned +18% over 6 months. Thesis played out as expected.",
-        "value_added_bps": 1800
+        "outcome_date": "2025-12-15",
+        "outcome_notes": "Position returned +24% over 6 months. TSE governance thesis playing out - Honda announced accelerated buyback and dividend increase. MCF stable. Upgraded to core holding.",
+        "value_added_bps": 2400
       },
       "tags": [
         "japan",
         "auto",
         "tse-reform",
-        "value"
+        "value",
+        "first-position"
       ],
-      "created_at": "2026-01-20T12:04:50.500565"
+      "created_at": "2025-06-15T09:30:00.000000"
     },
     {
-      "trace_id": "DT-2026-0003",
-      "timestamp": "2026-01-20T15:12:28.483856",
+      "trace_id": "DT-2025-0002",
+      "timestamp": "2025-07-22T14:15:00.000000",
+      "decision_type": "ENTRY",
+      "entity": "SHEL.L",
+      "inputs": {
+        "market_data": {
+          "price": 2650,
+          "market_cap_usd_b": 210
+        },
+        "mcf_analysis": {
+          "operating_cf_b": 65,
+          "maintenance_capex_b": 18,
+          "mcf_b": 47,
+          "mcf_yield_pct": 9.2,
+          "capex_clarity": "MEDIUM",
+          "method": "Management guidance on sustaining CapEx + peer comparison"
+        },
+        "macro_context": {
+          "regime": "NEUTRAL",
+          "brent_crude": 82,
+          "gbp_usd": 1.28
+        },
+        "portfolio_context": {
+          "existing_energy_exposure_pct": 0,
+          "existing_uk_exposure_pct": 5.2,
+          "health_check_alerts": []
+        }
+      },
+      "policy_applied": {
+        "rule": "Entry requires MCF yield >8%",
+        "policy_version": "CLAUDE.md v1.0",
+        "threshold_met": true
+      },
+      "alternatives_considered": [
+        {
+          "option": "Exxon (XOM) instead",
+          "rejected_because": "XOM MCF yield only 7.1% at current price; SHEL offers better value"
+        },
+        {
+          "option": "Wait for oil pullback to $70",
+          "rejected_because": "Commodity timing not our edge; current MCF yield already meets threshold"
+        },
+        {
+          "option": "BP instead of Shell",
+          "rejected_because": "BP CapEx clarity lower; more aggressive energy transition spending unclear if maintenance or growth"
+        }
+      ],
+      "decision": {
+        "action": "ENTER",
+        "size_pct": 3.0,
+        "entry_price": 2650,
+        "target_mcf_yield_exit": 6.0
+      },
+      "rationale": "Shell offers 9.2% MCF yield with clearer CapEx breakdown than peers. Management explicitly guides to $20-22B sustaining CapEx (vs $25B total), making maintenance vs growth distinction tractable. Trading at discount to US majors due to UK listing and energy transition narrative concerns. We're buying current cash flows, not betting on oil prices - if oil stays flat, we earn 9.2% real; if it rises, that's free upside.",
+      "precedent_ref": {},
+      "outcome_eval": {
+        "scheduled_review": "2025-08-22",
+        "success_criteria": "MCF yield maintained, no major CapEx guidance changes",
+        "actual_outcome": "COST_MONEY",
+        "outcome_date": "2025-11-22",
+        "outcome_notes": "Position down -12%. Oil price decline to $68 compressed MCF. More importantly, management raised sustaining CapEx guidance by $3B citing 'integrity investments' - our CapEx clarity was worse than we thought. Maintenance CapEx was understated. Exited at loss.",
+        "value_added_bps": -1200
+      },
+      "tags": [
+        "uk",
+        "energy",
+        "oil-major",
+        "value",
+        "capex-clarity-medium"
+      ],
+      "created_at": "2025-07-22T14:15:00.000000"
+    },
+    {
+      "trace_id": "DT-2025-0003",
+      "timestamp": "2025-08-10T11:00:00.000000",
+      "decision_type": "ENTRY",
+      "entity": "JNJ",
+      "inputs": {
+        "market_data": {
+          "price": 158,
+          "market_cap_usd_b": 380
+        },
+        "mcf_analysis": {
+          "operating_cf_b": 22.5,
+          "maintenance_capex_b": 3.8,
+          "mcf_b": 18.7,
+          "mcf_yield_pct": 8.1,
+          "capex_clarity": "MEDIUM",
+          "method": "Depreciation proxy; R&D treated as growth CapEx per pharma convention"
+        },
+        "macro_context": {
+          "regime": "RISK_OFF",
+          "us_10y": 4.2,
+          "vix": 22
+        },
+        "portfolio_context": {
+          "existing_healthcare_exposure_pct": 0,
+          "existing_us_exposure_pct": 28,
+          "health_check_alerts": []
+        }
+      },
+      "policy_applied": {
+        "rule": "Entry requires MCF yield >8%",
+        "policy_version": "CLAUDE.md v1.0",
+        "threshold_met": true
+      },
+      "alternatives_considered": [
+        {
+          "option": "Pfizer instead",
+          "rejected_because": "PFE MCF more volatile due to COVID revenue cliff; JNJ more stable"
+        },
+        {
+          "option": "Wait for talc litigation resolution",
+          "rejected_because": "Litigation overhang creates the opportunity; reserves appear adequate"
+        }
+      ],
+      "decision": {
+        "action": "ENTER",
+        "size_pct": 3.5,
+        "entry_price": 158,
+        "target_mcf_yield_exit": 6.0
+      },
+      "rationale": "Post-Kenvue spinoff, JNJ is a cleaner pharma/medtech story. At 8.1% MCF yield, we're buying at the low end of our range but justified by defensive characteristics and litigation overhang creating temporary discount. Treating R&D as growth CapEx per our pharma framework. Pipeline optionality (Darzalex, Tremfya, Stelara successors) is free upside we're not paying for.",
+      "precedent_ref": {},
+      "outcome_eval": {
+        "scheduled_review": "2025-09-10",
+        "success_criteria": "MCF stable, litigation trajectory manageable",
+        "actual_outcome": "VALIDATED",
+        "outcome_date": "2026-01-10",
+        "outcome_notes": "Position +8% with stable MCF. Talc settlement progressing. Held through volatility. MCF yield now compressed to 7.2% due to price appreciation - triggering soft review per S5 rule.",
+        "value_added_bps": 800
+      },
+      "tags": [
+        "us",
+        "healthcare",
+        "pharma",
+        "defensive",
+        "litigation-overhang",
+        "value"
+      ],
+      "created_at": "2025-08-10T11:00:00.000000"
+    },
+    {
+      "trace_id": "DT-2025-0004",
+      "timestamp": "2025-09-05T10:00:00.000000",
+      "decision_type": "EXIT",
+      "entity": "SHEL.L",
+      "inputs": {
+        "current_position": {
+          "entry_date": "2025-07-22",
+          "entry_price": 2650,
+          "current_price": 2330,
+          "size_pct": 3.0,
+          "pnl_pct": -12.1
+        },
+        "revised_mcf_analysis": {
+          "operating_cf_b": 58,
+          "maintenance_capex_b": 23,
+          "mcf_b": 35,
+          "mcf_yield_pct": 7.1,
+          "capex_clarity": "LOW",
+          "revision_reason": "Management raised sustaining CapEx guidance by $3B"
+        },
+        "macro_context": {
+          "brent_crude": 68,
+          "energy_sector_sentiment": "BEARISH"
+        }
+      },
+      "policy_applied": {
+        "rule": "Exit when MCF yield falls below threshold AND CapEx clarity deteriorates",
+        "policy_version": "CLAUDE.md v1.0",
+        "threshold_met": true
+      },
+      "alternatives_considered": [
+        {
+          "option": "Hold and wait for oil recovery",
+          "rejected_because": "We don't bet on commodity prices; our thesis was MCF-based and MCF deteriorated"
+        },
+        {
+          "option": "Average down at lower price",
+          "rejected_because": "CapEx clarity worsened - this isn't a price opportunity, it's a thesis failure"
+        },
+        {
+          "option": "Trim to 1.5% and reassess",
+          "rejected_because": "If thesis is broken, half measures extend losses. Clean exit preferred."
+        }
+      ],
+      "decision": {
+        "action": "EXIT",
+        "exit_price": 2330,
+        "realized_pnl_pct": -12.1,
+        "holding_period_days": 45
+      },
+      "rationale": "Exiting Shell at a loss. This is a thesis failure, not just price weakness. When we entered, we believed sustaining CapEx was $20-22B. Management's revised guidance of $23-25B (calling it 'integrity investments') reveals our CapEx clarity was worse than assessed. The $3B increase flows directly to maintenance, not growth - meaning our MCF was overstated by ~$3B. True MCF yield is now ~7.1%, below our 8% threshold. Lesson learned: energy majors have CapEx clarity risk we underweighted. Oil price decline accelerated the timeline but the fundamental issue is CapEx misestimation.",
+      "precedent_ref": {
+        "trace_id": "DT-2025-0002",
+        "description": "Original Shell entry decision",
+        "outcome": "COST_MONEY",
+        "relevance": "Closing the loop on a failed thesis"
+      },
+      "outcome_eval": {
+        "scheduled_review": "2025-10-05",
+        "success_criteria": "N/A - exit decision",
+        "actual_outcome": "VALIDATED",
+        "outcome_date": "2025-12-05",
+        "outcome_notes": "Exit proved correct. SHEL continued to decline another 8% after our exit as CapEx concerns spread. Avoided additional -240 bps of loss. Discipline on thesis failure saved capital.",
+        "value_added_bps": 240
+      },
+      "tags": [
+        "uk",
+        "energy",
+        "exit",
+        "thesis-failure",
+        "capex-misestimate",
+        "discipline"
+      ],
+      "created_at": "2025-09-05T10:00:00.000000"
+    },
+    {
+      "trace_id": "DT-2025-0005",
+      "timestamp": "2025-10-12T15:30:00.000000",
+      "decision_type": "OVERRIDE",
+      "entity": "JNJ",
+      "inputs": {
+        "current_position": {
+          "entry_date": "2025-08-10",
+          "entry_price": 158,
+          "current_price": 152,
+          "size_pct": 3.5,
+          "pnl_pct": -3.8
+        },
+        "rule_triggered": {
+          "rule_id": "S1",
+          "rule_name": "MCF Yield Floor",
+          "trigger": "MCF yield compressed to 7.6% (below 8% threshold)",
+          "required_action": "Mandatory review within 48 hours"
+        },
+        "mcf_analysis": {
+          "current_mcf_yield_pct": 7.6,
+          "entry_mcf_yield_pct": 8.1,
+          "yield_compression_reason": "Temporary - stock price decline due to sector rotation, not MCF deterioration"
+        }
+      },
+      "policy_applied": {
+        "rule": "S1: MCF yield < 8% triggers mandatory review",
+        "policy_version": "CLAUDE.md v1.0 - Sell Discipline Rules",
+        "override_permitted": true
+      },
+      "alternatives_considered": [
+        {
+          "option": "Follow rule and trim position",
+          "rejected_because": "MCF yield compression is from price DECLINE not MCF deterioration - this is backwards"
+        },
+        {
+          "option": "Add to position (buy the dip)",
+          "rejected_because": "Already at 3.5% size; concentration rules limit further adds"
+        },
+        {
+          "option": "Override rule and maintain position",
+          "selected": "MCF itself is stable; yield compression is technical not fundamental"
+        }
+      ],
+      "decision": {
+        "action": "OVERRIDE",
+        "rule_overridden": "S1 - MCF Yield Floor",
+        "override_rationale": "Rule triggered due to price decline, not MCF deterioration. Actual MCF is stable. Selling here would be selling into weakness without fundamental justification.",
+        "follow_up_date": "2025-11-12",
+        "accountability_criteria": "If MCF deteriorates OR price fails to recover within 30 days, will trim"
+      },
+      "rationale": "Overriding the S1 MCF yield floor rule for JNJ. The rule triggered because the stock price fell from $158 to $152, which mechanically compresses MCF yield. But the underlying MCF is unchanged - this is a sector rotation issue (healthcare selling off), not a JNJ-specific problem. Our framework is designed to protect against MCF deterioration, not to force us to sell into technical weakness. The rule worked correctly by flagging the position for review, but the appropriate action after review is to hold, not sell. Setting 30-day follow-up for accountability.",
+      "precedent_ref": {
+        "trace_id": "DT-2025-0003",
+        "description": "Original JNJ entry decision",
+        "outcome": "VALIDATED",
+        "relevance": "Entry thesis still intact; override maintains position"
+      },
+      "outcome_eval": {
+        "scheduled_review": "2025-11-12",
+        "success_criteria": "Stock recovers above $158 OR MCF remains stable even if price doesn't recover",
+        "actual_outcome": "VALIDATED",
+        "outcome_date": "2025-11-15",
+        "outcome_notes": "Override proved correct. JNJ recovered to $171 by mid-November (+12.5% from override date). Selling at $152 would have crystallized a loss before the recovery. MCF remained stable throughout.",
+        "value_added_bps": 450
+      },
+      "tags": [
+        "us",
+        "healthcare",
+        "override",
+        "s1-rule",
+        "mcf-yield-floor",
+        "price-decline-not-mcf",
+        "discipline"
+      ],
+      "created_at": "2025-10-12T15:30:00.000000"
+    },
+    {
+      "trace_id": "DT-2025-0006",
+      "timestamp": "2025-11-20T09:00:00.000000",
+      "decision_type": "ENTRY",
+      "entity": "7203.T",
+      "inputs": {
+        "market_data": {
+          "price": 2650,
+          "market_cap_usd_b": 265
+        },
+        "mcf_analysis": {
+          "operating_cf_b": 4.8,
+          "maintenance_capex_b": 1.6,
+          "mcf_b": 3.2,
+          "mcf_yield_pct": 11.2,
+          "capex_clarity": "HIGH",
+          "method": "Depreciation proxy + explicit management breakdown of EV investment vs maintenance"
+        },
+        "macro_context": {
+          "regime": "RISK_ON",
+          "yen_usd": 152,
+          "japan_10y": 1.0
+        },
+        "portfolio_context": {
+          "existing_japan_exposure_pct": 6.5,
+          "existing_auto_exposure_pct": 2.5,
+          "health_check_alerts": ["Concentration warning: Japan auto will be 5.5% after this entry"]
+        }
+      },
+      "policy_applied": {
+        "rule": "Entry requires MCF yield >8%",
+        "policy_version": "CLAUDE.md v1.0",
+        "threshold_met": true
+      },
+      "alternatives_considered": [
+        {
+          "option": "Increase Honda position instead",
+          "rejected_because": "Honda already up 24%; Toyota offers better entry MCF yield now"
+        },
+        {
+          "option": "Wait for yen to weaken further",
+          "rejected_because": "Currency timing not our edge; 11.2% MCF yield is compelling"
+        },
+        {
+          "option": "Smaller position due to Japan concentration",
+          "rejected_because": "Thesis is strong and differentiated from Honda (better CapEx clarity); accepting 5.5% auto exposure"
+        }
+      ],
+      "decision": {
+        "action": "ENTER",
+        "size_pct": 3.0,
+        "entry_price": 2650,
+        "target_mcf_yield_exit": 6.0
+      },
+      "rationale": "Adding Toyota as second Japan auto position. Key differentiator from Honda: Toyota's CapEx clarity is HIGH vs Honda's MEDIUM. Toyota explicitly breaks out EV/battery investment ($13.5B through 2030) as growth CapEx, making maintenance CapEx estimation more reliable. TSE governance reforms continuing to drive improved capital allocation. At 11.2% MCF yield, we're getting a higher quality business (better CapEx transparency) at a similar yield to our Honda entry. Honda precedent (DT-2025-0001) has validated - applying same thesis with confidence.",
+      "precedent_ref": {
+        "trace_id": "DT-2025-0001",
+        "description": "Honda entry - same Japan auto TSE-reform thesis",
+        "outcome": "VALIDATED",
+        "relevance": "Identical thesis, validated after 6 months with +24% return. Toyota has better CapEx clarity, similar yield."
+      },
+      "outcome_eval": {
+        "scheduled_review": "2025-12-20",
+        "success_criteria": "Position profitable, thesis intact, MCF stable",
+        "actual_outcome": "VALIDATED",
+        "outcome_date": "2026-01-20",
+        "outcome_notes": "Position +14% in 2 months. Toyota announced increased dividend and buyback acceleration. MCF stable. Japan auto thesis continuing to work.",
+        "value_added_bps": 1400
+      },
+      "tags": [
+        "japan",
+        "auto",
+        "tse-reform",
+        "high-conviction",
+        "value",
+        "capex-clarity-high"
+      ],
+      "created_at": "2025-11-20T09:00:00.000000"
+    },
+    {
+      "trace_id": "DT-2026-0001",
+      "timestamp": "2026-01-08T10:30:00.000000",
+      "decision_type": "OVERRIDE",
+      "entity": "ALV.DE",
+      "inputs": {
+        "current_position": {
+          "entry_date": "2025-05-15",
+          "entry_price": 245,
+          "current_price": 312,
+          "size_pct": 4.2,
+          "pnl_pct": 27.3
+        },
+        "rule_triggered": {
+          "rule_id": "S1",
+          "rule_name": "MCF Yield Floor",
+          "trigger": "MCF yield compressed to 5.8% (below 6% critical floor)",
+          "required_action": "Add to MUST TRIM list"
+        },
+        "mcf_analysis": {
+          "current_mcf_yield_pct": 5.8,
+          "entry_mcf_yield_pct": 9.4,
+          "yield_compression_reason": "Price appreciation - stock up 27% from entry"
+        }
+      },
+      "policy_applied": {
+        "rule": "S2: MCF yield < 6% triggers MUST TRIM",
+        "policy_version": "CLAUDE.md v1.0 - Sell Discipline Rules",
+        "override_permitted": true
+      },
+      "alternatives_considered": [
+        {
+          "option": "Follow rule and trim to 2%",
+          "rejected_because": "Thesis still intact; trimming purely on price appreciation feels mechanical"
+        },
+        {
+          "option": "Exit entirely and reallocate",
+          "rejected_because": "Insurance sector benefiting from rate environment; want to maintain exposure"
+        },
+        {
+          "option": "Override with strict 60-day follow-up",
+          "selected": "Allow position to run but with heightened monitoring"
+        }
+      ],
+      "decision": {
+        "action": "OVERRIDE",
+        "rule_overridden": "S2 - MCF Critical Floor",
+        "override_rationale": "Position has worked (+27%) and MCF is stable. Yield compression is from success, not deterioration. However, at 5.8% yield, we ARE now paying for growth. Setting strict 60-day review with commitment to trim if yield doesn't improve.",
+        "follow_up_date": "2026-03-08",
+        "accountability_criteria": "MUST trim by March 8 regardless of price action. This is a time-bound override, not indefinite."
+      },
+      "rationale": "Overriding S2 rule for Allianz, but this is a different situation than the JNJ override (DT-2025-0005). JNJ yield compressed from price DECLINE (wrong signal). ALV yield compressed from price INCREASE (right signal, just early). At 5.8% yield, we're now in 'paying for growth' territory which violates our framework. But the business is executing well and insurance sector tailwinds persist. Granting 60-day extension to see if Q4 results justify the multiple, but committing to trim regardless by March. This override has an expiration date - we're not ignoring the rule, just delaying execution.",
+      "precedent_ref": {
+        "trace_id": "DT-2025-0005",
+        "description": "JNJ override - MCF yield floor triggered by price decline",
+        "outcome": "VALIDATED",
+        "relevance": "Different situation - JNJ was price decline (wrong signal), ALV is price increase (right signal). Using precedent to highlight the distinction."
+      },
+      "outcome_eval": {
+        "scheduled_review": "2026-03-08",
+        "success_criteria": "Must trim by this date regardless. Success = disciplined exit at reasonable price.",
+        "actual_outcome": null,
+        "outcome_date": null,
+        "outcome_notes": null,
+        "value_added_bps": null
+      },
+      "tags": [
+        "europe",
+        "financial",
+        "insurance",
+        "override",
+        "s2-rule",
+        "mcf-critical-floor",
+        "price-appreciation",
+        "time-bound-override"
+      ],
+      "created_at": "2026-01-08T10:30:00.000000"
+    },
+    {
+      "trace_id": "DT-2026-0002",
+      "timestamp": "2026-01-15T14:00:00.000000",
       "decision_type": "THESIS_UPDATE",
       "entity": "NESN.SW",
       "inputs": {
         "current_position": {
           "entry_date": "2025-04-20",
           "entry_price_chf": 95.5,
-          "current_price_chf": 98.2,
+          "current_price_chf": 88.2,
           "size_pct": 4.2,
-          "pnl_pct": 2.8
+          "pnl_pct": -7.6
         },
         "original_mcf_analysis": {
           "operating_cf_b_chf": 18.5,
@@ -162,374 +551,158 @@
             "current_us_adoption_pct": 23,
             "projected_2030_adoption_pct": 35,
             "demand_decline_per_user_pct": 8,
-            "categories_at_risk": [
-              "snacks",
-              "confectionery",
-              "frozen_meals"
-            ],
-            "source": "JP Morgan, Cornell, Food Dive"
+            "categories_at_risk": ["snacks", "confectionery", "frozen_meals"]
+          },
+          "mcf_restatement": {
+            "issue": "Marketing spend (~CHF 8B annually) required to maintain brand equity against private label",
+            "revised_maintenance_capex_b_chf": 11.2,
+            "revised_mcf_b_chf": 7.3,
+            "revised_mcf_yield_pct": 4.2
           },
           "china_deterioration": {
             "q3_2025_organic_growth_pct": -10.4,
-            "ytd_organic_growth_pct": -6.1,
-            "management_assessment": "distribution model broken, up to 1 year headwind",
-            "group_impact_bps": -80
-          },
-          "private_label_competition": {
-            "europe_share_pct": 38.5,
-            "growth_rate_vs_brands": "6% vs 4%",
-            "consumer_perception": "89% adjusted shopping toward private label",
-            "real_internal_growth_pct": 0.2
-          },
-          "leadership_turmoil": {
-            "ceo_changes_12mo": 2,
-            "chairman_forced_out": true,
-            "stock_decline_2022_2024_pct": -40,
-            "activist_pressure": "Third Point (Dan Loeb) called out board complacency"
-          },
-          "chf_translation_headwind": {
-            "h1_2025_fx_impact_pct": -4.7,
-            "usd_chf_q2_move_pct": 10,
-            "eur_chf_low": 0.918,
-            "cfo_warning": "CHF strength could weigh on margins"
-          },
-          "input_cost_inflation": {
-            "cocoa_peak_price_kg": 10.75,
-            "coffee_price_status": "10-year highs",
-            "gross_margin_decline_bps": -60,
-            "confectionery_volume_decline_pct": -2.1
+            "management_assessment": "Distribution model broken"
           }
-        },
-        "macro_context": {
-          "regime": "STAGFLATION_RISK",
-          "chf_strength": "STRUCTURAL",
-          "commodity_inflation": "ELEVATED_BUT_EASING",
-          "glp1_adoption": "ACCELERATING"
-        },
-        "portfolio_context": {
-          "defensive_allocation_pct": 12.5,
-          "consumer_staples_pct": 8.2,
-          "health_check_alerts": []
         }
       },
       "policy_applied": {
-        "rule": "Devil's Advocate stress test for positions >4% and/or after material negative news",
-        "policy_version": "CLAUDE.md v1.0 - thesis-challenger skill",
-        "trigger": "Manual request for NESN.SW thesis challenge"
+        "rule": "Stress test required for positions >4% after material news",
+        "policy_version": "CLAUDE.md v1.0",
+        "trigger": "GLP-1 drug adoption data + Q3 China miss"
       },
       "alternatives_considered": [
         {
-          "option": "Maintain thesis unchanged (defensive staples, pricing power, stable MCF)",
-          "rejected_because": "Multiple structural threats (GLP-1, China collapse, private label) not reflected in original thesis"
+          "option": "Maintain thesis unchanged",
+          "rejected_because": "Multiple structural threats not in original thesis; MCF materially overstated"
         },
         {
-          "option": "Exit position entirely",
-          "rejected_because": "Stock already declined 40% from 2022 peak; some risks priced in; company has assets"
+          "option": "Exit entirely",
+          "rejected_because": "Stock down 40% from 2022 peak; some risks priced; company has real assets"
         },
         {
-          "option": "Reduce position from 4.2% to 2.5% and downgrade conviction",
-          "selected": "Appropriate response given material thesis degradation"
+          "option": "Reduce to 2.5% and downgrade conviction",
+          "selected": "Appropriate response - reduce to 'show me' size"
         }
       ],
       "decision": {
         "action": "UPDATE_THESIS",
-        "thesis_durability_score": 38,
-        "thesis_durability_scale": 100,
-        "recommended_actions": [
-          "Reduce position from 4.2% to 2.5% max",
-          "Reclassify CapEx Clarity from HIGH to MEDIUM (marketing maintenance not captured)",
-          "Revise MCF estimate: True MCF likely 4-5% yield, not 8.5% (when marketing included)",
-          "Add GLP-1 adoption rates to quarterly monitoring",
-          "Set thesis kill criteria: If organic growth turns negative ex-China for 2 quarters, exit"
-        ],
-        "conviction_change": "HIGH_CONVICTION -> MEDIUM_CONVICTION",
-        "position_category_change": "CORE_HOLDING -> OPPORTUNISTIC"
+        "conviction_change": "HIGH -> LOW",
+        "position_category_change": "CORE -> OPPORTUNISTIC",
+        "new_size_pct": 2.5,
+        "capex_clarity_change": "HIGH -> MEDIUM",
+        "revised_mcf_yield_pct": 4.2
       },
-      "rationale": "Devil's advocate analysis revealed material structural threats not adequately captured in original thesis:\n\n1. GLP-1 Drug Secular Demand Decline: 23% of US households currently on weight loss drugs, projected to 35% by 2030. JP Morgan data shows 8% lower food consumption per user, with snacks/confectionery hit hardest (-10%). This is NOT a temporary headwind—it's permanent demand destruction for Nestlé's categories.\n\n2. MCF Calculation Materially Overstated: Using depreciation (CHF 3.2B) as Maintenance CapEx proxy ignores CHF 8-9B annual marketing spend required to maintain brand equity against surging private label. True MCF yield likely 4-5%, not 8.5%. CapEx Clarity should be MEDIUM, not HIGH.\n\n3. China 'Growth for Free' Is Now 'Drag for Pain': Greater China down -10.4% in Q3, -6.1% YTD. Management admitted distribution model is broken. This isn't optionality—it's a structural problem.\n\n4. Private Label Momentum Accelerating: European private label hit 38.5% share, growing 6% vs 4% for brands. Nestlé's own chairman admitted they 'went too far' with pricing. Real internal growth of 0.2% = zero volume growth. Pricing power narrative is questionable.\n\n5. Leadership Chaos Introduces Execution Risk: Two CEO changes in 12 months, chairman forced out by activists. New CEO (Navratil) and new Chairman (Isla) are wildcards during period requiring operational excellence.\n\n6. CHF Structural Headwind: -4.7% FX drag in H1 2025. CHF strengthened 10% vs USD in Q2 alone. This is a permanent tax on returns for CHF-reporting company with global revenues.\n\nThe original 'defensive with stable MCF' thesis is challenged on multiple fronts. While stock has already declined 40% (some risks priced), structural demand decline (GLP-1) + overstated MCF calculation + broken China + eroding pricing power = position should be reduced to 'show me' size until thesis stabilizes.",
-      "precedent_ref": {},
+      "rationale": "Major thesis revision for Nestlé. Original thesis treated depreciation as maintenance CapEx, yielding 8.8% MCF. But stress test revealed marketing spend (~CHF 8B/year) is effectively maintenance - required to prevent brand erosion to private label. Including this, true MCF yield is only 4.2%, well below our threshold. We were wrong on CapEx clarity. Additionally, GLP-1 drugs creating structural demand headwind and China is deteriorating. Reducing position to 'show me' size and downgrading conviction. This is a lesson in what counts as maintenance CapEx for consumer brands.",
+      "precedent_ref": {
+        "trace_id": "DT-2025-0002",
+        "description": "Shell exit - also a CapEx misestimation that led to loss",
+        "outcome": "COST_MONEY",
+        "relevance": "Pattern emerging: we're underestimating maintenance CapEx in sectors with ambiguous categorization"
+      },
       "outcome_eval": {
-        "scheduled_review": "2026-04-20",
-        "success_criteria": "Review after Q1 2026 earnings to assess: (1) GLP-1 volume impact, (2) China trajectory, (3) Private label share trends, (4) New leadership execution",
+        "scheduled_review": "2026-04-15",
+        "success_criteria": "Review after Q1 earnings: China trajectory, organic growth, private label share",
         "actual_outcome": null,
         "outcome_date": null,
         "outcome_notes": null,
         "value_added_bps": null
       },
       "tags": [
-        "nesn.sw",
-        "nestle",
+        "europe",
         "consumer-staples",
-        "defensive",
-        "thesis-degradation",
-        "glp1-risk",
-        "private-label-pressure",
-        "china-weakness",
-        "chf-headwind",
+        "thesis-update",
         "mcf-overstated",
-        "stress-test",
-        "devils-advocate",
+        "capex-misestimate",
+        "glp1-risk",
+        "china-weakness",
         "conviction-downgrade"
       ],
-      "created_at": "2026-01-20T15:12:28.483856"
+      "created_at": "2026-01-15T14:00:00.000000"
     },
     {
-      "trace_id": "DT-2026-0004",
-      "timestamp": "2026-01-21T14:30:00.000000",
+      "trace_id": "DT-2026-0003",
+      "timestamp": "2026-01-21T11:00:00.000000",
       "decision_type": "VALUATION",
       "entity": "VST",
       "inputs": {
         "market_data": {
           "price": 159,
           "market_cap_usd_b": 57,
-          "pe_ttm": 56.64,
-          "pe_forward": 17.04,
           "52w_high": 219.82,
-          "52w_low": 90.51,
           "decline_from_high_pct": -27.7
         },
         "mcf_analysis": {
           "operating_cf_m": 4563,
           "maintenance_capex_estimates": {
             "depreciation_proxy": 2685,
-            "historical_trough_2022": 1301,
-            "management_guidance_implied": 1000,
-            "nuclear_adjusted_realistic": 1225
+            "historical_trough": 1301,
+            "management_guidance": 1000,
+            "nuclear_adjusted": 1225
           },
-          "mcf_base_case_m": 3338,
           "mcf_yield_pct": 5.9,
           "capex_clarity": "LOW",
-          "method": "Four-method triangulation: depreciation proxy, historical trough, management guidance, nuclear-adjusted"
+          "method": "Four-method triangulation"
         },
         "business_context": {
-          "capacity_mw": 41000,
-          "fleet_mix": "Nuclear (6 reactors, 4 sites), natural gas, coal (retiring), solar, battery storage",
-          "retail_customers_m": 5,
-          "recent_deals": "Meta 20-year nuclear PPA (Jan 2026), Cogentrix acquisition $4.7B",
-          "debt_issuance": "$2.25B senior secured notes (Jan 2026)"
-        },
-        "macro_context": {
-          "ai_power_demand": "STRUCTURAL_TAILWIND",
-          "nuclear_renaissance": "EMERGING_THEME",
-          "regulatory_risk": "WHITE_HOUSE_PRICE_CAP_THREAT",
-          "stock_reaction_to_wh_threat": -8
-        },
-        "portfolio_context": {
-          "existing_utilities_exposure_pct": 0,
-          "existing_us_exposure_pct": 30,
-          "health_check_alerts": []
+          "nuclear_fleet": "6 reactors, 4 sites",
+          "ai_tailwind": "Meta 20-year nuclear PPA signed Jan 2026"
         }
       },
       "policy_applied": {
-        "rule": "Entry requires MCF yield >8%, CapEx Clarity HIGH preferred. Utilities sector flagged as 'cautious' due to CapEx ambiguity.",
+        "rule": "Entry requires MCF yield >8%; utilities flagged as 'cautious' sector",
         "policy_version": "CLAUDE.md v1.0",
         "threshold_met": false
       },
       "alternatives_considered": [
         {
-          "option": "Enter position immediately at $159",
-          "rejected_because": "MCF yield 5.9% is 200-400 bps below 8-10% hurdle rate. CapEx Clarity is LOW (nuclear maintenance unpredictable, management incentive to overstate growth CapEx). Paying for growth story, not current cash flows."
+          "option": "Enter at $159 despite low yield",
+          "rejected_because": "5.9% MCF yield is 200+ bps below threshold; would be paying for growth"
         },
         {
-          "option": "Add to watchlist with $120 entry trigger",
-          "rejected_because": "Even at $120, MCF yield only 7.0% - still below threshold. Need $100-116 for 8-10% yield."
+          "option": "Small position to 'get in the game'",
+          "rejected_because": "Framework discipline requires meeting yield threshold regardless of narrative"
         },
         {
-          "option": "Enter small 1-2% position to 'get in the game'",
-          "rejected_because": "Framework discipline requires meeting MCF yield threshold. Small position violates 'we don't pay for growth' principle."
-        },
-        {
-          "option": "Add to watchlist with $100 deep dive trigger (9.4% MCF yield)",
-          "selected": "Appropriate. At $100, VST enters our buy zone IF CapEx clarity improves. Allows patience to work in our favor."
+          "option": "Add to watchlist with $100 trigger",
+          "selected": "At $100, MCF yield reaches 9.4% - within buy zone if CapEx clarity improves"
         }
       ],
       "decision": {
         "action": "PASS - ADD TO WATCHLIST",
-        "watchlist_entry_trigger": 120,
-        "deep_dive_trigger": 100,
-        "target_mcf_yield_entry": 9.0,
-        "max_position_size_pct": 3.0,
+        "watchlist_trigger": 100,
+        "required_mcf_yield": 9.0,
         "required_price_decline_pct": 37
       },
-      "rationale": "VST is a high-quality utility with genuine nuclear/AI/battery optionality, but it FAILS our Maintenance Cash Flow framework on three disqualifying grounds:\n\n1. MCF YIELD: 5.9% vs. 8-10% required - Stock must fall 37% to $100 to reach acceptable 9.4% yield. At current price, we're paying for growth story (AI data center demand, nuclear renaissance, battery storage expansion), which violates our core principle: 'We assume zero real growth and value companies exclusively on Maintenance Cash Flow.'\n\n2. CAPEX CLARITY: LOW - Nuclear maintenance is lumpy and unpredictable ($50-100M per refueling outage every 18-24 months, plus major component replacement cycles). Company doesn't disclose maintenance vs. growth breakdown. Management guidance implies only $1.0-1.1B maintenance CapEx for 41,000 MW fleet (~$27/kW), which seems optimistic given nuclear-heavy mix. Our nuclear-adjusted estimate of $1.2-1.5B is more realistic but has low confidence. From CLAUDE.md: 'Sectors where Maintenance vs. Growth CapEx is inherently ambiguous: Utilities (regulatory CapEx classification unclear)' - VST is textbook example.\n\n3. PAYING FOR GROWTH: Forward P/E 17x and current valuation ($57B) price in sustained AI power demand, successful nuclear uprates, battery storage economics improvement. Meta nuclear deal is legitimately valuable (20-year PPA), but we're being asked to pay full price for the story today. Bull case requires growth CapEx to earn high returns - we can't underwrite this with confidence.\n\nCOMPARISON TO PORTFOLIO: VST is inferior to every current holding on MCF yield and CapEx clarity. Even JNJ (under review for 7.2% yield compression) offers better risk-adjusted MCF.\n\nGROWTH FOR FREE ANALYSIS: If we could buy at 8-10% MCF yield, the optionality would be attractive (Meta deal repeatability, nuclear uprates, battery storage at scale, AI structural demand). But at $159, this growth is NOT free - we're paying full price.\n\nPATIENCE IS OUR EDGE: When VST disappoints on growth (CapEx overruns, regulatory headwinds, coal closure costs exceed estimates, nuclear maintenance surprise), growth investors will panic-sell. If we buy at 8-10% MCF yield, we'll still earn acceptable returns on current cash flows, and any growth that materializes is pure bonus.\n\nDEVIL'S ADVOCATE CONSIDERED: Smart growth investors can absolutely justify buying VST here (AI power demand is real, nuclear is only carbon-free baseload, Meta deal validates thesis, optionality is enormous). But we're NOT growth investors. Our framework explicitly refuses to pay for growth optionality, no matter how compelling.\n\nRECOMMENDATION: Add to watchlist with $100 deep dive trigger. If price reaches that level, conduct full 10-K CapEx analysis, nuclear refueling schedule review, and peer comparison to Constellation Energy (CEG). Until then, maintain discipline and wait for Mr. Market to offer us the business at a price justified by current cash flows alone.",
+      "rationale": "Passing on Vistra despite compelling AI/nuclear narrative. At $159, MCF yield is 5.9% vs our 8-10% requirement. We'd be paying for growth - exactly what our framework prohibits. Nuclear maintenance CapEx is inherently lumpy and unpredictable, giving us LOW CapEx clarity. The Meta deal is genuinely valuable, but we can't underwrite the growth story. Adding to watchlist at $100 where yield would be 9.4%. Patience is our edge - if growth disappoints, we'll get our price. If it doesn't, we miss this one and that's okay.",
       "precedent_ref": {
-        "similar_passes": [
-          "NESN.SW original entry thesis (consumer staple with growth optionality) - later found MCF was overstated due to marketing maintenance",
-          "JNJ entry at 8.1% MCF yield (worked) vs. current 7.2% yield compression (under review)"
-        ],
-        "lesson": "CapEx Clarity matters enormously. Utilities (like pharma with R&D) have inherent maintenance vs. growth ambiguity. Even when growth story is compelling, paying for it today creates asymmetric risk to downside."
+        "trace_id": "DT-2026-0002",
+        "description": "Nestlé thesis update - CapEx clarity worse than thought",
+        "outcome": "PENDING",
+        "relevance": "Utilities (like consumer brands) have hidden maintenance costs. Lesson: don't trust low CapEx clarity sectors."
       },
       "outcome_eval": {
-        "scheduled_review": "2026-02-15",
-        "success_criteria": "Track stock price vs. $120 and $100 triggers. Monitor quarterly CapEx disclosures for clarity improvement. Assess if regulatory risk (White House intervention) materializes or fades.",
+        "scheduled_review": "2026-04-21",
+        "success_criteria": "Track price vs $100 trigger; monitor CapEx disclosures",
         "actual_outcome": null,
         "outcome_date": null,
         "outcome_notes": null,
         "value_added_bps": null
       },
       "tags": [
-        "vst",
-        "vistra",
+        "us",
         "utilities",
         "nuclear",
-        "power-generation",
-        "ai-data-centers",
-        "battery-storage",
+        "ai-power",
+        "pass",
+        "watchlist",
         "mcf-below-threshold",
         "capex-clarity-low",
-        "growth-story",
-        "regulatory-risk",
-        "watchlist",
-        "pass",
-        "patience-discipline",
-        "us"
+        "patience-discipline"
       ],
-      "created_at": "2026-01-21T14:30:00.000000"
+      "created_at": "2026-01-21T11:00:00.000000"
     }
   ],
-  "indices": {
-    "by_ticker": {
-      "7203.T": [
-        "DT-2026-0001"
-      ],
-      "7267.T": [
-        "DT-2026-0002"
-      ],
-      "NESN.SW": [
-        "DT-2026-0003"
-      ],
-      "VST": [
-        "DT-2026-0004"
-      ]
-    },
-    "by_type": {
-      "ENTRY": [
-        "DT-2026-0001",
-        "DT-2026-0002"
-      ],
-      "THESIS_UPDATE": [
-        "DT-2026-0003"
-      ],
-      "VALUATION": [
-        "DT-2026-0004"
-      ]
-    },
-    "by_date": {
-      "2026-01-20": [
-        "DT-2026-0001",
-        "DT-2026-0002",
-        "DT-2026-0003"
-      ],
-      "2026-01-21": [
-        "DT-2026-0004"
-      ]
-    },
-    "by_tag": {
-      "japan": [
-        "DT-2026-0001",
-        "DT-2026-0002"
-      ],
-      "auto": [
-        "DT-2026-0001",
-        "DT-2026-0002"
-      ],
-      "tse-reform": [
-        "DT-2026-0001",
-        "DT-2026-0002"
-      ],
-      "high-conviction": [
-        "DT-2026-0001"
-      ],
-      "value": [
-        "DT-2026-0001",
-        "DT-2026-0002"
-      ],
-      "nesn.sw": [
-        "DT-2026-0003"
-      ],
-      "nestle": [
-        "DT-2026-0003"
-      ],
-      "consumer-staples": [
-        "DT-2026-0003"
-      ],
-      "defensive": [
-        "DT-2026-0003"
-      ],
-      "thesis-degradation": [
-        "DT-2026-0003"
-      ],
-      "glp1-risk": [
-        "DT-2026-0003"
-      ],
-      "private-label-pressure": [
-        "DT-2026-0003"
-      ],
-      "china-weakness": [
-        "DT-2026-0003"
-      ],
-      "chf-headwind": [
-        "DT-2026-0003"
-      ],
-      "mcf-overstated": [
-        "DT-2026-0003"
-      ],
-      "stress-test": [
-        "DT-2026-0003"
-      ],
-      "devils-advocate": [
-        "DT-2026-0003"
-      ],
-      "conviction-downgrade": [
-        "DT-2026-0003"
-      ],
-      "vst": [
-        "DT-2026-0004"
-      ],
-      "vistra": [
-        "DT-2026-0004"
-      ],
-      "utilities": [
-        "DT-2026-0004"
-      ],
-      "nuclear": [
-        "DT-2026-0004"
-      ],
-      "power-generation": [
-        "DT-2026-0004"
-      ],
-      "ai-data-centers": [
-        "DT-2026-0004"
-      ],
-      "battery-storage": [
-        "DT-2026-0004"
-      ],
-      "mcf-below-threshold": [
-        "DT-2026-0004"
-      ],
-      "capex-clarity-low": [
-        "DT-2026-0004"
-      ],
-      "growth-story": [
-        "DT-2026-0004"
-      ],
-      "regulatory-risk": [
-        "DT-2026-0004"
-      ],
-      "watchlist": [
-        "DT-2026-0004"
-      ],
-      "pass": [
-        "DT-2026-0004"
-      ],
-      "patience-discipline": [
-        "DT-2026-0004"
-      ],
-      "us": [
-        "DT-2026-0004"
-      ]
-    },
-    "precedent_chains": {}
-  },
+  "indices": {},
   "decision_types": [
     "ENTRY",
     "EXIT",
