@@ -36,15 +36,82 @@ Common triggers:
 | `ADDING_ON_WEAKNESS` | Opportunistic | Add to core position |
 | `REBALANCING_SCHEDULE` | Periodic | Maintain target weights |
 
-### 2. Gather Context
+### 2. Compile Rebalance Context
 
-Before logging:
-- Current position size vs target
-- What triggered the rebalance
-- Portfolio impact of the rebalance
-- Alternative allocations considered
+Gather all relevant context into a narrative document:
 
-### 3. Create the Decision Trace
+```
+TICKER Rebalance Decision Context
+==================================
+
+Position Status:
+- Current size: X.X% of portfolio
+- Target size: X.X%
+- Current price: $XXX
+- MCF Yield: X.X%
+
+Trigger:
+- Rule triggered: [S4 Concentration / S6 Profit Taking / etc.]
+- Trigger value: [specific metric that triggered rebalance]
+
+Action Proposed:
+- [TRIM/ADD]
+- From: X.X% → To: X.X%
+- Shares: XXX
+- Estimated proceeds/cost: $XXX
+
+Portfolio Impact:
+- Sector exposure: XX.X% → XX.X%
+- Country exposure: XX.X% → XX.X%
+- Correlation cluster: XX.X% → XX.X%
+
+Alternatives Considered:
+- [Alternative 1]: [why rejected/accepted]
+- [Alternative 2]: [why rejected/accepted]
+
+Proceeds/Funding:
+[Where proceeds will go / where funds come from]
+```
+
+### 3. Generate AI Summary
+
+Pass the compiled context to the AI summarizer:
+
+```bash
+python3 scripts/ai_summarizer.py summarize REBALANCE "TICKER" <<EOF
+[Full context compiled in step 2]
+EOF
+```
+
+The AI will return:
+- `summary`: Why we're rebalancing and what it accomplishes
+- `key_factors`: What drove the rebalancing decision
+- `risks_identified`: Any risks addressed or introduced
+- `confidence`: Confidence in the decision
+- `tags`: AI-inferred searchable tags
+
+### 4. Review AI Summary with User
+
+Present the AI-generated summary:
+
+```
+**AI Summary:** [summary text]
+
+**Key Factors:**
+- [factor 1]
+- [factor 2]
+
+**Portfolio Impact:**
+- [impact summary]
+
+**Tags:** `tag1` `tag2` `tag3`
+
+Accept this summary? [Yes / Edit / Write manual]
+```
+
+### 5. Create the Decision Trace
+
+The trace will include AI-enhanced fields:
 
 ```json
 {
@@ -95,8 +162,16 @@ Before logging:
     "execution_price": 105.00,
     "proceeds_allocation": "Cash pending redeployment to higher MCF yield names"
   },
-  "rationale": "Position grew to 7.2% of portfolio through appreciation. Mandatory trim under S4 concentration rule. No special circumstances warrant override. Proceeds held for redeployment.",
-  "tags": ["rebalance", "concentration", "trim", "mandatory"]
+  "ai_summary": {
+    "summary": "AI-generated rebalance summary",
+    "key_factors": ["factor1", "factor2"],
+    "risks_identified": ["risk addressed/introduced"],
+    "confidence": "HIGH|MEDIUM|LOW",
+    "model": "claude-sonnet-4-20250514"
+  },
+  "raw_context": "Full narrative context preserved",
+  "rationale": "Derived from AI summary or provided manually",
+  "tags": ["AI-inferred tags"]
 }
 ```
 

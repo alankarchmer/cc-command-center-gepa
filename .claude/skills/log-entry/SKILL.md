@@ -37,27 +37,93 @@ python3 scripts/precedent_matcher.py match '{"decision_type": "ENTRY", "entity":
 
 Identify relevant past decisions that inform this entry.
 
-### 3. Create the Decision Trace
+### 3. Compile Decision Context
 
-Collect from the user (via conversation):
+Gather all relevant context into a narrative document. This should include:
+- MCF analysis (operating CF, maintenance CapEx, MCF, yield)
+- Entry thesis and rationale
+- Alternatives considered
+- Key risks
+- Relevant precedents found
+- Market data and macro context
 
-**Required Information:**
-1. **MCF Analysis Summary**: Operating CF, Maintenance CapEx, MCF, yield at entry
-2. **Entry Thesis**: Why are we buying? (1-2 paragraphs)
-3. **Alternatives Considered**: What other options did we evaluate?
-4. **Key Risks**: What could go wrong?
-5. **Tags**: Searchable keywords (geography, sector, thesis type)
+Example format:
+```
+TICKER Entry Decision Context
+=============================
 
-### 4. Log the Trace
+MCF Analysis:
+- Operating Cash Flow: $X billion
+- Maintenance CapEx: $Y billion (method: depreciation proxy)
+- MCF: $Z billion
+- MCF Yield: X.X%
 
-Use the decision tracker to create the trace:
+Entry Thesis:
+[1-2 paragraphs explaining why we're entering]
+
+Alternatives Considered:
+- [Alternative 1]: Rejected because [reason]
+- [Alternative 2]: Rejected because [reason]
+
+Key Risks:
+- [Risk 1]
+- [Risk 2]
+
+Precedent: [Reference to similar past decision]
+```
+
+### 4. Generate AI Summary
+
+Pass the compiled context to the AI summarizer:
+
+```bash
+python3 scripts/ai_summarizer.py summarize ENTRY "TICKER" <<EOF
+[Full context compiled in step 3]
+EOF
+```
+
+The AI will return a structured summary with:
+- `summary`: 2-3 sentence distillation
+- `key_factors`: What drove this decision
+- `risks_identified`: Extracted risks
+- `confidence`: HIGH/MEDIUM/LOW
+- `tags`: AI-inferred searchable tags
+
+### 5. Review AI Summary with User
+
+Present the AI-generated summary:
+
+```
+**AI Summary:** [summary text]
+
+**Key Factors:**
+- [factor 1]
+- [factor 2]
+
+**Risks Identified:**
+- [risk 1]
+- [risk 2]
+
+**Confidence:** HIGH/MEDIUM/LOW
+
+**Tags:** `tag1` `tag2` `tag3`
+
+Accept this summary? [Yes / Edit / Write manual]
+```
+
+If user wants to edit, allow modifications before saving.
+If user wants manual entry, fall back to asking for rationale and tags explicitly.
+
+### 6. Log the Trace
+
+Use the decision tracker with AI summary:
 
 ```python
-# Example trace creation (done via script call)
+# The create_trace function now accepts ai_summary
 python3 scripts/decision_tracker.py log
 ```
 
-The trace should include:
+The trace will include:
 
 ```json
 {
@@ -75,49 +141,29 @@ The trace should include:
       "mcf_yield_pct": 7.0,
       "capex_clarity": "HIGH|MEDIUM|LOW",
       "method": "How did we estimate Maintenance CapEx?"
-    },
-    "macro_context": {
-      "regime": "RISK_ON|RISK_OFF|NEUTRAL",
-      "relevant_rates": {},
-      "currency_view": ""
-    },
-    "portfolio_context": {
-      "existing_sector_exposure_pct": 0,
-      "existing_country_exposure_pct": 0,
-      "health_check_alerts": []
     }
   },
-  "policy_applied": {
-    "rule": "Entry requires MCF yield >8%",
-    "policy_version": "CLAUDE.md v1.0",
-    "threshold_met": true|false,
-    "exceptions": "Any exceptions to standard entry criteria"
+  "ai_summary": {
+    "summary": "AI-generated 2-3 sentence summary",
+    "key_factors": ["factor1", "factor2", "factor3"],
+    "risks_identified": ["risk1", "risk2"],
+    "confidence": "HIGH|MEDIUM|LOW",
+    "model": "claude-sonnet-4-20250514"
   },
-  "alternatives_considered": [
-    {
-      "option": "Description of alternative",
-      "rejected_because": "Why we didn't do this"
-    }
-  ],
-  "decision": {
-    "action": "ENTER",
-    "size_pct": 3.0,
-    "entry_price": 100.00,
-    "target_mcf_yield_exit": 6.0,
-    "catalyst": "Expected catalyst or timeline"
-  },
-  "rationale": "Full explanation of why we're entering this position...",
+  "raw_context": "Full narrative context preserved for future reference",
+  "rationale": "Derived from ai_summary.summary or provided manually",
+  "tags": ["AI-inferred tags"],
   "precedent_ref": {
     "trace_id": "DT-XXXX-XXXX",
     "description": "Brief description of precedent",
-    "outcome": "VALIDATED|COST_MONEY|etc",
-    "relevance": "Why this precedent applies"
-  },
-  "tags": ["geography-tag", "sector-tag", "thesis-tag", "quality-tag"]
+    "outcome": "VALIDATED|COST_MONEY|etc"
+  }
 }
 ```
 
-### 5. Update Position File
+Note: The `ai_summary` field contains the AI's structured analysis, while `raw_context` preserves the full input for future reference or re-analysis.
+
+### 7. Update Position File
 
 After logging the trace, ensure the position file in `positions/TICKER.md` includes:
 - Reference to the decision trace ID
@@ -154,7 +200,7 @@ Scheduled outcome evaluation: [date +30 days]
 
 ## Tag Guidelines
 
-Use consistent tags for searchability:
+Tags are now **AI-generated** from the decision context. The AI will infer relevant tags from these categories:
 
 **Geography:** `japan`, `europe`, `us`, `em`, `uk`, `china`, `asia`, `latam`
 **Sector:** `auto`, `healthcare`, `consumer`, `financial`, `industrial`, `tech`, `energy`
@@ -162,12 +208,39 @@ Use consistent tags for searchability:
 **Quality:** `high-conviction`, `opportunistic`, `speculative`, `core`
 **Risk:** `litigation`, `regulatory`, `currency`, `concentration`, `capex-unclear`
 
+You can review and edit the AI-suggested tags before saving if needed.
+
 ## Example
 
 ```
 /log-entry 7203.T
 
-[Claude gathers context, searches precedents, asks clarifying questions]
+[Claude gathers context, searches precedents, compiles decision narrative]
+
+**AI Summary Generated:**
+
+> Toyota entry at 7.1% MCF yield driven by TSE governance reforms and
+> exceptional CapEx clarity. The ¥1.8T EV investment is clearly labeled as
+> growth CapEx, making Maintenance CapEx unusually transparent for the auto sector.
+
+**Key Factors:**
+- TSE governance reforms driving capital returns
+- EV investment explicitly categorized as Growth CapEx
+- 7.1% MCF yield (slightly below 8% threshold)
+- Exceptional CapEx clarity for auto sector
+
+**Risks Identified:**
+- Yen volatility impact on USD returns
+- China EV competition intensifying
+- Cyclical auto demand exposure
+
+**Confidence:** MEDIUM (yield below threshold)
+
+**Tags:** `japan` `auto` `tse-reform` `value` `capex-unclear`
+
+Accept this summary? [Yes / Edit / Write manual]
+
+> User: Yes
 
 ## Entry Decision Logged: 7203.T (Toyota)
 
@@ -176,16 +249,25 @@ Use consistent tags for searchability:
 **Entity:** 7203.T
 **Entry Price:** ¥2,850
 **Size:** 3.0% of portfolio
-**MCF Yield at Entry:** 11.9%
+**MCF Yield at Entry:** 7.1%
 
-### Thesis Summary
-TSE governance reforms driving capital returns. Toyota's EV investment cycle is clearly growth CapEx, making Maintenance CapEx unusually transparent for auto sector.
+### AI Summary
+Toyota entry at 7.1% MCF yield driven by TSE governance reforms and exceptional
+CapEx clarity. The ¥1.8T EV investment is clearly labeled as growth CapEx.
+
+### Key Factors
+- TSE governance reforms driving capital returns
+- EV investment explicitly categorized as Growth CapEx
+- Exceptional CapEx clarity for auto sector
+
+### Risks
+- Yen volatility, China EV competition, cyclical exposure
 
 ### Precedents Referenced
 - DT-2025-0042: Honda entry under Japan value thesis (Outcome: VALIDATED)
 
 ### Tags
-`japan` `auto` `tse-reform` `high-conviction` `value`
+`japan` `auto` `tse-reform` `value`
 
 ### Next Review
 Scheduled outcome evaluation: 2026-02-19

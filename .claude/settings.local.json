@@ -8,7 +8,8 @@
       "mcp__alphavantage__TOOL_GET",
       "mcp__alphavantage__TOOL_CALL",
       "Bash(ls:*)",
-      "mcp__exa__company_research"
+      "mcp__exa__company_research",
+      "Bash(python3:*)"
     ]
   },
   "enableAllProjectMcpServers": true,

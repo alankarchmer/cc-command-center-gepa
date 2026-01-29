@@ -163,29 +163,37 @@ def rebuild_indices(data: dict) -> dict:
 def create_trace(
     decision_type: str,
     entity: str,
-    inputs: dict,
-    policy_applied: dict,
-    alternatives_considered: List[dict],
-    decision: dict,
-    rationale: str,
-    tags: List[str],
+    inputs: Optional[dict] = None,
+    policy_applied: Optional[dict] = None,
+    alternatives_considered: Optional[List[dict]] = None,
+    decision: Optional[dict] = None,
+    rationale: Optional[str] = None,
+    tags: Optional[List[str]] = None,
     precedent_ref: Optional[dict] = None,
-    outcome_eval_days: int = 30
+    outcome_eval_days: int = 30,
+    ai_summary: Optional[dict] = None,
+    raw_context: Optional[str] = None
 ) -> dict:
     """
     Create a new decision trace.
 
+    Supports two modes:
+    1. Manual mode: Provide all fields explicitly (legacy behavior)
+    2. AI-enhanced mode: Provide ai_summary and raw_context, other fields optional
+
     Args:
         decision_type: One of DECISION_TYPES
         entity: Ticker symbol or "PORTFOLIO"
-        inputs: Dict of input data that informed the decision
-        policy_applied: Which rule/framework was evaluated
-        alternatives_considered: List of options considered
-        decision: What was decided
-        rationale: Why (the tribal knowledge)
-        tags: Searchable keywords
+        inputs: Dict of input data that informed the decision (optional if ai_summary provided)
+        policy_applied: Which rule/framework was evaluated (optional if ai_summary provided)
+        alternatives_considered: List of options considered (optional)
+        decision: What was decided (optional if ai_summary provided)
+        rationale: Why (the tribal knowledge) - can be derived from ai_summary
+        tags: Searchable keywords - can be derived from ai_summary
         precedent_ref: Reference to prior similar decision
         outcome_eval_days: Days until scheduled outcome evaluation
+        ai_summary: AI-generated summary dict with summary, key_factors, risks, confidence, tags
+        raw_context: Full narrative context that was analyzed (preserved for future reference)
 
     Returns:
         The created trace record
@@ -197,6 +205,24 @@ def create_trace(
 
     trace_id = generate_trace_id()
     now = datetime.now()
+
+    # If AI summary provided, derive fields from it
+    if ai_summary:
+        # Use AI-generated tags if not explicitly provided
+        if tags is None:
+            tags = ai_summary.get("tags", [])
+
+        # Use AI summary as rationale if not explicitly provided
+        if rationale is None:
+            rationale = ai_summary.get("summary", "")
+
+    # Ensure defaults for optional fields
+    inputs = inputs or {}
+    policy_applied = policy_applied or {}
+    alternatives_considered = alternatives_considered or []
+    decision = decision or {}
+    rationale = rationale or ""
+    tags = tags or []
 
     trace = {
         "trace_id": trace_id,
@@ -220,6 +246,19 @@ def create_trace(
         "tags": tags,
         "created_at": now.isoformat()
     }
+
+    # Add AI-enhanced fields if provided
+    if ai_summary:
+        trace["ai_summary"] = {
+            "summary": ai_summary.get("summary"),
+            "key_factors": ai_summary.get("key_factors", []),
+            "risks_identified": ai_summary.get("risks_identified", []),
+            "confidence": ai_summary.get("confidence"),
+            "model": ai_summary.get("model")
+        }
+
+    if raw_context:
+        trace["raw_context"] = raw_context
 
     data["traces"].append(trace)
     save_traces(data)

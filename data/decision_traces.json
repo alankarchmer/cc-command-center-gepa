@@ -43,7 +43,7 @@
           "rejected_because": "Toyota MCF yield only 8.2% vs Honda 10.8%; Honda offers better entry point"
         },
         {
-          "option": "Wait for yen weakness to ¥150+",
+          "option": "Wait for yen weakness to \u00a5150+",
           "rejected_because": "Currency timing is not our edge; MCF yield is compelling now"
         }
       ],
@@ -53,7 +53,7 @@
         "entry_price": 1450,
         "target_mcf_yield_exit": 6.0
       },
-      "rationale": "First Japan auto position for the portfolio. TSE governance reforms creating catalyst for improved capital returns. Honda's motorcycle division provides stable base MCF while auto EV investments are clearly growth CapEx. Management announced ¥1T buyback program. At 10.8% MCF yield, we're getting the business at a price justified by current cash flows - any EV success or further governance improvements are free upside.",
+      "rationale": "First Japan auto position for the portfolio. TSE governance reforms creating catalyst for improved capital returns. Honda's motorcycle division provides stable base MCF while auto EV investments are clearly growth CapEx. Management announced \u00a51T buyback program. At 10.8% MCF yield, we're getting the business at a price justified by current cash flows - any EV success or further governance improvements are free upside.",
       "precedent_ref": {},
       "outcome_eval": {
         "scheduled_review": "2025-07-15",
@@ -394,7 +394,9 @@
         "portfolio_context": {
           "existing_japan_exposure_pct": 6.5,
           "existing_auto_exposure_pct": 2.5,
-          "health_check_alerts": ["Concentration warning: Japan auto will be 5.5% after this entry"]
+          "health_check_alerts": [
+            "Concentration warning: Japan auto will be 5.5% after this entry"
+          ]
         }
       },
       "policy_applied": {
@@ -551,7 +553,11 @@
             "current_us_adoption_pct": 23,
             "projected_2030_adoption_pct": 35,
             "demand_decline_per_user_pct": 8,
-            "categories_at_risk": ["snacks", "confectionery", "frozen_meals"]
+            "categories_at_risk": [
+              "snacks",
+              "confectionery",
+              "frozen_meals"
+            ]
           },
           "mcf_restatement": {
             "issue": "Marketing spend (~CHF 8B annually) required to maintain brand equity against private label",
@@ -592,7 +598,7 @@
         "capex_clarity_change": "HIGH -> MEDIUM",
         "revised_mcf_yield_pct": 4.2
       },
-      "rationale": "Major thesis revision for Nestlé. Original thesis treated depreciation as maintenance CapEx, yielding 8.8% MCF. But stress test revealed marketing spend (~CHF 8B/year) is effectively maintenance - required to prevent brand erosion to private label. Including this, true MCF yield is only 4.2%, well below our threshold. We were wrong on CapEx clarity. Additionally, GLP-1 drugs creating structural demand headwind and China is deteriorating. Reducing position to 'show me' size and downgrading conviction. This is a lesson in what counts as maintenance CapEx for consumer brands.",
+      "rationale": "Major thesis revision for Nestl\u00e9. Original thesis treated depreciation as maintenance CapEx, yielding 8.8% MCF. But stress test revealed marketing spend (~CHF 8B/year) is effectively maintenance - required to prevent brand erosion to private label. Including this, true MCF yield is only 4.2%, well below our threshold. We were wrong on CapEx clarity. Additionally, GLP-1 drugs creating structural demand headwind and China is deteriorating. Reducing position to 'show me' size and downgrading conviction. This is a lesson in what counts as maintenance CapEx for consumer brands.",
       "precedent_ref": {
         "trace_id": "DT-2025-0002",
         "description": "Shell exit - also a CapEx misestimation that led to loss",
@@ -676,7 +682,7 @@
       "rationale": "Passing on Vistra despite compelling AI/nuclear narrative. At $159, MCF yield is 5.9% vs our 8-10% requirement. We'd be paying for growth - exactly what our framework prohibits. Nuclear maintenance CapEx is inherently lumpy and unpredictable, giving us LOW CapEx clarity. The Meta deal is genuinely valuable, but we can't underwrite the growth story. Adding to watchlist at $100 where yield would be 9.4%. Patience is our edge - if growth disappoints, we'll get our price. If it doesn't, we miss this one and that's okay.",
       "precedent_ref": {
         "trace_id": "DT-2026-0002",
-        "description": "Nestlé thesis update - CapEx clarity worse than thought",
+        "description": "Nestl\u00e9 thesis update - CapEx clarity worse than thought",
         "outcome": "PENDING",
         "relevance": "Utilities (like consumer brands) have hidden maintenance costs. Lesson: don't trust low CapEx clarity sectors."
       },
@@ -700,6 +706,142 @@
         "patience-discipline"
       ],
       "created_at": "2026-01-21T11:00:00.000000"
+    },
+    {
+      "trace_id": "DT-2026-0004",
+      "timestamp": "2026-01-28T22:07:59.255135",
+      "decision_type": "ENTRY",
+      "entity": "MU",
+      "framework": "AI/Robotics Bottleneck (Exploratory)",
+      "inputs": {
+        "market_data": {
+          "price": 441.25,
+          "market_cap_usd_b": 470,
+          "all_time_high": 442.98,
+          "thirty_day_gain_pct": 36.62
+        },
+        "mcf_analysis": {
+          "operating_cf_b": 33.6,
+          "maintenance_capex_b": 7.0,
+          "mcf_b": 26.6,
+          "mcf_yield_pct": 5.7,
+          "capex_clarity": "LOW",
+          "method": "Annualized Q1 FY2026 OpCF minus estimated 35% of $20B total CapEx as maintenance",
+          "caveat": "Highly uncertain - Micron in expansion mode with $20B annual CapEx; maintenance vs growth split unclear"
+        },
+        "hbm_context": {
+          "market_share_pct": 11,
+          "competitors": {
+            "sk_hynix_share_pct": 53,
+            "samsung_share_pct": 35
+          },
+          "capacity_status": "Sold out through 2026",
+          "hbm4_timeline": "Mass production Q2 2026",
+          "target_wafer_capacity": "15,000 wafers/month by end 2026",
+          "annualized_hbm_revenue_b": 8.0,
+          "tam_growth": "$16B (2024) to $100B (2030)"
+        },
+        "macro_context": {
+          "regime": "AI_SUPERCYCLE",
+          "memory_cycle": "UPCYCLE",
+          "ai_capex_environment": "Record hyperscaler spending"
+        },
+        "portfolio_context": {
+          "existing_tech_exposure_pct": 0,
+          "existing_semiconductor_exposure_pct": 0,
+          "ai_theme_allocation_pct": 0,
+          "health_check_alerts": [
+            "FRAMEWORK CONFLICT: MCF says PASS, AI/Robotics says BUY"
+          ]
+        }
+      },
+      "policy_applied": {
+        "rule": "AI/Robotics Bottleneck Framework: Entry when oligopoly pricing power + capacity sold out + TAM inflection",
+        "policy_version": "AI_ROBOTICS_SUPPLY_CHAIN_FRAMEWORK.md v1.0",
+        "threshold_met": true,
+        "mcf_threshold_met": false,
+        "mcf_override_reason": "Exploratory satellite position (NOT core MCF). Paying for HBM supercycle growth, not current cash flows."
+      },
+      "alternatives_considered": [
+        {
+          "option": "Wait for pullback to $350-380 (-15-20%)",
+          "rejected_because": "HBM4 inflection happening Q2 2026; waiting risks missing ramp. Memory stocks are volatile - pullbacks possible but timing uncertain."
+        },
+        {
+          "option": "Buy SK Hynix (000660.KS) instead",
+          "rejected_because": "Leader (53% share) sold out through 2026, but Korean geopolitical risk and already ran significantly. Micron offers better risk/reward."
+        },
+        {
+          "option": "Buy Samsung (005930.KS) instead",
+          "rejected_because": "Expanding 50% capacity but lagging in HBM4 race vs. SK Hynix and Micron. Quality matters in bottlenecks."
+        },
+        {
+          "option": "Pass entirely per MCF discipline",
+          "rejected_because": "5.7% MCF yield violates our 8-10% threshold, but AI/Robotics framework allows growth bets with proper position sizing (1.5-2% max)."
+        }
+      ],
+      "decision": {
+        "action": "ENTER",
+        "framework": "AI/Robotics Exploratory (NOT core MCF)",
+        "size_pct": 1.5,
+        "entry_price": 441.25,
+        "target_exit_trigger": "2x position size in <12 months OR bottleneck resolution (lead times normalize, HBM oversupply)",
+        "stop_loss_trigger": "Hyperscaler CapEx cuts >15% OR HBM demand weakening signals"
+      },
+      "rationale": "CRITICAL FRAMEWORK EXCEPTION: Entering Micron at all-time high ($441) with 5.7% MCF yield - well below our 8-10% threshold. This is NOT a traditional Polaris MCF value play. This is an AI/Robotics BOTTLENECK play betting on HBM oligopoly pricing power. Only 3 global suppliers (SK Hynix 53%, Samsung 35%, Micron 11%) with capacity sold out through 2026. TAM exploding $16B\u2192$100B by 2030. Micron targeting aggressive 15K wafer/month HBM4 capacity by year-end with mass production starting Q2 2026. Operating cash flow hit record $8.41B in Q1 (3x year-ago). Position sized at 1.5% (satellite allocation within 10-15% AI theme budget) to reflect high valuation risk (entering at all-time high after +36% run in 30 days). If HBM supercycle plays out, this is a multi-year bottleneck. If it doesn't, position size limits damage. Shell precedent (DT-2025-0002) and Nestl\u00e9 precedent (DT-2026-0002) remind us: when we pay for growth or misjudge CapEx, we lose money. Micron is explicitly a growth bet with LOW CapEx clarity ($20B annual CapEx with unclear maintenance split). Monitoring HBM ASP trends for pricing power evidence. Exit discipline: trim aggressively if bottleneck shows signs of resolution or demand weakens.",
+      "ai_summary": {
+        "summary": "Entry decision for Micron Technology at $441/share (all-time high) with 5.7% MCF yield - BELOW our 8-10% threshold. Proposing 1.5-2% satellite position under AI/Robotics framework (NOT core MCF) betting on HBM4 bottleneck supercycle with TAM growing 6.3x to $100B by 2030.",
+        "key_factors": [
+          "HBM oligopoly with only 3 suppliers and capacity sold out through 2026",
+          "MCF yield of 5.7% violates core 8-10% threshold, requiring AI/Robotics framework exception",
+          "Operating cash flow at record $8.41B (3x year-ago) with HBM4 mass production starting Q2 2026",
+          "Stock at all-time high ($441) after +36.62% gain in 30 days from $320B to $438B market cap",
+          "Framework conflict between MCF discipline (PASS) vs bottleneck opportunity (BUY)"
+        ],
+        "risks_identified": [
+          "Memory cycle downturn risk - 2027-2028 could see oversupply if demand falters",
+          "Valuation risk entering at all-time high with potential 20-30% drawdown on disappointment",
+          "CapEx trap risk with massive $20B annual CapEx if HBM demand weakens",
+          "Customer concentration risk with NVIDIA dependency for Rubin demand",
+          "Technology risk from HBM4 yield issues or next-generation leapfrogs",
+          "Geopolitical risk from TSMC dependency for advanced packaging"
+        ],
+        "confidence": "MEDIUM",
+        "model": "claude-sonnet-4-20250514"
+      },
+      "raw_context": "Micron Technology (MU) Entry Decision Context\n==============================================\n\nCRITICAL VALUATION CONCERN:\nCurrent price: $441/share (all-time high reached Jan 23, 2026 at $412)\nMarket Cap: ~$470B\nThis is 4-5x higher than the $80-100 \"entry target\" mentioned in AI/Robotics framework.\nQUESTION: Are we entering at the TOP of the cycle, or is this justified by HBM supercycle?\n\nMarket Data (January 28, 2026):\n- Current Price: $441.25\n- Market Cap: $461-490B (sources vary)\n- 30-day gain: +36.62% (from $320B to $438B market cap)\n- Stock reached all-time high on January 23, 2026\n\nFinancial Data (Q1 FY2026, ended Nov 27, 2025):\n- Operating Cash Flow: $8.41B (vs $5.73B prior quarter, $3.24B year-ago)\n- Capital Expenditures: $4.5B\n- Free Cash Flow: $3.9B\n- FY2026 CapEx Budget: ~$20B (for new fabs, HBM4 capacity)\n\nAnnualized Estimates (based on Q1 FY2026):\n- Operating Cash Flow: $8.41B \u00d7 4 = ~$33.6B/year\n- CapEx: $4.5B \u00d7 4 = ~$18B/year (or $20B per guidance)\n- Free Cash Flow: $33.6B - $18B = ~$15.6B/year\n\nMCF Analysis:\nNOTE: Memory is cyclical and capital-intensive. Traditional MCF framework may not apply cleanly.\n\nAttempt at MCF Estimation:\n- Operating Cash Flow: ~$33.6B (annualized from Q1 FY2026)\n- Maintenance CapEx Estimate: HIGHLY UNCERTAIN\n  * Depreciation proxy: Would need to check (typically ~$5-8B/year for mature fabs)\n  * Management guidance: $20B total CapEx, but HOW MUCH is maintenance vs. growth?\n  * Issue: Micron is in EXPANSION mode (new fabs in Taiwan, Japan megaplant)\n  * Conservative assumption: 30-40% of $20B = $6-8B maintenance CapEx\n- Estimated MCF: $33.6B - $7B = ~$26.6B\n- MCF Yield: $26.6B / $470B = 5.7%\n\nPROBLEM: 5.7% MCF yield is BELOW our 8-10% threshold.\n- This assumes only $7B is maintenance (optimistic)\n- If maintenance is higher (e.g., $10B), MCF yield drops to 5.0%\n- We'd be PAYING FOR GROWTH (the HBM4 supercycle)\n\nEntry Thesis:\nThis is NOT a traditional MCF value play. This is a BOTTLENECK / GROWTH play.\n\nThesis Components:\n1. HBM Oligopoly: Only 3 global suppliers (SK Hynix 53%, Samsung 35%, Micron 11%)\n2. Capacity Sold Out: Micron expects to sell out HBM production for 2026\n3. TAM Explosion: HBM market $16B (2024) \u2192 $100B (2030) [6.3x growth]\n4. HBM4 Leadership: Micron targeting 15,000 wafers/month by end 2026 (aggressive ramp)\n   - Industry-leading speeds >11 Gbps\n   - High-yield ramp Q2 2026\n   - Moving from \"third place\" to primary supplier vs. SK Hynix\n5. Revenue Visibility: $8B annualized HBM revenue run-rate\n6. Market Share Gains: Micron overtook Samsung in Q2 2025 (21% vs 17%)\n7. Strategic Position: Securing NVIDIA Rubin supply chain (challenging SK Hynix dominance)\n\nWhy Now (Despite All-Time High Price):\n- HBM4 mass production starting Q2 2026 (inflection point)\n- Operating cash flow at record $8.41B in Q1 (3x year-ago levels)\n- Capacity expansion ($20B CapEx) creates future pricing power\n- Memory cycle turning up (AI-driven demand exceeds supply)\n\nAlternatives Considered:\n1. Wait for pullback to $350-380:\n   - Rejected: HBM4 ramp happening NOW; waiting risks missing inflection\n   - Counter: Momentum stocks can pullback 20-30% quickly\n2. Buy SK Hynix (000660.KS) instead:\n   - Leader (53% share), sold out through 2026\n   - Rejected: Korean geopolitical risk, already ran significantly\n   - Counter: Quality > value in bottleneck situations\n3. Buy Samsung (005930.KS) instead:\n   - Expanding 50% capacity, larger scale\n   - Rejected: Lagging in HBM4 race vs. SK Hynix and Micron\n4. Pass entirely - MCF yield too low:\n   - Selected by POLARIS MCF FRAMEWORK\n   - Rejected by AI/ROBOTICS BOTTLENECK FRAMEWORK\n   - CONFLICT: Which framework governs?\n\nKey Risks:\n1. Memory Cycle Downturn: 2026 is tight, but 2027-2028 could see oversupply if demand falters\n2. Valuation Risk: Entering at all-time high ($441); even small disappointment = -20-30% drawdown\n3. CapEx Trap: $20B annual CapEx is MASSIVE; if HBM demand disappoints, returns crater\n4. Competition: SK Hynix and Samsung also ramping capacity (250K wafers/month for Samsung)\n5. Customer Concentration: NVIDIA dependency (what if NVIDIA's Rubin demand weakens?)\n6. Technology Risk: HBM4 yield issues or next-gen technology leapfrogs current generation\n7. Geopolitical: TSMC dependency for advanced packaging (Taiwan risk)\n\nCapEx Clarity: LOW-MEDIUM\n- Management guides to $20B total CapEx but doesn't break out Maintenance vs. Growth\n- New fabs (Taiwan, Japan) are clearly Growth CapEx\n- Legacy fab maintenance is unclear (depreciation proxy needed)\n- Memory is inherently capital-intensive (high maintenance requirements)\n\nPrecedent Search Results:\n- No strong precedents found (semiconductors, memory, HBM, AI tags)\n- Weak matches: Honda (Japan auto), JNJ (US healthcare), Shell (UK energy)\n- Interpretation: This is a NEW type of position for Polaris\n  * We've never entered a semiconductor at all-time highs\n  * We've never paid for a \"bottleneck supercycle\" vs. current cash flows\n  * This would be our first GROWTH position (vs. VALUE framework)\n\nFramework Conflict:\n- POLARIS MCF FRAMEWORK says: PASS (5.7% yield << 8% threshold, paying for growth)\n- AI/ROBOTICS FRAMEWORK says: BUY (HBM bottleneck, oligopoly pricing power, inflection point)\n\nDECISION REQUIRED:\n1. Are we entering this position under the MCF framework (core portfolio)?\n   - If YES: This VIOLATES our discipline (5.7% yield, all-time high entry)\n2. Are we entering this under the AI/Robotics exploratory framework (satellite, 10-15% max)?\n   - If YES: Position size must be 1-2% MAX (growth/speculative)\n3. Should we wait for a pullback (e.g., $350-380, -15-20% from current)?\n   - Memory stocks are volatile; pullbacks are common\n\nProposed Position:\n- Framework: AI/Robotics Bottleneck (NOT core MCF)\n- Allocation: 1.5-2% (satellite position within 10-15% AI theme)\n- Entry Price: $441 (acknowledge this is ALL-TIME HIGH)\n- Target Exit: 2x position size in <12 months = TRIM to cost basis\n- Stop Loss: If HBM demand weakens (hyperscaler CapEx cuts) = EXIT 50%\n- Thesis Monitor: HBM ASP trends (pricing power evidence), capacity utilization\n\nTags (AI-inferred):\nsemiconductors, memory, hbm, ai, us, growth, bottleneck, cyclical, valuation-risk, all-time-high\n",
+      "precedent_ref": {
+        "trace_id": "DT-2026-0002",
+        "description": "Nestl\u00e9 thesis update - CapEx clarity worse than thought, MCF overstated",
+        "outcome": "PENDING",
+        "relevance": "Both involve LOW CapEx clarity and risk of underestimating maintenance CapEx. Micron memory fabs are capital-intensive with unclear maintenance requirements."
+      },
+      "outcome_eval": {
+        "scheduled_review": "2026-02-27",
+        "success_criteria": "HBM4 ramp successful, HBM ASP pricing holds/increases, position profitable or learning from controlled loss",
+        "actual_outcome": null,
+        "outcome_date": null,
+        "outcome_notes": null,
+        "value_added_bps": null
+      },
+      "tags": [
+        "us",
+        "tech",
+        "semiconductors",
+        "memory",
+        "hbm",
+        "ai",
+        "growth",
+        "bottleneck",
+        "exploratory",
+        "speculative",
+        "capex-unclear",
+        "all-time-high",
+        "framework-exception",
+        "cyclical",
+        "valuation-risk"
+      ],
+      "created_at": "2026-01-28T22:07:59.255135"
     }
   ],
   "indices": {},

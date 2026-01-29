@@ -40,10 +40,44 @@ Collect:
 - Time held
 - What triggered the exit decision
 
-### 3. Determine Exit Reason
+### 3. Compile Exit Context
 
-Exit reasons map to our sell discipline:
+Gather all relevant context into a narrative document:
 
+```
+TICKER Exit Decision Context
+=============================
+
+Position Performance:
+- Entry price: $XXX (from DT-XXXX-XXXX on YYYY-MM-DD)
+- Current price: $XXX
+- P&L: +XX.X%
+- Holding period: XXX days
+
+MCF Analysis:
+- Entry MCF Yield: X.X%
+- Current MCF Yield: X.X%
+- MCF trend: [improving/stable/declining]
+
+Exit Trigger:
+- Rule triggered: [S1/S2/S3/S4 or discretionary]
+- Trigger value: [specific metric that triggered exit]
+
+Original Thesis:
+[Summary of entry thesis]
+
+Current Assessment:
+[Has the thesis played out? What changed?]
+
+Alternatives Considered:
+- Hold and override: [why rejected/accepted]
+- Partial trim: [why rejected/accepted]
+
+Lessons Learned:
+[What did this position teach us?]
+```
+
+Exit reason categories for reference:
 | Reason | Description |
 |--------|-------------|
 | `MCF_YIELD_FLOOR` | MCF yield dropped below 6% (S1/S2 rule) |
@@ -54,7 +88,45 @@ Exit reasons map to our sell discipline:
 | `PROFIT_TAKING` | Valuation fully reflects thesis |
 | `RISK_REDUCTION` | Portfolio risk management |
 
-### 4. Create the Decision Trace
+### 4. Generate AI Summary
+
+Pass the compiled context to the AI summarizer:
+
+```bash
+python3 scripts/ai_summarizer.py summarize EXIT "TICKER" <<EOF
+[Full context compiled in step 3]
+EOF
+```
+
+The AI will analyze the exit context and return:
+- `summary`: Why we exited and what happened
+- `key_factors`: What drove the exit decision
+- `risks_identified`: Any risks materialized or avoided
+- `confidence`: Confidence in the exit decision
+- `tags`: AI-inferred searchable tags
+
+### 5. Review AI Summary with User
+
+Present the AI-generated summary for review:
+
+```
+**AI Summary:** [summary text]
+
+**Key Factors:**
+- [factor 1]
+- [factor 2]
+
+**Outcome Assessment:**
+- [what worked/didn't work]
+
+**Tags:** `tag1` `tag2` `tag3`
+
+Accept this summary? [Yes / Edit / Write manual]
+```
+
+### 6. Create the Decision Trace
+
+The trace will include AI-enhanced fields:
 
 ```json
 {
@@ -64,7 +136,6 @@ Exit reasons map to our sell discipline:
     "position_at_exit": {
       "price": 120.00,
       "mcf_yield_pct": 5.8,
-      "size_pct": 4.2,
       "pnl_pct": 20.0,
       "holding_period_days": 180
     },
@@ -72,45 +143,26 @@ Exit reasons map to our sell discipline:
       "trace_id": "DT-2025-XXXX",
       "entry_price": 100.00,
       "entry_mcf_yield": 8.5
-    },
-    "trigger": {
-      "rule_triggered": "S1_MCF_YIELD_FLOOR",
-      "trigger_value": "MCF yield 5.8% < 6% threshold"
     }
   },
-  "policy_applied": {
-    "rule": "MCF yield <6% triggers mandatory review",
-    "policy_version": "CLAUDE.md v1.0",
-    "action_required": "EXIT or OVERRIDE with documented rationale"
+  "ai_summary": {
+    "summary": "AI-generated exit summary",
+    "key_factors": ["factor1", "factor2"],
+    "risks_identified": ["what materialized or was avoided"],
+    "confidence": "HIGH|MEDIUM|LOW",
+    "model": "claude-sonnet-4-20250514"
   },
-  "alternatives_considered": [
-    {
-      "option": "Hold and override the rule",
-      "rejected_because": "No catalyst to restore MCF yield; better opportunities available"
-    },
-    {
-      "option": "Partial trim instead of full exit",
-      "rejected_because": "Thesis is fully priced; maintaining any position doesn't meet our framework"
-    }
-  ],
-  "decision": {
-    "action": "EXIT_FULL",
-    "exit_price": 120.00,
-    "proceeds_reallocation": "Rotate to higher MCF yield opportunities",
-    "pnl_realized_pct": 20.0
-  },
-  "rationale": "Position appreciated 20% in 6 months, compressing MCF yield from 8.5% to 5.8%. While the business remains sound, the price now pays for growth we said we wouldn't pay for. Rotating capital to names still meeting our 8%+ threshold.",
+  "raw_context": "Full narrative context preserved",
+  "rationale": "Derived from AI summary or provided manually",
+  "tags": ["AI-inferred tags"],
   "precedent_ref": {
     "trace_id": "DT-2025-XXXX",
-    "description": "Entry decision for this position",
-    "outcome": "This is the exit that evaluates that entry",
-    "relevance": "Completing the decision lifecycle"
-  },
-  "tags": ["exit", "mcf-compression", "profit-taking", "discipline"]
+    "description": "Entry decision for this position"
+  }
 }
 ```
 
-### 5. Evaluate the Entry Decision
+### 7. Evaluate the Entry Decision
 
 After logging the exit, evaluate the original entry trace:
 ```bash

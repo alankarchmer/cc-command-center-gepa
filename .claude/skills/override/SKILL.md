@@ -39,25 +39,90 @@ Show relevant precedents to inform this decision:
 - Did similar overrides work or fail?
 - What patterns emerge from past override outcomes?
 
-### Step 3: Get Current Position State
+### Step 3: Compile Override Context
 
-Capture the position state at time of override:
-- Current price
-- Position size (% of portfolio)
-- Current MCF yield
-- Rule that was triggered
-- Days since rule triggered (if known)
+Gather all relevant context into a narrative document:
 
-### Step 4: Record Override in Decision Traces
+```
+TICKER Override Decision Context
+=================================
 
-Create a comprehensive decision trace that captures the full context:
+Position Status:
+- Current price: $XXX
+- Position size: X.X% of portfolio
+- Current MCF yield: X.X%
+
+Rule Violation:
+- Rule triggered: [RULE ID and NAME]
+- Trigger threshold: [what threshold was breached]
+- Days since trigger: [DAYS]
+- Required action per rule: [EXIT/TRIM/REVIEW]
+
+PM Override Rationale:
+$ARGUMENTS.rationale
+
+Precedents Found:
+[Results from Step 2 precedent search]
+- Similar overrides: X found
+- Outcomes: [what happened with similar overrides]
+
+Health Check Context:
+[Any other relevant alerts from health_check.py]
+
+Alternatives Considered:
+- Follow the rule and exit/trim: [why rejected]
+- Partial compliance: [why rejected/accepted]
+```
+
+### Step 4: Generate AI Summary
+
+Pass the compiled context to the AI summarizer:
+
+```bash
+python3 scripts/ai_summarizer.py summarize OVERRIDE "$ARGUMENTS.ticker" <<EOF
+[Full context compiled in step 3]
+EOF
+```
+
+The AI will analyze the override context and return:
+- `summary`: Why the rule is being overridden
+- `key_factors`: What justifies this deviation from the rule
+- `risks_identified`: What could go wrong with this override
+- `confidence`: How confident are we in this override
+- `tags`: AI-inferred searchable tags
+
+### Step 5: Review AI Summary with User
+
+Present the AI-generated summary:
+
+```
+**AI Summary:** [summary text]
+
+**Key Factors:**
+- [factor 1]
+- [factor 2]
+
+**Risks Identified:**
+- [risk 1]
+- [risk 2]
+
+**Confidence:** HIGH/MEDIUM/LOW
+
+**Tags:** `override` `tag2` `tag3`
+
+Accept this summary? [Yes / Edit / Write manual]
+```
+
+### Step 6: Record Override in Decision Traces
+
+Create the decision trace with AI-enhanced fields:
 
 ```bash
 # This is now the primary record - creates trace in data/decision_traces.json
 python3 scripts/decision_tracker.py log
 ```
 
-The trace should include:
+The trace will include:
 
 ```json
 {
@@ -65,42 +130,32 @@ The trace should include:
   "entity": "$ARGUMENTS.ticker",
   "inputs": {
     "position_at_decision": {
-      "price": [CURRENT PRICE],
-      "pct_portfolio": [CURRENT SIZE],
-      "mcf_yield": [CURRENT MCF YIELD]
+      "price": "[CURRENT PRICE]",
+      "pct_portfolio": "[CURRENT SIZE]",
+      "mcf_yield": "[CURRENT MCF YIELD]"
     },
     "rule_triggered": "[RULE ID and NAME]",
-    "days_since_trigger": [DAYS],
-    "health_check_context": "[Any other relevant alerts]"
+    "days_since_trigger": "[DAYS]"
   },
-  "policy_applied": {
-    "rule": "[FULL RULE DESCRIPTION]",
-    "policy_version": "CLAUDE.md v1.0",
-    "action_required": "EXIT or TRIM per rule"
+  "ai_summary": {
+    "summary": "AI-generated override justification summary",
+    "key_factors": ["factor1", "factor2"],
+    "risks_identified": ["risk1", "risk2"],
+    "confidence": "HIGH|MEDIUM|LOW",
+    "model": "claude-sonnet-4-20250514"
   },
-  "alternatives_considered": [
-    {
-      "option": "Follow the rule and exit/trim",
-      "rejected_because": "$ARGUMENTS.rationale"
-    }
-  ],
-  "decision": {
-    "action": "OVERRIDE",
-    "pm_decision": "override",
-    "followup_date": "[30 DAYS FROM TODAY]"
-  },
-  "rationale": "$ARGUMENTS.rationale",
+  "raw_context": "Full narrative context preserved",
+  "rationale": "Derived from AI summary or provided manually",
+  "tags": ["AI-inferred tags"],
   "precedent_ref": {
     "trace_id": "[SIMILAR PAST OVERRIDE IF FOUND]",
     "description": "[What happened with that override]",
-    "outcome": "[VALIDATED/COST_MONEY]",
-    "relevance": "[Why this precedent matters]"
-  },
-  "tags": ["override", "[rule-tag]", "[sector-tag]", "[geography-tag]"]
+    "outcome": "[VALIDATED/COST_MONEY]"
+  }
 }
 ```
 
-### Step 5: Also Update Legacy Override Log
+### Step 7: Also Update Legacy Override Log
 
 For backwards compatibility, also append to `data/overrides.json`:
 
@@ -126,7 +181,7 @@ For backwards compatibility, also append to `data/overrides.json`:
 
 Write the updated JSON back to `data/overrides.json`.
 
-### Step 6: Display Accountability Warning
+### Step 8: Display Accountability Warning
 
 Output the following confirmation:
 
@@ -173,7 +228,7 @@ You have overridden [X] rules in the past 30 days:
 Current override success rate: XX%
 ```
 
-### Step 7: Update Position File (Optional)
+### Step 9: Update Position File (Optional)
 
 If the position file exists at `positions/$ARGUMENTS.ticker.md`, add to Recent Developments:
 
