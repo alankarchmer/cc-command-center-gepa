@@ -172,7 +172,8 @@ Invoke these with `/name`. The system includes 39 skills organized by function:
 │   ├── mcf_tracker.py               # MCF history and deterioration
 │   ├── override_tracker.py          # Override outcome metrics (legacy)
 │   ├── decision_tracker.py          # Decision trace management
-│   └── precedent_matcher.py         # Semantic precedent search
+│   ├── precedent_matcher.py         # Semantic precedent search
+│   └── ai_summarizer.py             # AI-driven decision summarization
 ├── docs/                            # Documentation
 │   ├── QUICK_START.md               # 5-minute getting started
 │   ├── WORKFLOW_GUIDE.md            # Comprehensive tutorial
@@ -291,6 +292,79 @@ Decisions are evaluated after holding period:
 
 Run `/decision-audit stats` to see success rates by decision type and tag cluster.
 
+### AI-Driven Summarization
+
+Decision traces use **AI-powered summarization** to automatically extract key insights from decision context. Instead of manually specifying rationale and tags, the system:
+
+1. **Compiles full context** — Market data, MCF analysis, thesis discussion, alternatives considered
+2. **Calls Claude API** — Analyzes the context using the Polaris investment framework
+3. **Extracts structured insights** — Summary, key factors, risks, confidence level, tags
+4. **Presents for review** — User can accept, edit, or override AI suggestions
+
+**What AI Generates:**
+
+| Field | Description |
+|-------|-------------|
+| `summary` | 2-3 sentence distillation of the decision |
+| `key_factors` | 3-5 most important factors driving the decision |
+| `risks_identified` | Risks mentioned or implied in the context |
+| `confidence` | HIGH/MEDIUM/LOW based on thesis clarity and data quality |
+| `tags` | AI-inferred searchable tags (geography, sector, thesis type, etc.) |
+
+**Example AI Summary:**
+
+```
+AI Summary: Toyota entry at 11.9% MCF yield driven by TSE reform catalyst
+and clear Growth/Maintenance CapEx separation in EV cycle. Core position
+with exceptional CapEx clarity for an auto company.
+
+Key Factors:
+- TSE governance reforms pushing improved ROE and capital returns
+- EV investment cycle makes CapEx classification unusually clear
+- 11.9% MCF yield exceeds 8% threshold with margin
+
+Risks Identified:
+- Yen volatility could impact USD returns
+- China EV competition intensifying
+
+Confidence: HIGH
+
+Tags: japan, auto, tse-reform, high-conviction, value
+```
+
+**Configuration:**
+
+The AI summarizer requires an Anthropic API key in `.env`:
+
+```bash
+# In .env file
+ANTHROPIC_API_KEY=sk-ant-api03-...
+```
+
+Note: Claude Code uses your Pro subscription. The API key is only used by the `ai_summarizer.py` script for decision trace summaries.
+
+**Testing the AI Summarizer:**
+
+```bash
+# Built-in test with sample Toyota context
+python3 scripts/ai_summarizer.py test
+
+# Custom context test
+python3 scripts/ai_summarizer.py summarize ENTRY "7203.T" <<EOF
+Toyota MCF Analysis:
+- Operating Cash Flow: ¥4.2 trillion
+- Maintenance CapEx: ¥1.5 trillion
+- MCF Yield: 11.9%
+Thesis: TSE reforms driving capital returns...
+EOF
+```
+
+**Backward Compatibility:**
+
+- Existing traces without `ai_summary` continue to work
+- Manual rationale and tags still supported as fallback
+- Precedent matching works across old and new trace formats
+
 ---
 
 ## Analytical Laboratory
@@ -390,12 +464,16 @@ Target: 30-50 globally diversified positions with MCF yields meeting the 8-10% t
 ## Development
 
 ```bash
-# Python scripts use stdlib only - no dependencies
+# Python scripts use stdlib only (except ai_summarizer which needs anthropic)
 python scripts/health_check.py
 python scripts/factor_exposure.py
 python scripts/pnl_attribution.py
 python scripts/mcf_tracker.py
 python scripts/override_tracker.py
+
+# AI summarization for decision traces (requires: pip install anthropic)
+python scripts/ai_summarizer.py test                    # Built-in test
+python scripts/ai_summarizer.py summarize ENTRY TICKER  # Summarize from stdin
 
 # Decision trace management
 python scripts/decision_tracker.py query --ticker 7203.T
