@@ -411,28 +411,29 @@ For live data, configure API keys in `.env`:
 
 ```bash
 MOCK_MODE=false
-ALPHA_VANTAGE_KEY=your_key
-EXA_API_KEY=your_key
-FRED_API_KEY=your_key
-DATABASE_URI=postgresql://...
+ALPHA_VANTAGE_KEY=your_key       # Required - quantitative finance data
+ANTHROPIC_API_KEY=sk-ant-...     # Required - AI summarization for decision traces
 # See .env.template for all options
 ```
 
+Exa, Parallel Search, and Parallel Task MCP servers connect via remote HTTP and authenticate through their respective service accounts (no local API keys needed in `.env`).
+
 ### MCP Servers
 
-**Data Sources (Project-Local):**
-- **Alpha Vantage** - Real-time quotes, historical prices, financial statements, earnings data (quantitative finance data)
-- **Exa MCP** - Company discovery, semantic search, qualitative research
-- **Parallel Task MCP** - Deep research reports, batch data enrichment
-- **Parallel Search MCP** - Quick web searches, content extraction from URLs
-- SEC EDGAR - 10-K/10-Q filings, XBRL parsing
-- FRED - Federal Reserve economic data
-- Google Sheets - Portfolio tracking spreadsheets
-- PostgreSQL - Internal portfolio database
+Four MCP servers are configured in `.mcp.json`:
+
+| Server | Type | Tools | Purpose |
+|--------|------|-------|---------|
+| **Alpha Vantage** | Local (uvx) | `TOOL_LIST`, `TOOL_GET`, `TOOL_CALL` | All quantitative finance data: quotes, historical prices, financial statements, earnings |
+| **Exa** | Remote HTTP | `web_search_exa`, `web_search_advanced_exa`, `company_research_exa`, `crawling_exa`, `people_search_exa` | Company discovery, semantic search, qualitative research |
+| **Parallel Search** | Remote HTTP | `web_search_preview`, `web_fetch` | Agentic web search, content extraction from URLs |
+| **Parallel Task** | Remote HTTP | `createDeepResearch`, `createTaskGroup`, `getResultMarkdown`, `getStatus` | Deep research reports, batch data enrichment |
 
 **Routing Logic:**
 - **Quantitative data** (prices, financials, ratios) → Alpha Vantage
-- **Qualitative research** (news, discovery, analysis) → Exa, Parallel, WebSearch
+- **Qualitative research** (news, discovery, analysis) → Exa, Parallel Search, WebSearch
+- **Deep synthesis** (comprehensive reports) → Parallel Task `createDeepResearch`
+- **Batch enrichment** (multiple companies) → Parallel Task `createTaskGroup`
 
 See `.claude/QUICK_REFERENCE_DATA_SOURCES.md` for detailed routing guide.
 
@@ -491,4 +492,4 @@ python scripts/precedent_matcher.py cluster
 
 Proprietary - Polaris Capital Management
 
-*Last Updated: January 2026*
+*Last Updated: February 2026*
