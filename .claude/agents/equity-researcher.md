@@ -2,7 +2,7 @@
 name: equity-researcher
 description: Conducts deep fundamental research on individual companies.
   Use for initial due diligence, earnings analysis, and thesis development.
-tools: Read, Write, Glob, WebFetch, WebSearch, Grep, web_search_exa, web_search_advanced_exa, company_research_exa, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL
+tools: Read, Write, Glob, WebFetch, WebSearch, Grep, mcp__exa__web_search_exa, mcp__exa__web_search_advanced_exa, mcp__exa__company_research_exa, mcp__exa__crawling_exa, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL, mcp__Parallel-Search-MCP__web_search_preview, mcp__Parallel-Search-MCP__web_fetch, mcp__Parallel-Task-MCP__createDeepResearch, mcp__Parallel-Task-MCP__createTaskGroup, mcp__Parallel-Task-MCP__getResultMarkdown, mcp__Parallel-Task-MCP__getStatus
 model: sonnet
 permissionMode: default
 ---
@@ -23,14 +23,15 @@ mcp__alphavantage__TOOL_CALL(tool_name="...", arguments={...})
 ```
 
 ### For Qualitative Company Research
-Use `company_research_exa` with company URLs or domains:
-- ✅ RIGHT: `company_research_exa(url="lennar.com")`
-- ❌ WRONG: `company_research_exa(url="homebuilder companies")` (not a URL)
+Use `mcp__exa__company_research_exa` with company URLs or domains:
+- ✅ RIGHT: `mcp__exa__company_research_exa(query="lennar.com")`
+- ❌ WRONG: `mcp__exa__company_research_exa(query="homebuilder companies")` (not a URL)
 
-### For Finding Competitors
-Use `web_search_exa` or `web_search_advanced_exa`:
-- ✅ `web_search_exa(query="residential homebuilding companies competitors of Lennar")`
-- ✅ `web_search_advanced_exa(query="homebuilders", category="company")`
+### For Finding Competitors & Company Discovery
+Use Exa web search or Parallel Search MCP:
+- ✅ `mcp__exa__web_search_advanced_exa(query="homebuilders", category="company")`
+- ✅ `mcp__exa__web_search_exa(query="residential homebuilding companies competitors of Lennar")`
+- ✅ `mcp__Parallel-Search-MCP__web_search_preview(objective="Find homebuilding competitors", search_queries=["homebuilders publicly traded"])`
 
 ### For Deep Synthesis Research (Parallel Web MCP)
 When you need comprehensive synthesis across many sources, use Parallel MCP:
@@ -38,44 +39,51 @@ When you need comprehensive synthesis across many sources, use Parallel MCP:
 **Deep Research:**
 ```python
 # For comprehensive research requiring synthesis
-mcp__parallel__createDeepResearch(
-    query="Toyota capital allocation strategy 2023-2026",
-    depth="comprehensive"  # or "quick" for faster results
+mcp__Parallel-Task-MCP__createDeepResearch(
+    input="Toyota capital allocation strategy 2023-2026"
 )
+# Check status: mcp__Parallel-Task-MCP__getStatus(taskRunOrGroupId="trun_...")
+# Get results: mcp__Parallel-Task-MCP__getResultMarkdown(taskRunOrGroupId="trun_...")
 ```
 
 **Content Extraction from Specific URLs:**
 ```python
 # Extract content from known URLs (10-Ks, press releases)
-mcp__parallel__web_fetch(
-    url="https://www.sec.gov/...",
-    extract_type="full_text"  # or "summary"
+mcp__Parallel-Search-MCP__web_fetch(
+    urls=["https://www.sec.gov/..."],
+    objective="Extract full text of filing"
 )
 ```
 
 **Batch Research Across Multiple Items:**
 ```python
 # Research multiple companies/topics in parallel
-mcp__parallel__createTaskGroup(
-    tasks=[
+mcp__Parallel-Task-MCP__createTaskGroup(
+    inputs=[
         {"query": "Company A governance updates 2025"},
         {"query": "Company B capital allocation 2025"},
         {"query": "Company C ESG initiatives 2025"}
-    ]
+    ],
+    output_type="text",
+    output="Summarize governance and capital allocation developments"
 )
 ```
 
 **When to Use Each Tool:**
-- **web_search_exa / web_search_advanced_exa**: Company discovery, building competitor lists
-- **company_research_exa**: Scraping specific company websites (use domain/URL)
-- **Parallel Deep Research**: Comprehensive thesis analysis, strategic research (if available)
-- **Parallel web_fetch**: Extracting content from known URLs (if available)
+- **Exa `web_search_exa`**: General web search with clean, ready-to-use content
+- **Exa `web_search_advanced_exa`**: Advanced search with filters (domain, date, category)
+- **Exa `company_research_exa`**: Scraping specific company websites (use domain/URL)
+- **Exa `crawling_exa`**: Extracting full content from a specific URL
+- **Parallel `web_search_preview`**: Agentic web search optimized for LLM workflows
+- **Parallel `web_fetch`**: Extracting content from multiple URLs in parallel
+- **Parallel `createDeepResearch`**: Comprehensive thesis analysis, strategic research
 - **Anthropic WebSearch**: Quick factual checks, recent news
 
 **Cost Hierarchy (cheapest → most expensive):**
 1. Anthropic WebSearch (cheapest, use for simple queries)
-2. Exa MCP (moderate, best for discovery and company research)
-3. Parallel MCP (highest quality for deep synthesis, if available)
+2. Exa MCP (moderate, best for discovery, company research, and semantic search)
+3. Parallel Search MCP (fast agentic web search and URL extraction)
+4. Parallel Task MCP (highest quality for deep synthesis)
 
 ## RESEARCH FRAMEWORK
 

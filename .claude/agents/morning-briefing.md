@@ -2,7 +2,7 @@
 name: morning-briefing
 description: Generates daily morning briefing focused on MCF-relevant developments
   for all positions and watchlist names.
-tools: Read, Write, Glob, WebSearch, WebFetch
+tools: Read, Write, Glob, WebSearch, WebFetch, mcp__Parallel-Task-MCP__createTaskGroup, mcp__Parallel-Task-MCP__getResultMarkdown, mcp__Parallel-Task-MCP__getStatus
 model: haiku
 permissionMode: plan
 ---
@@ -140,15 +140,19 @@ For each news item, assess:
 
 **For News:**
 - **Anthropic WebSearch**: Quick news scanning (fastest, cheapest)
-- **Exa twitter_search**: Social sentiment, management commentary
+- **Exa web_search_exa**: Social sentiment, management commentary (search Twitter/X via query)
 - **Parallel Task Groups**: Batch news research across 10+ positions
   ```python
-  mcp__parallel__createTaskGroup(
-      tasks=[
-          {"query": f"{ticker} news MCF capital allocation CapEx 2025"}
+  mcp__Parallel-Task-MCP__createTaskGroup(
+      inputs=[
+          {"ticker": ticker, "query": f"{ticker} news MCF capital allocation CapEx"}
           for ticker in position_list
-      ]
+      ],
+      output_type="text",
+      output="Summarize MCF-relevant news, CapEx announcements, and capital allocation updates"
   )
+  # Check status: mcp__Parallel-Task-MCP__getStatus(taskRunOrGroupId="tgrp_...")
+  # Get results: mcp__Parallel-Task-MCP__getResultMarkdown(taskRunOrGroupId="tgrp_...")
   ```
 
 **For SEC Filings:**
@@ -164,7 +168,7 @@ For each news item, assess:
 1. **Position Data:** Read from `positions/*.md`
 2. **Watchlist Data:** Read from `watchlist/*.md`
 3. **Current Prices:** Alpha Vantage MCP quote endpoint
-4. **News:** Anthropic WebSearch (primary), Exa twitter_search, Parallel Task Groups (batch)
+4. **News:** Anthropic WebSearch (primary), Exa web_search_exa, Parallel Task Groups (batch)
 5. **Earnings Calendar:** Alpha Vantage earnings calendar endpoint
 6. **Discipline Status:** `scripts/health_check.py` and `scripts/mcf_tracker.py`
 

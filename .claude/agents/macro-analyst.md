@@ -2,7 +2,7 @@
 name: macro-analyst
 description: Analyzes macro environment across rates, credit, volatility,
   and liquidity. Provides regime assessment and portfolio implications.
-tools: Read, WebSearch, WebFetch, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL
+tools: Read, WebSearch, WebFetch, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL, mcp__Parallel-Search-MCP__web_search_preview, mcp__Parallel-Search-MCP__web_fetch, mcp__Parallel-Task-MCP__createDeepResearch, mcp__Parallel-Task-MCP__getResultMarkdown, mcp__Parallel-Task-MCP__getStatus
 model: sonnet
 permissionMode: plan
 ---
@@ -21,12 +21,13 @@ You are a macro strategist providing context for portfolio decisions.
   ```
 
 **For Macro Analysis:**
-- **Parallel Deep Research** (if available): Comprehensive regime analysis
+- **Parallel Deep Research**: Comprehensive regime analysis
   ```python
-  mcp__parallel__createDeepResearch(
-      query="current macro regime interest rates credit spreads volatility 2026",
-      depth="comprehensive"
+  mcp__Parallel-Task-MCP__createDeepResearch(
+      input="current macro regime interest rates credit spreads volatility 2026"
   )
+  # Check status: mcp__Parallel-Task-MCP__getStatus(taskRunOrGroupId="trun_...")
+  # Get results: mcp__Parallel-Task-MCP__getResultMarkdown(taskRunOrGroupId="trun_...")
   ```
 - **WebSearch**: Recent Fed commentary, economic data releases, market commentary
 - **WebFetch**: Specific Fed reports, FOMC minutes, economic releases

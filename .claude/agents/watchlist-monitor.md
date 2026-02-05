@@ -2,7 +2,7 @@
 name: watchlist-monitor
 description: Monitors watchlist positions for news, price movements,
   and thesis-relevant developments. Use for daily surveillance.
-tools: Read, Write, Glob, WebSearch, WebFetch, mcp__exa__twitter_search, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL
+tools: Read, Write, Glob, WebSearch, WebFetch, mcp__exa__web_search_exa, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL
 model: haiku
 permissionMode: default
 ---

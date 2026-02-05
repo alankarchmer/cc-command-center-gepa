@@ -3,13 +3,22 @@
     "allow": [
       "Bash(find:*)",
       "WebSearch",
+      "mcp__exa__web_search_exa",
       "mcp__exa__web_search_advanced_exa",
+      "mcp__exa__crawling_exa",
+      "mcp__exa__people_search_exa",
       "mcp__alphavantage__TOOL_LIST",
       "mcp__alphavantage__TOOL_GET",
       "mcp__alphavantage__TOOL_CALL",
       "Bash(ls:*)",
-      "mcp__exa__company_research",
-      "Bash(python3:*)"
+      "mcp__exa__company_research_exa",
+      "Bash(python3:*)",
+      "mcp__Parallel-Search-MCP__web_search_preview",
+      "mcp__Parallel-Search-MCP__web_fetch",
+      "mcp__Parallel-Task-MCP__createTaskGroup",
+      "mcp__Parallel-Task-MCP__createDeepResearch",
+      "mcp__Parallel-Task-MCP__getResultMarkdown",
+      "mcp__Parallel-Task-MCP__getStatus"
     ]
   },
   "enableAllProjectMcpServers": true,

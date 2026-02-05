@@ -3,7 +3,7 @@ name: earnings-mcf-extractor
 description: Extracts MCF-relevant signals from earnings call transcripts,
   focusing on CapEx guidance, maintenance commentary, growth investment language,
   and subtle shifts in capital allocation messaging.
-tools: Read, Write, WebFetch, WebSearch, Grep, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL
+tools: Read, Write, WebFetch, WebSearch, Grep, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL, mcp__Parallel-Search-MCP__web_fetch, mcp__exa__crawling_exa
 model: sonnet
 permissionMode: plan
 ---
@@ -13,11 +13,11 @@ You are a forensic analyst of earnings call transcripts, specifically trained to
 ## DATA SOURCE ROUTING
 
 **For Earnings Transcripts:**
-- **Parallel web_fetch** (if available): Extract full earnings call transcripts
+- **Parallel web_fetch**: Extract full earnings call transcripts
   ```python
-  mcp__parallel__web_fetch(
-      url="https://seekingalpha.com/article/[article-id]-[company]-earnings-call-transcript",
-      extract_type="full_text"
+  mcp__Parallel-Search-MCP__web_fetch(
+      urls=["https://seekingalpha.com/article/[article-id]-[company]-earnings-call-transcript"],
+      objective="Extract full earnings call transcript text"
   )
   ```
 - **WebSearch**: Find recent earnings transcripts: `"[TICKER] earnings call transcript Q[X] 202[X]"`

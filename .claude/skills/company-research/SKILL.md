@@ -10,7 +10,13 @@ context: fork
 
 ## Tool Restriction (Critical)
 
-ONLY use `web_search_advanced` from Exa. Do NOT use `web_search_exa` or any other Exa tools.
+Use these Exa tools:
+- `mcp__exa__web_search_exa` — General web search with clean content
+- `mcp__exa__web_search_advanced_exa` — Advanced search with filters (domain, date, category)
+- `mcp__exa__company_research_exa` — Research a specific company by URL/domain
+- `mcp__exa__crawling_exa` — Extract full content from a specific URL
+
+For additional web search, use `mcp__Parallel-Search-MCP__web_search_preview`.
 
 ## Token Isolation (Critical)
 

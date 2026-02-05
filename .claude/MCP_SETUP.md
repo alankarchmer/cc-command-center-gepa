@@ -45,10 +45,10 @@ claude mcp add -t http alphavantage "https://mcp.alphavantage.co/mcp?apikey=V7F2
 ### Qualitative Research → Web Search Tools
 
 **Exa MCP**
-- Type: Global (configured in `~/Library/Application Support/Claude/claude_desktop_config.json`)
-- Purpose: Company discovery, semantic search
-- Tools: `web_search_advanced_exa`, company research, competitor finding
-- Use for: Finding companies by criteria, building company lists, structured searches
+- Type: HTTP Remote Server (`mcp.exa.ai/mcp`)
+- Purpose: Web search, company discovery, semantic search
+- Tools: `web_search_exa`, `web_search_advanced_exa`, `company_research_exa`, `crawling_exa`, `people_search_exa`
+- Use for: Web search, finding companies by criteria, building company lists, structured searches
 
 **Parallel Task MCP**
 - Type: Built-in to Claude

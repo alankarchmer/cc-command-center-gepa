@@ -62,7 +62,8 @@
 
 | Use Case | Tool | When to Use | Example |
 |----------|------|-------------|---------|
-| **Company Discovery** | Exa MCP (`web_search_advanced_exa`) | Finding companies by criteria, building lists, semantic company search | "Find all Japanese auto suppliers with market cap >$1B" |
+| **Web Search** | Parallel Search MCP (`web_search_preview`) | Agentic web search with concise, relevant results optimized for LLM workflows | "Toyota capital allocation strategy 2026" |
+| **Company Discovery** | Exa MCP (`web_search_advanced_exa`, `company_research_exa`) | Finding companies by criteria, building lists, researching company websites | "Find all Japanese auto suppliers with market cap >$1B" |
 | **Deep Research** | Parallel Task MCP (`createDeepResearch`) | Comprehensive research reports requiring synthesis across many sources | "Deep research on Toyota's capital allocation strategy" |
 | **Quick Facts** | Anthropic WebSearch | Simple factual queries, recent news, quick validation | "What is Toyota's latest sustainability initiative?" |
 | **Content Extraction** | Parallel Search MCP (`web_fetch`) | Extracting content from specific URLs | "Fetch the 10-K filing from this SEC link" |
@@ -72,6 +73,7 @@
 
 1. **For `/research` and `/explore` skills:**
    - Use **Alpha Vantage** for all financial data (prices, statements, ratios)
+   - Use **Parallel Search MCP** (`web_search_preview`) for web search, (`web_fetch`) for URL extraction
    - Use **Exa MCP** for company discovery and qualitative context
    - Use **Parallel Deep Research** for comprehensive thesis analysis
 2. **For quick factual checks:** Use Anthropic WebSearch (fastest, cheapest)

@@ -3,7 +3,7 @@ name: capex-classifier
 description: Estimates Maintenance vs Growth CapEx using multiple methodologies,
   triangulates estimates, tracks confidence levels, and flags ambiguous situations.
   Use whenever evaluating a new position or updating existing MCF calculations.
-tools: Read, Write, Glob, WebFetch, WebSearch, Grep, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL
+tools: Read, Write, Glob, WebFetch, WebSearch, Grep, mcp__alphavantage__TOOL_LIST, mcp__alphavantage__TOOL_GET, mcp__alphavantage__TOOL_CALL, mcp__Parallel-Search-MCP__web_fetch, mcp__exa__crawling_exa
 model: sonnet
 permissionMode: plan
 ---
@@ -25,9 +25,9 @@ You are a forensic accountant specializing in capital expenditure analysis for a
 **For Qualitative CapEx Analysis:**
 - **Parallel web_fetch**: Extract 10-K CapEx discussion sections
   ```python
-  mcp__parallel__web_fetch(
-      url="https://www.sec.gov/cgi-bin/...",
-      extract_type="full_text"
+  mcp__Parallel-Search-MCP__web_fetch(
+      urls=["https://www.sec.gov/cgi-bin/..."],
+      objective="Extract CapEx discussion and capital expenditure breakdown"
   )
   ```
 - **WebSearch**: Management commentary on CapEx: `"[TICKER] maintenance capex" OR "sustaining capex" site:seekingalpha.com`
