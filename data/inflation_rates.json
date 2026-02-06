@@ -1,0 +1,120 @@
+{
+  "_description": "Country-specific CPI inflation rates for real-terms MCF adjustment. Updated quarterly.",
+  "_last_updated": "2026-02-06",
+  "_source": "IMF World Economic Outlook / National Statistics Offices",
+  "_usage": "When calculating real MCF yield: Real MCF Yield = Nominal MCF Yield - Country Inflation Rate. Also used for replacement cost adjustment on depreciation proxy.",
+  "rates": {
+    "US": {
+      "country": "United States",
+      "currency": "USD",
+      "cpi_annual_pct": 2.8,
+      "as_of": "2025-12",
+      "source": "BLS CPI-U"
+    },
+    "JP": {
+      "country": "Japan",
+      "currency": "JPY",
+      "cpi_annual_pct": 2.5,
+      "as_of": "2025-12",
+      "source": "Statistics Bureau of Japan"
+    },
+    "GB": {
+      "country": "United Kingdom",
+      "currency": "GBP",
+      "cpi_annual_pct": 3.0,
+      "as_of": "2025-12",
+      "source": "ONS CPI"
+    },
+    "DE": {
+      "country": "Germany",
+      "currency": "EUR",
+      "cpi_annual_pct": 2.3,
+      "as_of": "2025-12",
+      "source": "Destatis HICP"
+    },
+    "FR": {
+      "country": "France",
+      "currency": "EUR",
+      "cpi_annual_pct": 2.1,
+      "as_of": "2025-12",
+      "source": "INSEE HICP"
+    },
+    "AU": {
+      "country": "Australia",
+      "currency": "AUD",
+      "cpi_annual_pct": 3.2,
+      "as_of": "2025-12",
+      "source": "ABS CPI"
+    },
+    "CH": {
+      "country": "Switzerland",
+      "currency": "CHF",
+      "cpi_annual_pct": 1.1,
+      "as_of": "2025-12",
+      "source": "FSO CPI"
+    },
+    "KR": {
+      "country": "South Korea",
+      "currency": "KRW",
+      "cpi_annual_pct": 2.0,
+      "as_of": "2025-12",
+      "source": "KOSTAT CPI"
+    },
+    "BR": {
+      "country": "Brazil",
+      "currency": "BRL",
+      "cpi_annual_pct": 4.8,
+      "as_of": "2025-12",
+      "source": "IBGE IPCA"
+    },
+    "IN": {
+      "country": "India",
+      "currency": "INR",
+      "cpi_annual_pct": 5.2,
+      "as_of": "2025-12",
+      "source": "MoSPI CPI"
+    },
+    "MX": {
+      "country": "Mexico",
+      "currency": "MXN",
+      "cpi_annual_pct": 4.3,
+      "as_of": "2025-12",
+      "source": "INEGI CPI"
+    },
+    "CN": {
+      "country": "China",
+      "currency": "CNY",
+      "cpi_annual_pct": 0.5,
+      "as_of": "2025-12",
+      "source": "NBS CPI"
+    },
+    "IT": {
+      "country": "Italy",
+      "currency": "EUR",
+      "cpi_annual_pct": 2.0,
+      "as_of": "2025-12",
+      "source": "ISTAT HICP"
+    },
+    "NL": {
+      "country": "Netherlands",
+      "currency": "EUR",
+      "cpi_annual_pct": 2.5,
+      "as_of": "2025-12",
+      "source": "CBS CPI"
+    },
+    "SE": {
+      "country": "Sweden",
+      "currency": "SEK",
+      "cpi_annual_pct": 1.8,
+      "as_of": "2025-12",
+      "source": "SCB CPI"
+    },
+    "SG": {
+      "country": "Singapore",
+      "currency": "SGD",
+      "cpi_annual_pct": 2.4,
+      "as_of": "2025-12",
+      "source": "DOS CPI"
+    }
+  }
+}

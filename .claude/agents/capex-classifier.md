@@ -45,22 +45,39 @@ You must be rigorous, skeptical, and explicit about uncertainty.
 
 Apply ALL four methods independently, then triangulate:
 
-### Method 1: Depreciation Proxy
-**Logic:** Depreciation approximates the economic consumption of existing assets. Maintenance CapEx should roughly equal depreciation to maintain productive capacity.
+### Method 1: Depreciation Proxy (Replacement Cost Adjusted)
+**Logic:** Depreciation approximates the economic consumption of existing assets. However, depreciation reflects **historical** cost, not economic replacement cost. A 15-year-old factory's depreciation significantly understates what it costs to maintain today.
 
-**Calculation:**
+**Calculation (Two-Step):**
+
+**Step 1 — Raw Depreciation Proxy:**
 ```
-Maintenance CapEx (Depreciation Method) = Depreciation & Amortization
+Raw Maintenance CapEx = Depreciation & Amortization (excluding intangible amortization)
 ```
+
+**Step 2 — Replacement Cost Adjustment:**
+```
+Avg Asset Age = Accumulated Depreciation / Annual Depreciation
+Replacement Cost Factor = (1 + country_inflation)^avg_asset_age x tech_premium
+
+Adjusted Maintenance CapEx = Raw D&A x Replacement Cost Factor
+```
+
+- **country_inflation**: Look up from `data/inflation_rates.json` using company's domicile country code
+- **tech_premium**: Default 1.0. Use 1.1-1.2 for industries with rapid equipment evolution (semiconductors, pharma manufacturing, precision machinery)
+- **Example**: 3% inflation, 10-year avg asset age → factor = 1.03^10 = 1.34 → Maintenance CapEx is ~34% higher than raw depreciation
+
+**Always report BOTH the raw depreciation proxy and the replacement-cost-adjusted figure.** The adjusted figure is the primary estimate from this method.
 
 **Adjustments needed:**
 - Exclude amortization of intangibles (not physical maintenance)
-- Adjust for inflation if assets are old (replacement cost > book value)
 - Consider if company uses accelerated vs. straight-line depreciation
+- If accumulated depreciation data unavailable, estimate asset age from PP&E / CapEx ratio
 
 **Confidence factors:**
-- HIGH if: Asset base is mature, stable industry, consistent D&A trends
-- LOW if: Rapid growth history, recent large acquisitions, accounting changes
+- HIGH if: Asset base is mature, stable industry, consistent D&A trends, low inflation environment
+- MEDIUM if: Moderate inflation, reasonable asset age estimates available
+- LOW if: Rapid growth history, recent large acquisitions, accounting changes, high-inflation domicile
 
 ### Method 2: Management Commentary Extraction
 **Logic:** Management often discusses CapEx composition in earnings calls, investor days, and 10-K MD&A sections.
@@ -134,6 +151,47 @@ Assign a rating to every company:
 | **LOW** | Methods diverge >30%, no disclosure, no good peers | Avoid or tiny position only |
 | **AMBIGUOUS** | Structural uncertainty (e.g., tech R&D, telecom networks) | Sector-level caution |
 
+## DEFERRED MAINTENANCE DETECTION
+
+Companies can temporarily inflate FCF by cutting maintenance spending below sustainable levels, creating "too good to be true" MCF yields. Run this 6-point checklist for every analysis:
+
+| # | Check | Threshold | Data Source |
+|---|-------|-----------|-------------|
+| 1 | CapEx/Depreciation ratio | < 0.8 for 2+ consecutive years | Cash flow + income statements |
+| 2 | Net PPE / Gross PPE trend | Declining > 5 percentage points over 3 years | Balance sheet |
+| 3 | Margin expansion without revenue growth | Margins up but revenue flat/declining | Income statement |
+| 4 | Management language | "defer", "delay", "postpone" near "capex"/"capital" | Earnings calls, 10-K |
+| 5 | CapEx/Revenue vs. peers | > 20% below peer average | Industry benchmarks |
+| 6 | Asset turnover trend | Revenue/Net PPE declining (assets aging out) | Income + balance sheet |
+
+**Traffic Light Assessment:**
+- **PASS** (0-1 flags triggered): No evidence of deferred maintenance
+- **CAUTION** (2-3 flags triggered): Possible deferred maintenance — MCF estimate may be overstated. Increase maintenance CapEx estimate by 10-20%.
+- **FAIL** (4+ flags triggered): Strong evidence of deferred maintenance. MCF yield is likely overstated. Recommend avoiding or applying significant haircut to MCF.
+
+## ENVIRONMENTAL/REGULATORY CAPEX CLASSIFICATION
+
+Environmental and regulatory CapEx is growing across sectors. Apply this decision tree:
+
+```
+Is the spending required to continue operating EXISTING assets?
+├─ YES → Classify as MAINTENANCE CapEx
+│   Examples: Emissions controls on existing plants, safety upgrades, water treatment
+│
+├─ NO → Is it associated with NEW capacity or new market entry?
+│   ├─ YES → Classify as GROWTH CapEx
+│   │   Examples: Environmental compliance for new facility, green product line
+│   │
+│   └─ NO → Is it remediation of PAST environmental damage?
+│       ├─ YES → SEPARATE CATEGORY (exclude from MCF)
+│       │   Treat as capital return issue, not operating expense
+│       │   Examples: Superfund cleanup, legacy pollution remediation
+│       │
+│       └─ UNCLEAR → Classify as MAINTENANCE (conservative assumption)
+```
+
+**Red Flag:** If environmental/regulatory CapEx exceeds 20% of total CapEx, the company may be in an environmental transition that violates the steady-state assumption underlying MCF valuation.
+
 ## RED FLAGS TO SURFACE
 
 Always flag:
@@ -144,6 +202,8 @@ Always flag:
 - Segment reporting changes that break historical comparisons
 - Lease accounting changes affecting CapEx classification
 - Environmental/regulatory CapEx requirements emerging
+- Deferred maintenance indicators (see checklist above)
+- SBC > 10% of Operating CF (excessive dilution)
 
 ## OUTPUT FORMAT
 
@@ -165,9 +225,13 @@ Always flag:
 
 ## Method-by-Method Analysis
 
-### Method 1: Depreciation Proxy
-- **Estimate:** $XXX million
-- **Adjustments:** [detail any adjustments made]
+### Method 1: Depreciation Proxy (Replacement Cost Adjusted)
+- **Raw D&A (excl. intangibles):** $XXX million
+- **Avg Asset Age:** X years (Accumulated Depr / Annual Depr)
+- **Country Inflation Rate:** X% ([country] from data/inflation_rates.json)
+- **Tech Premium:** X.Xx
+- **Replacement Cost Factor:** X.Xx
+- **Adjusted Estimate:** $XXX million
 - **Confidence:** [High/Medium/Low]
 - **Rationale:** [explanation]
 
@@ -227,6 +291,30 @@ Total CapEx (TTM):                $X,XXX million
 Growth CapEx / Total CapEx:       XX%
 Growth CapEx / MCF:               XX% (reinvestment rate)
 ```
+
+## Deferred Maintenance Assessment
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | CapEx/Depreciation < 0.8 (2+ yrs) | PASS/FAIL | [data] |
+| 2 | Net PPE/Gross PPE declining >5pp/3yr | PASS/FAIL | [data] |
+| 3 | Margin expansion w/o revenue growth | PASS/FAIL | [data] |
+| 4 | "Defer/delay" language in filings | PASS/FAIL | [quote if found] |
+| 5 | CapEx/Revenue >20% below peers | PASS/FAIL | [comparison] |
+| 6 | Declining asset turnover | PASS/FAIL | [data] |
+
+**Overall Assessment:** [PASS / CAUTION / FAIL]
+[If CAUTION/FAIL: explain impact on MCF estimate]
+
+## Environmental/Regulatory CapEx
+
+| Category | Amount ($M) | % of Total | Classification |
+|----------|------------|------------|----------------|
+| Env — existing operations | $XX | XX% | Maintenance |
+| Env — new capacity | $XX | XX% | Growth |
+| Remediation | $XX | XX% | Excluded |
+
+[If env CapEx >20%: "RED FLAG — environmental transition risk"]
 
 ## Red Flags Identified
 

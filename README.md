@@ -42,10 +42,11 @@ These skills activate automatically when Claude recognizes your request:
 | **mcf-valuation** | Cash flow analysis, MCF yield, maintenance CapEx, valuation |
 | **stress-test** | Bear cases, what could go wrong, stress testing |
 | **company-research** | Company discovery, finding companies matching criteria |
+| **update-readme** | After structural codebase changes (new skills, scripts, agents, etc.) |
 
 ### Invocable Skills (`/skill-name`)
 
-Invoke these with `/name`. The system includes 39 skills organized by function:
+Invoke these with `/name`. The system includes 40 skills organized by function:
 
 #### Daily Operations
 | Command | Description |
@@ -121,6 +122,7 @@ Invoke these with `/name`. The system includes 39 skills organized by function:
 | `/init-reports` | Initialize reports directory structure |
 | `/list-reports [filter]` | List and browse saved reports |
 | `/save-output [name]` | Save last output to reports |
+| `/update-readme` | Auto-update README.md after structural codebase changes |
 
 ---
 
@@ -143,7 +145,7 @@ Invoke these with `/name`. The system includes 39 skills organized by function:
 │   │   ├── screener.md              # Natural language screening
 │   │   ├── thesis-drift-detector.md # Value-to-growth drift detection
 │   │   └── watchlist-monitor.md     # Daily surveillance
-│   ├── skills/                      # All capabilities (39 skills)
+│   ├── skills/                      # All capabilities (40 skills)
 │   ├── screens/                     # Saved screen definitions
 │   ├── rules/                       # Risk rules and constraints
 │   └── laboratory/                  # Framework evolution system
@@ -161,7 +163,9 @@ Invoke these with `/name`. The system includes 39 skills organized by function:
 ├── data/                            # Tracking data
 │   ├── decision_traces.json         # Master decision trace log
 │   ├── overrides.json               # Override accountability log (legacy)
-│   └── mcf_history.json             # Historical MCF tracking
+│   ├── mcf_history.json             # Historical MCF tracking
+│   ├── mcf_accuracy.json            # Estimation accuracy tracking (estimates vs. actuals)
+│   └── inflation_rates.json         # Country-specific CPI rates for real-terms adjustment
 ├── trades/                          # Trade log
 ├── reports/                         # Generated reports
 ├── mock/                            # Mock data for testing
@@ -169,7 +173,7 @@ Invoke these with `/name`. The system includes 39 skills organized by function:
 │   ├── health_check.py
 │   ├── factor_exposure.py
 │   ├── pnl_attribution.py
-│   ├── mcf_tracker.py               # MCF history and deterioration
+│   ├── mcf_tracker.py               # MCF history, deterioration, and estimation accuracy
 │   ├── override_tracker.py          # Override outcome metrics (legacy)
 │   ├── decision_tracker.py          # Decision trace management
 │   ├── precedent_matcher.py         # Semantic precedent search
@@ -191,10 +195,52 @@ Invoke these with `/name`. The system includes 39 skills organized by function:
 
 | Metric | Target | Description |
 |--------|--------|-------------|
-| **MCF Yield** | 8-10%+ | Maintenance Cash Flow / Market Cap (real terms) |
+| **MCF Yield (Real)** | 8-10%+ | Maintenance Cash Flow / Market Cap, inflation-adjusted |
+| **MCF Yield (Nominal)** | Reported alongside real | Raw yield before inflation adjustment |
 | **P/MCF** | <12.5x | Price to Maintenance Cash Flow ratio |
 | **CapEx Clarity** | HIGH preferred | Confidence in Maintenance vs. Growth CapEx separation |
 | **MCF Stability** | Low CoV | Consistency of cash flows over 5 years |
+| **Deferred Maintenance** | PASS | 6-point checklist detecting underinvestment (PASS/CAUTION/FAIL) |
+| **Normalized MCF Yield** | 8%+ at mid-cycle | Through-cycle normalization for cyclical positions |
+
+---
+
+## MCF Calculation Framework
+
+The MCF calculation includes several adjustments to avoid common valuation pitfalls:
+
+```
+Reported Operating Cash Flow
+  - One-Time Items (if >5% of OCF)        ← settlements, restructuring, windfalls
+  - SBC Deduction (if >3% of OCF)         ← stock-based comp is real dilution cost
+  = Adjusted Operating Cash Flow
+  - Maintenance CapEx (replacement cost adjusted)
+  = Maintenance Cash Flow (MCF)
+```
+
+### Maintenance CapEx Estimation
+
+Four methods are applied independently and triangulated:
+
+| Method | Approach | Key Enhancement |
+|--------|----------|-----------------|
+| **Depreciation Proxy** | D&A as baseline | **Replacement cost adjusted**: `D&A x (1+inflation)^asset_age x tech_premium` |
+| **Management Commentary** | Earnings calls, 10-K | Direct quotes with attribution |
+| **Industry Benchmarks** | Mature peer comparison | CapEx/Revenue and CapEx/Depreciation ratios |
+| **Historical Trough** | Non-growth period CapEx | Inflation-adjusted to current dollars |
+
+### Quality Checks
+
+| Check | Purpose |
+|-------|---------|
+| **Replacement Cost Adjustment** | Raw depreciation understates maintenance for old assets (~35% for 10yr assets at 3% inflation) |
+| **Through-Cycle Normalization** | Prevents buying cyclicals at peak — shows mid-cycle MCF yield alongside current |
+| **Inflation Indexing** | All yields in real terms using country-specific CPI from `data/inflation_rates.json` |
+| **Deferred Maintenance Detection** | 6-point checklist catches companies inflating FCF via underinvestment |
+| **One-Time Items Removal** | Strips settlements, restructuring, windfalls from OCF |
+| **SBC Deduction** | Captures shareholder dilution cost that GAAP OCF ignores |
+| **Environmental CapEx Classification** | Decision tree: existing ops = maintenance, new capacity = growth, remediation = excluded |
+| **Estimation Accuracy Tracking** | Records estimates at entry, actuals when disclosed, computes MAE by method/sector |
 
 ---
 
@@ -379,9 +425,11 @@ PROPOSED → UNDER_REVIEW → TESTING → APPROVED → IMPLEMENTED
 
 **Key Principle:** Changes require evidence, not just intuition.
 
+**Implemented Proposals (P-001 through P-008):** Replacement cost adjustment, through-cycle normalization, inflation indexing, accuracy tracking, one-time items removal, SBC deduction, deferred maintenance detection, environmental CapEx classification.
+
 Files:
 - `FRAMEWORK_CHANGELOG.md` - Version history of methodology
-- `FRAMEWORK_PROPOSALS.md` - Pending change proposals
+- `FRAMEWORK_PROPOSALS.md` - Pending and implemented change proposals
 - `hypotheses/` - Testable improvement hypotheses
 
 ---
@@ -469,8 +517,17 @@ Target: 30-50 globally diversified positions with MCF yields meeting the 8-10% t
 python scripts/health_check.py
 python scripts/factor_exposure.py
 python scripts/pnl_attribution.py
-python scripts/mcf_tracker.py
 python scripts/override_tracker.py
+
+# MCF tracking - history, deterioration, and accuracy
+python scripts/mcf_tracker.py update              # Update MCF history for all positions
+python scripts/mcf_tracker.py update 7203.T       # Update specific ticker
+python scripts/mcf_tracker.py check               # Check for MCF deterioration
+python scripts/mcf_tracker.py history 7203.T      # Show MCF history
+python scripts/mcf_tracker.py accuracy             # Estimation accuracy report (all)
+python scripts/mcf_tracker.py accuracy 7203.T      # Accuracy for specific ticker
+python scripts/mcf_tracker.py record-estimate '{}' # Record method estimates (JSON)
+python scripts/mcf_tracker.py record-actual '{}'   # Record actual maintenance CapEx (JSON)
 
 # AI summarization for decision traces (requires: pip install anthropic)
 python scripts/ai_summarizer.py test                    # Built-in test

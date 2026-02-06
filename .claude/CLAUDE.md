@@ -3,6 +3,16 @@
 
 ---
 
+## README Auto-Maintenance
+
+**After making structural changes to the codebase, automatically run `/update-readme` to keep README.md in sync.**
+
+Structural changes include: adding/removing/renaming skills, agents, or scripts; changing directory structure; modifying MCP configuration; updating sell discipline rules; adding data files; changing GitHub workflows.
+
+Do NOT trigger for: content edits to existing position memos, watchlist data, analysis outputs, mock data, or CLAUDE.md itself.
+
+---
+
 ## Model Usage Rules
 
 **Cost management is essential.** Use the appropriate model tier for each task:

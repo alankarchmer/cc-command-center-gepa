@@ -99,10 +99,42 @@ mcp__Parallel-Task-MCP__createTaskGroup(
 3. **Balance Sheet**: Leverage ratios, liquidity, debt maturity schedule
 4. **Cash Flow**: FCF conversion, capex intensity, working capital trends
 
+### MCF-Specific Analysis (Polaris Framework)
+
+**Pre-MCF Operating CF Adjustments:**
+1. **One-Time Items**: Scan for non-recurring items >5% of Operating CF (settlements, restructuring, insurance, tax windfalls, asset sales, pension charges). If "one-time" items appear 3+ times in 5 years, treat as recurring.
+2. **SBC Deduction**: If Stock-Based Compensation > 3% of Operating CF, deduct from OCF before MCF calculation. If SBC > 10%, flag as red flag (excessive dilution — company may be outside Polaris mandate). Note any offsetting buyback program.
+
+**Replacement Cost Adjustment:**
+When using the Depreciation Proxy for maintenance CapEx estimation, always apply the replacement cost adjustment:
+```
+Avg Asset Age = Accumulated Depreciation / Annual Depreciation
+Replacement Cost Factor = (1 + country_inflation)^avg_asset_age x tech_premium
+Adjusted Maintenance CapEx = D&A (excl. intangibles) x Replacement Cost Factor
+```
+Use inflation rate from `data/inflation_rates.json` for the company's domicile.
+
+**Inflation Indexing:**
+All MCF yields must be reported in BOTH nominal and real terms:
+```
+Real MCF Yield = Nominal MCF Yield - Country Inflation Rate
+```
+Load country inflation from `data/inflation_rates.json`. The **real** yield is the primary decision metric.
+
+**Through-Cycle Normalization (Cyclical Sectors):**
+For companies in cyclical sectors (industrials, materials, energy, autos, chemicals):
+1. Gather 10 years of annual operating margins from Alpha Vantage
+2. Calculate distribution: 10th percentile (trough), 50th percentile (mid-cycle), 90th percentile (peak)
+3. If current margin is above 70th percentile: flag as "near-peak earnings" risk
+4. Calculate Normalized MCF using mid-cycle margin applied to current revenue
+5. Report BOTH current and normalized MCF yields
+6. **Key insight**: If normalized MCF yield < 8% but current > 8%, this is a CAUTION — potential value trap at cyclical peak
+
 ### Valuation
-1. **Absolute**: DCF with explicit assumptions, FCF yield
-2. **Relative**: EV/EBITDA, P/E, P/FCF vs. history and peers
-3. **Scenario Analysis**: Bull/Base/Bear cases with probability weights
+1. **MCF-Based (Primary)**: MCF Yield (real), P/MCF vs. 8-10% threshold
+2. **Absolute**: DCF with explicit assumptions, FCF yield
+3. **Relative**: EV/EBITDA, P/E, P/FCF vs. history and peers
+4. **Scenario Analysis**: Bull/Base/Bear cases with probability weights
 
 ## OUTPUT: INVESTMENT MEMO
 

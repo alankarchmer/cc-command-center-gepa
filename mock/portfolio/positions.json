@@ -29,7 +29,25 @@
       "mcf_yield_at_entry": 11.5,
       "mcf_yield_current": 11.2,
       "capex_clarity": "high",
-      "position_category": "core"
+      "position_category": "core",
+      "period_returns": {
+        "today": 2.45,
+        "wtd": 4.82,
+        "mtd": 6.25,
+        "ytd": 6.25
+      },
+      "fx_returns": {
+        "today": -0.35,
+        "wtd": -0.68,
+        "mtd": -1.25,
+        "ytd": -1.25
+      },
+      "local_returns": {
+        "today": 2.80,
+        "wtd": 5.50,
+        "mtd": 7.50,
+        "ytd": 7.50
+      }
     },
     {
       "ticker": "NESN.SW",
@@ -55,7 +73,25 @@
       "mcf_yield_at_entry": 8.8,
       "mcf_yield_current": 8.5,
       "capex_clarity": "high",
-      "position_category": "core"
+      "position_category": "core",
+      "period_returns": {
+        "today": 1.15,
+        "wtd": 2.05,
+        "mtd": 2.85,
+        "ytd": 2.85
+      },
+      "fx_returns": {
+        "today": 0.12,
+        "wtd": 0.25,
+        "mtd": 0.42,
+        "ytd": 0.42
+      },
+      "local_returns": {
+        "today": 1.03,
+        "wtd": 1.80,
+        "mtd": 2.43,
+        "ytd": 2.43
+      }
     },
     {
       "ticker": "BTI",
@@ -81,7 +117,25 @@
       "mcf_yield_at_entry": 12.8,
       "mcf_yield_current": 13.1,
       "capex_clarity": "high",
-      "position_category": "core"
+      "position_category": "core",
+      "period_returns": {
+        "today": 1.55,
+        "wtd": 2.35,
+        "mtd": 3.42,
+        "ytd": 3.42
+      },
+      "fx_returns": {
+        "today": 0.0,
+        "wtd": 0.0,
+        "mtd": 0.0,
+        "ytd": 0.0
+      },
+      "local_returns": {
+        "today": 1.55,
+        "wtd": 2.35,
+        "mtd": 3.42,
+        "ytd": 3.42
+      }
     },
     {
       "ticker": "HSBC",
@@ -107,7 +161,25 @@
       "mcf_yield_at_entry": 10.2,
       "mcf_yield_current": 9.8,
       "capex_clarity": "high",
-      "position_category": "core"
+      "position_category": "core",
+      "period_returns": {
+        "today": 1.85,
+        "wtd": 2.92,
+        "mtd": 4.15,
+        "ytd": 4.15
+      },
+      "fx_returns": {
+        "today": 0.0,
+        "wtd": 0.0,
+        "mtd": 0.0,
+        "ytd": 0.0
+      },
+      "local_returns": {
+        "today": 1.85,
+        "wtd": 2.92,
+        "mtd": 4.15,
+        "ytd": 4.15
+      }
     },
     {
       "ticker": "MO",
@@ -133,7 +205,25 @@
       "mcf_yield_at_entry": 9.8,
       "mcf_yield_current": 10.2,
       "capex_clarity": "high",
-      "position_category": "core"
+      "position_category": "core",
+      "period_returns": {
+        "today": 0.92,
+        "wtd": 1.45,
+        "mtd": 2.18,
+        "ytd": 2.18
+      },
+      "fx_returns": {
+        "today": 0.0,
+        "wtd": 0.0,
+        "mtd": 0.0,
+        "ytd": 0.0
+      },
+      "local_returns": {
+        "today": 0.92,
+        "wtd": 1.45,
+        "mtd": 2.18,
+        "ytd": 2.18
+      }
     },
     {
       "ticker": "JNJ",
@@ -159,7 +249,25 @@
       "mcf_yield_at_entry": 8.1,
       "mcf_yield_current": 7.2,
       "capex_clarity": "medium",
-      "position_category": "watch"
+      "position_category": "watch",
+      "period_returns": {
+        "today": -0.45,
+        "wtd": -0.82,
+        "mtd": 0.65,
+        "ytd": 0.65
+      },
+      "fx_returns": {
+        "today": 0.0,
+        "wtd": 0.0,
+        "mtd": 0.0,
+        "ytd": 0.0
+      },
+      "local_returns": {
+        "today": -0.45,
+        "wtd": -0.82,
+        "mtd": 0.65,
+        "ytd": 0.65
+      }
     },
     {
       "ticker": "9984.T",
@@ -185,7 +293,25 @@
       "mcf_yield_at_entry": 9.5,
       "mcf_yield_current": 8.9,
       "capex_clarity": "medium",
-      "position_category": "opportunistic"
+      "position_category": "opportunistic",
+      "period_returns": {
+        "today": 4.05,
+        "wtd": 6.25,
+        "mtd": 8.52,
+        "ytd": 8.52
+      },
+      "fx_returns": {
+        "today": -0.35,
+        "wtd": -0.68,
+        "mtd": -1.25,
+        "ytd": -1.25
+      },
+      "local_returns": {
+        "today": 4.40,
+        "wtd": 6.93,
+        "mtd": 9.77,
+        "ytd": 9.77
+      }
     },
     {
       "ticker": "BASF.DE",
@@ -211,7 +337,25 @@
       "mcf_yield_at_entry": 9.1,
       "mcf_yield_current": 9.4,
       "capex_clarity": "high",
-      "position_category": "opportunistic"
+      "position_category": "opportunistic",
+      "period_returns": {
+        "today": 2.15,
+        "wtd": 3.68,
+        "mtd": 5.45,
+        "ytd": 5.45
+      },
+      "fx_returns": {
+        "today": -0.18,
+        "wtd": -0.32,
+        "mtd": -0.65,
+        "ytd": -0.65
+      },
+      "local_returns": {
+        "today": 2.33,
+        "wtd": 4.00,
+        "mtd": 6.10,
+        "ytd": 6.10
+      }
     },
     {
       "ticker": "ITC.NS",
@@ -237,7 +381,25 @@
       "mcf_yield_at_entry": 12.2,
       "mcf_yield_current": 12.8,
       "capex_clarity": "high",
-      "position_category": "core"
+      "position_category": "core",
+      "period_returns": {
+        "today": 2.85,
+        "wtd": 4.15,
+        "mtd": 5.92,
+        "ytd": 5.92
+      },
+      "fx_returns": {
+        "today": -0.42,
+        "wtd": -0.75,
+        "mtd": -1.35,
+        "ytd": -1.35
+      },
+      "local_returns": {
+        "today": 3.27,
+        "wtd": 4.90,
+        "mtd": 7.27,
+        "ytd": 7.27
+      }
     },
     {
       "ticker": "ORAN",
@@ -263,7 +425,25 @@
       "mcf_yield_at_entry": 7.8,
       "mcf_yield_current": 8.1,
       "capex_clarity": "low",
-      "position_category": "opportunistic"
+      "position_category": "opportunistic",
+      "period_returns": {
+        "today": 2.95,
+        "wtd": 4.52,
+        "mtd": 6.18,
+        "ytd": 6.18
+      },
+      "fx_returns": {
+        "today": -0.18,
+        "wtd": -0.32,
+        "mtd": -0.65,
+        "ytd": -0.65
+      },
+      "local_returns": {
+        "today": 3.13,
+        "wtd": 4.84,
+        "mtd": 6.83,
+        "ytd": 6.83
+      }
     }
   ]
 }

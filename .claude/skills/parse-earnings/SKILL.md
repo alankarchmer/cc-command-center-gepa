@@ -55,6 +55,15 @@ Use the Task tool with `subagent_type: earnings-mcf-extractor` (or general-purpo
    - Capital Allocation Philosophy
    - Notable Analyst Questions
 4. Request comparison to prior quarters (if position file exists)
+5. **One-Time Items Detection:** Scan the transcript and reported financials for non-recurring items that inflated or deflated Operating CF:
+   - Legal/regulatory settlements
+   - Restructuring charges
+   - Insurance proceeds
+   - Tax windfalls or one-time refunds
+   - Asset sale proceeds
+   - Pension settlement charges
+   - Guard rail: If a "one-time" item appears 3+ times in 5 years, treat as recurring
+6. **Actual Maintenance CapEx Recording:** If management discloses actual maintenance/sustaining CapEx figures (explicitly or derivable), flag for accuracy tracking
 
 ### Step 4: Load Prior MCF Data
 
@@ -105,6 +114,36 @@ Add to Recent Developments in `positions/$ARGUMENTS.ticker.md`:
 - [TODAY'S DATE]: $ARGUMENTS.quarter earnings analyzed. Key CapEx signals: [summary]. MCF estimate [unchanged/adjusted].
 ```
 
+### Step 7.5: Record Actual MCF Data (if disclosed)
+
+If management disclosed actual maintenance/sustaining CapEx (explicitly or derivable), record it to `data/mcf_accuracy.json` for accuracy tracking:
+
+```python
+import json
+from pathlib import Path
+
+accuracy_file = Path('data/mcf_accuracy.json')
+accuracy_data = json.loads(accuracy_file.read_text())
+
+accuracy_data['actuals'].append({
+    'ticker': '$ARGUMENTS.ticker',
+    'recorded_date': '[TODAY ISO DATE]',
+    'quarter': '$ARGUMENTS.quarter',
+    'source': '[earnings call / 10-K / investor day]',
+    'actual_maintenance_capex_m': [DISCLOSED VALUE],
+    'actual_operating_cf_m': [REPORTED OCF],
+    'actual_total_capex_m': [REPORTED TOTAL CAPEX],
+    'disclosure_type': '[EXPLICIT / DERIVED]',
+    'notes': '[Context about disclosure — e.g., "CFO stated sustaining capex is $X"]'
+})
+
+accuracy_file.write_text(json.dumps(accuracy_data, indent=2))
+```
+
+This enables the accuracy tracking system (`python3 scripts/mcf_tracker.py accuracy`) to compute estimation error by comparing entry estimates against disclosed actuals.
+
+**Skip this step** if no maintenance CapEx actual was disclosed or derivable.
+
 ### Step 8: Report Results
 
 Output a summary:
@@ -136,6 +175,19 @@ Output a summary:
 - **Prior Estimate:** $XXX M
 - **Post-Earnings:** $XXX M ([unchanged / +X% / -X%])
 - **Confidence:** [Higher / Lower / Unchanged]
+
+### One-Time Items Detected
+| Item | Amount ($M) | % of OCF | Recurring? | Action |
+|------|------------|----------|------------|--------|
+| [Item description] | $XX | X% | [Yes if 3+/5yr] | [Adjust / Keep] |
+
+**Adjusted Operating CF:** $XXX M (vs. Reported: $XXX M)
+
+### Actual Maintenance CapEx Disclosed?
+- [ ] **Yes — Explicit:** Management stated maintenance CapEx = $XXX M
+- [ ] **Yes — Derived:** Can derive from disclosed segment/project data
+- [ ] **No disclosure** — Continue using estimation methods
+[If yes: Recorded to `data/mcf_accuracy.json` for accuracy tracking]
 
 ### Action Items
 - [ ] [Specific follow-up action, if any]

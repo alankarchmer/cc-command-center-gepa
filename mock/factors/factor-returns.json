@@ -20,6 +20,18 @@
     {"date": "2025-12-27", "market": 0.0025, "rates": -0.0012, "dollar": 0.0005, "volatility": -0.018}
   ],
   "cumulative_factor_returns": {
+    "today": {
+      "market": 0.0085,
+      "rates": -0.0035,
+      "dollar": 0.0015,
+      "volatility": -0.052
+    },
+    "wtd": {
+      "market": 0.0115,
+      "rates": -0.0050,
+      "dollar": 0.0043,
+      "volatility": -0.068
+    },
     "mtd": {
       "market": 0.0230,
       "rates": -0.0120,

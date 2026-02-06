@@ -33,29 +33,61 @@ Where `{period}` is one of: today, wtd, mtd, ytd (default: today)
 ```
 PORTFOLIO P&L ATTRIBUTION - {period}
 =====================================
-Total Return: {summary.portfolio_return_pct}%  (vs SPY: {summary.benchmark_spy_pct}%)
+Total Return: {summary.portfolio_return_pct}%  (vs SPY: {summary.benchmark_spy_pct}% | EFA: {summary.benchmark_efa_pct}%)
+Alpha vs SPY: {summary.vs_spy}%  |  Alpha vs EFA: {summary.vs_efa}%
+Cash: {summary.cash_pct}%  |  Cash Drag: {summary.cash_drag_pct}%
 
 FACTOR ATTRIBUTION:
-  Market:     {factor_attribution.market.contribution_pct}%
-  Rates:      {factor_attribution.rates.contribution_pct}%
-  Dollar:     {factor_attribution.dollar.contribution_pct}%
-  Vol:        {factor_attribution.volatility.contribution_pct}%
-  Residual:   {factor_attribution.residual.contribution_pct}%
+  Market:     {factor_attribution.market.contribution_pct}%  ({factor_attribution.market.formula})
+  Rates:      {factor_attribution.rates.contribution_pct}%  ({factor_attribution.rates.formula})
+  Dollar:     {factor_attribution.dollar.contribution_pct}%  ({factor_attribution.dollar.formula})
+  Vol:        {factor_attribution.volatility.contribution_pct}%  ({factor_attribution.volatility.formula})
+  Cash Drag:  {factor_attribution.cash_drag.contribution_pct}%
+  Residual:   {factor_attribution.residual.contribution_pct}%  (stock selection)
 
-TOP CONTRIBUTORS:
-  1. {position_attribution.top_contributors[0].ticker}: +{contribution_pct}%
-  2. {position_attribution.top_contributors[1].ticker}: +{contribution_pct}%
-  3. {position_attribution.top_contributors[2].ticker}: +{contribution_pct}%
+CURRENCY ATTRIBUTION:
+  Total FX Impact: {currency_attribution.total_fx_contribution_pct}%
+  [For each non-zero detail]:
+    {ticker} ({currency}): {fx_return_pct}% -> {contribution_pct}% portfolio impact
 
-TOP DETRACTORS:
-  (use position_attribution.top_detractors)
+POSITION ATTRIBUTION (all positions):
+  | Ticker | Weight | Return | Contribution | MCF Yield | MCF Delta | Flag |
+  |--------|--------|--------|-------------|-----------|-----------|------|
+  [For each position in position_attribution.all_positions, sorted by contribution desc]
+
+  If position_attribution.has_detractors is false, label bottom section "Smallest Contributors" instead of "Detractors"
+
+SECTOR ATTRIBUTION:
+  | Sector | Weight | Contribution |
+  |--------|--------|-------------|
+  [For each sector in sector_attribution]
+
+COUNTRY ATTRIBUTION:
+  | Country | Weight | Contribution |
+  |---------|--------|-------------|
+  [For each country in country_attribution]
+
+MCF CONTEXT:
+  Positions below 8% MCF yield: [list from mcf_context.positions_below_8pct]
+  Positions below 6% MCF yield (CRITICAL): [list from mcf_context.positions_below_6pct]
+  Yield compressed >1% from entry: [list from mcf_context.yield_compressed]
+
+ALERTS:
+  [If alerts.critical is non-empty]:
+    CRITICAL: {message} -> {action}
+  [If alerts.warning is non-empty]:
+    WARNING: {message} -> {action}
+  [If alerts.info is non-empty]:
+    INFO: {message}
 ```
 
 ## What NOT to Do
 
-- Do NOT calculate attribution manually (beta × factor return)
+- Do NOT calculate attribution manually (beta x factor return)
 - Do NOT compute residuals yourself
 - Do NOT determine top/bottom contributors by sorting - use the script's arrays
+- Do NOT omit the MCF context section - it's core to Polaris philosophy
+- Do NOT skip alerts - they enforce sell discipline
 
 
 ## Auto-Save Report
@@ -74,9 +106,12 @@ date: [TODAY'S DATE]
 period: [period]
 portfolio_return: [X%]
 benchmark_return: [X%]
+cash_drag: [X%]
+alerts_critical: [count]
+alerts_warning: [count]
 ```
 
-Then include the full P&L attribution output (summary, factor attribution, contributors/detractors).
+Then include the full P&L attribution output (summary, factor attribution, currency, positions, sector/country, MCF context, alerts).
 
 **Update P&L index:** Append a new row to `reports/pnl/_index.md`:
 ```

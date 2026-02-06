@@ -1,0 +1,73 @@
+{
+  "_description": "MCF estimation accuracy tracking. Records method estimates at entry and actuals when disclosed, enabling measurement of estimation error by method, sector, and region.",
+  "_last_updated": "2026-02-06",
+  "_schema_version": "1.0",
+  "estimates": [],
+  "actuals": [],
+  "_estimate_schema": {
+    "ticker": "string - ticker symbol",
+    "recorded_date": "ISO 8601 date when estimates were recorded",
+    "quarter": "string - e.g. Q4-2025",
+    "sector": "string - GICS sector",
+    "country": "string - ISO country code",
+    "market_cap_b": "number - market cap in billions USD at time of estimate",
+    "methods": {
+      "depreciation_proxy": {
+        "estimate_m": "number - estimated maintenance capex in millions",
+        "raw_depreciation_m": "number - unadjusted D&A",
+        "replacement_cost_adjusted": "boolean - whether replacement cost adjustment was applied",
+        "replacement_cost_factor": "number - multiplier used (e.g. 1.35 for 35% uplift)",
+        "confidence": "HIGH/MEDIUM/LOW"
+      },
+      "management_commentary": {
+        "estimate_m": "number or null if not disclosed",
+        "source": "string - earnings call, 10-K, investor day, etc.",
+        "source_date": "ISO 8601 date",
+        "confidence": "HIGH/MEDIUM/LOW"
+      },
+      "industry_benchmark": {
+        "estimate_m": "number or null if no peers",
+        "peers_used": ["list of peer tickers"],
+        "peer_median_capex_depreciation": "number - peer median CapEx/Depreciation ratio",
+        "confidence": "HIGH/MEDIUM/LOW"
+      },
+      "historical_trough": {
+        "estimate_m": "number or null if no trough period found",
+        "trough_period": "string - e.g. 2019-2020",
+        "inflation_adjusted": "boolean",
+        "confidence": "HIGH/MEDIUM/LOW"
+      }
+    },
+    "central_estimate_m": "number - final triangulated maintenance capex estimate",
+    "estimation_method": "string - how central estimate was derived (weighted avg, median, judgment)",
+    "confidence_range_pct": "number - +/- percentage around central estimate",
+    "capex_clarity": "HIGH/MEDIUM/LOW/AMBIGUOUS",
+    "mcf_m": "number - calculated MCF in millions",
+    "mcf_yield_nominal_pct": "number",
+    "mcf_yield_real_pct": "number",
+    "inflation_rate_used_pct": "number"
+  },
+  "_actual_schema": {
+    "ticker": "string",
+    "recorded_date": "ISO 8601 date when actual was recorded",
+    "quarter": "string - quarter the actual applies to",
+    "source": "string - how we learned the actual (earnings call, 10-K, investor day)",
+    "actual_maintenance_capex_m": "number - disclosed/confirmed maintenance capex",
+    "actual_operating_cf_m": "number - reported operating cash flow",
+    "actual_total_capex_m": "number - reported total capex",
+    "disclosure_type": "EXPLICIT/DERIVED - whether company explicitly broke out maintenance capex or we derived it from disclosed info",
+    "notes": "string - any context about the disclosure"
+  },
+  "_accuracy_metrics": {
+    "_description": "Calculated on demand by mcf_tracker.py accuracy command. Not stored here.",
+    "fields": {
+      "method": "string - which estimation method",
+      "sector": "string - GICS sector",
+      "region": "string - geographic region",
+      "n_observations": "number - sample size",
+      "mean_absolute_error_pct": "number - MAE as percentage of actual",
+      "mean_bias_pct": "number - positive = overestimate, negative = underestimate",
+      "best_method_for_sector": "string - which method has lowest MAE for this sector"
+    }
+  }
+}

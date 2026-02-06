@@ -40,13 +40,30 @@ Use the Task tool with `subagent_type: capex-classifier` (or use the general-pur
 1. The financial data gathered in Step 1
 2. Analysis depth specified
 3. Clear instructions to apply the four estimation methods:
-   - Method 1: Depreciation Proxy
+   - Method 1: Depreciation Proxy **with Replacement Cost Adjustment**
+     - Calculate avg asset age = Accumulated Depreciation / Annual Depreciation
+     - Apply replacement cost factor = `(1 + country_inflation)^avg_asset_age x tech_premium`
+     - Use inflation rate from `data/inflation_rates.json` for company's domicile
+     - Report BOTH raw depreciation proxy and replacement-cost-adjusted figure
    - Method 2: Management Commentary Extraction
    - Method 3: Industry Benchmarking
    - Method 4: Historical Trough Analysis
 4. Request triangulation with confidence scoring
 5. Request CapEx Clarity Rating (HIGH/MEDIUM/LOW/AMBIGUOUS)
 6. Request red flag identification
+7. Run **Deferred Maintenance Detection** (6-point checklist):
+   - CapEx/Depreciation ratio < 0.8 for 2+ years?
+   - Net PPE / Gross PPE declining > 5pp over 3 years?
+   - Margin expansion without revenue growth (cost-cutting, not efficiency)?
+   - Management language: "defer", "delay", "postpone" + "capex"?
+   - CapEx/Revenue > 20% below peer average?
+   - Declining asset turnover (Revenue/Net PPE)?
+   - Assign traffic light: **PASS** (0-1 flags) / **CAUTION** (2-3 flags) / **FAIL** (4+ flags)
+8. Run **Environmental/Regulatory CapEx Classification**:
+   - Required to continue operating existing assets → **Maintenance**
+   - Associated with new capacity or new compliance for expansion → **Growth**
+   - Remediation of past environmental issues → **Separate category** (exclude from MCF, treat as capital return issue)
+   - **Red flag:** If environmental CapEx > 20% of total, company may be in transition — violates steady-state assumption
 
 ### Step 4: Check for Existing Position
 
@@ -98,10 +115,13 @@ Output a summary to the user:
 
 | Method | Estimate | Confidence |
 |--------|----------|------------|
-| Depreciation Proxy | $XXX M | [H/M/L] |
+| Depreciation Proxy (raw) | $XXX M | [H/M/L] |
+| Depreciation Proxy (replacement cost adj.) | $XXX M | [H/M/L] — Factor: X.Xx |
 | Management Commentary | $XXX M | [H/M/L] |
 | Industry Benchmark | $XXX M | [H/M/L] |
 | Historical Trough | $XXX M | [H/M/L] |
+
+**Replacement Cost Adjustment:** Asset age X yrs, inflation X%, tech premium X.Xx → factor X.Xx
 
 **Central Estimate:** $XXX M (±XX%)
 
@@ -113,6 +133,25 @@ Output a summary to the user:
 | Maintenance CapEx | ($XXX M) |
 | **Maintenance Cash Flow** | **$X,XXX M** |
 | MCF Yield | X.X% |
+
+### Deferred Maintenance Assessment
+| Check | Result |
+|-------|--------|
+| CapEx/Depreciation < 0.8 for 2+ yrs | PASS/FAIL |
+| Net PPE/Gross PPE declining >5pp/3yr | PASS/FAIL |
+| Margin expansion w/o revenue growth | PASS/FAIL |
+| "Defer/delay" management language | PASS/FAIL |
+| CapEx/Revenue >20% below peers | PASS/FAIL |
+| Declining asset turnover | PASS/FAIL |
+| **Overall** | **PASS / CAUTION / FAIL** |
+
+### Environmental/Regulatory CapEx
+| Category | Amount ($M) | Classification |
+|----------|------------|----------------|
+| Env — existing operations | $XX | Maintenance |
+| Env — new capacity | $XX | Growth |
+| Remediation of past issues | $XX | Excluded |
+| **Env % of Total CapEx** | **XX%** | [If >20%: RED FLAG] |
 
 ### Red Flags
 [List any red flags identified, or "None identified"]
