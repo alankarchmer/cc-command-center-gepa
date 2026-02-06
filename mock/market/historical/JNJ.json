@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "JNJ",
+  "name": "Johnson & Johnson",
+  "currency": "USD",
+  "exchange": "NYSE",
+  "history": [
+    {"date": "2026-01-17", "open": 162.20, "high": 162.80, "low": 161.90, "close": 162.50, "volume": 7200000, "adj_close": 162.50},
+    {"date": "2026-01-16", "open": 162.80, "high": 163.10, "low": 162.00, "close": 162.20, "volume": 6800000, "adj_close": 162.20},
+    {"date": "2026-01-15", "open": 161.50, "high": 163.00, "low": 161.30, "close": 162.80, "volume": 7500000, "adj_close": 162.80},
+    {"date": "2026-01-14", "open": 162.00, "high": 162.20, "low": 161.20, "close": 161.50, "volume": 6500000, "adj_close": 161.50},
+    {"date": "2026-01-13", "open": 161.80, "high": 162.10, "low": 161.50, "close": 162.00, "volume": 7000000, "adj_close": 162.00},
+    {"date": "2026-01-10", "open": 162.30, "high": 162.50, "low": 161.40, "close": 161.80, "volume": 8200000, "adj_close": 161.80},
+    {"date": "2026-01-09", "open": 161.00, "high": 162.40, "low": 160.80, "close": 162.30, "volume": 7800000, "adj_close": 162.30},
+    {"date": "2026-01-08", "open": 161.50, "high": 161.70, "low": 160.80, "close": 161.00, "volume": 6200000, "adj_close": 161.00},
+    {"date": "2026-01-07", "open": 161.20, "high": 161.60, "low": 160.90, "close": 161.50, "volume": 6800000, "adj_close": 161.50},
+    {"date": "2026-01-06", "open": 160.50, "high": 161.30, "low": 160.40, "close": 161.20, "volume": 7500000, "adj_close": 161.20},
+    {"date": "2026-01-03", "open": 160.00, "high": 160.60, "low": 159.80, "close": 160.50, "volume": 5800000, "adj_close": 160.50},
+    {"date": "2026-01-02", "open": 159.50, "high": 160.10, "low": 159.30, "close": 160.00, "volume": 5200000, "adj_close": 160.00},
+    {"date": "2025-12-31", "open": 159.70, "high": 159.80, "low": 159.30, "close": 159.50, "volume": 4200000, "adj_close": 159.50},
+    {"date": "2025-12-30", "open": 160.00, "high": 160.10, "low": 159.50, "close": 159.70, "volume": 5500000, "adj_close": 159.70},
+    {"date": "2025-12-27", "open": 159.50, "high": 160.10, "low": 159.30, "close": 160.00, "volume": 6000000, "adj_close": 160.00},
+    {"date": "2025-12-26", "open": 159.00, "high": 159.60, "low": 158.80, "close": 159.50, "volume": 5000000, "adj_close": 159.50},
+    {"date": "2025-12-24", "open": 158.80, "high": 159.10, "low": 158.60, "close": 159.00, "volume": 3500000, "adj_close": 159.00},
+    {"date": "2025-12-23", "open": 159.20, "high": 159.30, "low": 158.50, "close": 158.80, "volume": 6200000, "adj_close": 158.80},
+    {"date": "2025-12-20", "open": 158.50, "high": 159.30, "low": 158.40, "close": 159.20, "volume": 7000000, "adj_close": 159.20},
+    {"date": "2025-12-19", "open": 158.80, "high": 158.90, "low": 158.20, "close": 158.50, "volume": 6800000, "adj_close": 158.50}
+  ],
+  "statistics": {
+    "period_return_pct": 2.52,
+    "volatility_20d": 0.0058,
+    "avg_volume_20d": 6235000,
+    "high_20d": 163.10,
+    "low_20d": 158.20
+  }
+}

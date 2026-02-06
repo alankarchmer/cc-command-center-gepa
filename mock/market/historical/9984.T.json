@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "9984.T",
+  "name": "SoftBank Group Corp",
+  "currency": "JPY",
+  "exchange": "TSE",
+  "history": [
+    {"date": "2026-01-17", "open": 8350, "high": 8520, "low": 8280, "close": 8450, "volume": 18500000, "adj_close": 8450},
+    {"date": "2026-01-16", "open": 8200, "high": 8380, "low": 8150, "close": 8350, "volume": 17200000, "adj_close": 8350},
+    {"date": "2026-01-15", "open": 8320, "high": 8350, "low": 8120, "close": 8200, "volume": 16800000, "adj_close": 8200},
+    {"date": "2026-01-14", "open": 8100, "high": 8350, "low": 8050, "close": 8320, "volume": 19500000, "adj_close": 8320},
+    {"date": "2026-01-13", "open": 8250, "high": 8280, "low": 8020, "close": 8100, "volume": 20200000, "adj_close": 8100},
+    {"date": "2026-01-10", "open": 8050, "high": 8300, "low": 7980, "close": 8250, "volume": 22000000, "adj_close": 8250},
+    {"date": "2026-01-09", "open": 7900, "high": 8100, "low": 7850, "close": 8050, "volume": 18500000, "adj_close": 8050},
+    {"date": "2026-01-08", "open": 7950, "high": 8000, "low": 7850, "close": 7900, "volume": 16200000, "adj_close": 7900},
+    {"date": "2026-01-07", "open": 7800, "high": 7980, "low": 7750, "close": 7950, "volume": 17800000, "adj_close": 7950},
+    {"date": "2026-01-06", "open": 7650, "high": 7850, "low": 7620, "close": 7800, "volume": 19200000, "adj_close": 7800},
+    {"date": "2026-01-03", "open": 7500, "high": 7680, "low": 7480, "close": 7650, "volume": 14500000, "adj_close": 7650},
+    {"date": "2026-01-02", "open": 7400, "high": 7530, "low": 7380, "close": 7500, "volume": 13200000, "adj_close": 7500},
+    {"date": "2025-12-31", "open": 7450, "high": 7480, "low": 7380, "close": 7400, "volume": 10200000, "adj_close": 7400},
+    {"date": "2025-12-30", "open": 7520, "high": 7550, "low": 7420, "close": 7450, "volume": 12800000, "adj_close": 7450},
+    {"date": "2025-12-27", "open": 7380, "high": 7550, "low": 7350, "close": 7520, "volume": 14200000, "adj_close": 7520},
+    {"date": "2025-12-26", "open": 7250, "high": 7400, "low": 7230, "close": 7380, "volume": 13500000, "adj_close": 7380},
+    {"date": "2025-12-24", "open": 7300, "high": 7320, "low": 7200, "close": 7250, "volume": 10800000, "adj_close": 7250},
+    {"date": "2025-12-23", "open": 7400, "high": 7420, "low": 7250, "close": 7300, "volume": 16500000, "adj_close": 7300},
+    {"date": "2025-12-20", "open": 7200, "high": 7450, "low": 7180, "close": 7400, "volume": 18200000, "adj_close": 7400},
+    {"date": "2025-12-19", "open": 7350, "high": 7380, "low": 7150, "close": 7200, "volume": 17500000, "adj_close": 7200}
+  ],
+  "statistics": {
+    "period_return_pct": 17.36,
+    "volatility_20d": 0.0245,
+    "avg_volume_20d": 16345000,
+    "high_20d": 8520,
+    "low_20d": 7150
+  }
+}

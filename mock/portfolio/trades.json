@@ -3,15 +3,28 @@
   "_as_of_date": "2026-01-17",
   "trades": [
     {
+      "date": "2026-01-16",
+      "ticker": "NESN.SW",
+      "action": "TRIM",
+      "shares": 16200,
+      "price": 98.20,
+      "proceeds_usd": 1767096,
+      "reason": "Thesis downgrade: marketing CapEx reclassified as maintenance, true MCF yield 4.2%",
+      "rule_triggered": "thesis_downgrade",
+      "decision_trace_ref": "DT-2026-0003",
+      "notes": "Reduced from 4.2% to 2.5% per thesis update DT-2026-0002"
+    },
+    {
       "date": "2025-12-15",
       "ticker": "JNJ",
       "action": "TRIM",
       "shares": 500,
       "price": 158.50,
       "proceeds_usd": 79250,
-      "reason": "MCF yield compressed below 8% on price appreciation",
+      "reason": "MCF yield compressed below 8% on price appreciation - persistent compression after earlier override",
       "rule_triggered": "valuation_stop",
-      "notes": "Reduced position from 4.2% to 3.5%"
+      "decision_trace_ref": "DT-2025-0018",
+      "notes": "Reduced position from 4.2% to 3.5%. Moved to 'watch' category."
     },
     {
       "date": "2025-11-20",
@@ -25,6 +38,18 @@
       "notes": "Increased position from 5.5% to 6.2%"
     },
     {
+      "date": "2025-11-18",
+      "ticker": "7267.T",
+      "action": "SELL",
+      "shares": 75000,
+      "price": 1798,
+      "proceeds_usd": 898500,
+      "reason": "Profit taking after +24% gain. MCF yield compressing to 8.1%. Rotating capital to Toyota which has higher CapEx clarity.",
+      "rule_triggered": "profit_rotation",
+      "decision_trace_ref": "DT-2025-0017",
+      "notes": "Full position exit. Honda was predecessor position, now closed. Toyota maintained as Japan auto exposure."
+    },
+    {
       "date": "2025-11-05",
       "ticker": "ORAN",
       "action": "BUY",
@@ -33,7 +58,8 @@
       "cost_usd": 5508000,
       "reason": "Initial position, new thesis on fiber CapEx normalization",
       "rule_triggered": null,
-      "notes": "Small position due to CapEx clarity concerns"
+      "decision_trace_ref": "DT-2025-0016",
+      "notes": "Small position due to CapEx clarity concerns. LOW clarity limits size per S8 rule."
     },
     {
       "date": "2025-10-20",
@@ -44,6 +70,7 @@
       "cost_usd": 6082143,
       "reason": "Initial position, EM consumer staples with high MCF yield",
       "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0015",
       "notes": "INR weakness created attractive entry"
     },
     {
@@ -55,7 +82,20 @@
       "cost_usd": 8262000,
       "reason": "Cyclical trough entry, clear CapEx visibility",
       "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0013",
       "notes": "European energy crisis creating buying opportunity"
+    },
+    {
+      "date": "2025-08-15",
+      "ticker": "BTI",
+      "action": "TRIM",
+      "shares": 24200,
+      "price": 31.20,
+      "proceeds_usd": 755040,
+      "reason": "Position grew to 6.2%, trim to reduce concentration risk",
+      "rule_triggered": "concentration",
+      "decision_trace_ref": "DT-2025-0011",
+      "notes": "Reduced from 6.2% to 5.5% per S4 concentration rule"
     },
     {
       "date": "2025-08-10",
@@ -66,6 +106,7 @@
       "cost_usd": 8784000,
       "reason": "Initial position, discount to NAV with ARM optionality",
       "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0010",
       "notes": "Position sized for medium CapEx clarity"
     },
     {
@@ -77,7 +118,20 @@
       "cost_usd": 9219120,
       "reason": "Asia bank at attractive MCF yield, rate tailwind",
       "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0009",
       "notes": "Initial position"
+    },
+    {
+      "date": "2025-06-15",
+      "ticker": "7267.T",
+      "action": "BUY",
+      "shares": 75000,
+      "price": 1450.00,
+      "cost_usd": 725000,
+      "reason": "First Japan auto position, TSE reform catalyst",
+      "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0006",
+      "notes": "Honda - predecessor position to Toyota (later sold in November)"
     },
     {
       "date": "2025-06-15",
@@ -86,9 +140,22 @@
       "shares": 500000,
       "price": 2150.00,
       "cost_usd": 7166667,
-      "reason": "Japan value play, TSE reform catalyst",
+      "reason": "Japan value play, TSE reform catalyst, HIGH CapEx clarity",
       "rule_triggered": null,
-      "notes": "Core position in Japan theme"
+      "decision_trace_ref": "DT-2025-0007",
+      "notes": "Core position in Japan theme alongside Honda"
+    },
+    {
+      "date": "2025-05-15",
+      "ticker": "ALV.DE",
+      "action": "BUY",
+      "shares": 42000,
+      "price": 245.00,
+      "cost_usd": 11113800,
+      "reason": "European insurance with clear regulatory CapEx structure, rate tailwind",
+      "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0005",
+      "notes": "Initial position. Not in current positions.json (position managed separately)."
     },
     {
       "date": "2025-05-05",
@@ -99,6 +166,7 @@
       "cost_usd": 9821960,
       "reason": "US tobacco, regulatory moat, high MCF yield",
       "rule_triggered": null,
+      "decision_trace_ref": "DT-2025-0004",
       "notes": "Paired with BTI for tobacco exposure"
     },
     {
@@ -110,18 +178,20 @@
       "cost_usd": 10080556,
       "reason": "Defensive staples with stable MCF",
       "rule_triggered": null,
-      "notes": "Core defensive holding"
+      "decision_trace_ref": "DT-2025-0003",
+      "notes": "Core defensive holding (later downgraded)"
     },
     {
       "date": "2025-03-10",
       "ticker": "BTI",
       "action": "BUY",
-      "shares": 442800,
+      "shares": 467000,
       "price": 28.50,
-      "cost_usd": 12619800,
+      "cost_usd": 13309500,
       "reason": "High MCF yield tobacco, cash cow business",
       "rule_triggered": null,
-      "notes": "Core value position"
+      "decision_trace_ref": "DT-2025-0002",
+      "notes": "Core value position (467K shares, later trimmed by 24,200 to 442,800)"
     },
     {
       "date": "2025-02-15",
@@ -130,17 +200,19 @@
       "shares": 56200,
       "price": 148.00,
       "cost_usd": 8317600,
-      "reason": "Healthcare staple, diversified cash flows",
+      "reason": "Healthcare staple, diversified cash flows, litigation discount",
       "rule_triggered": null,
-      "notes": "Initial position"
+      "decision_trace_ref": "DT-2025-0001",
+      "notes": "Initial position (56,200 shares, later trimmed by 500 to 55,700)"
     }
   ],
   "summary": {
     "total_trades_ytd": 2,
-    "total_trades_2025": 12,
-    "buys": 11,
-    "sells": 0,
-    "trims": 1,
-    "rule_triggered_trades": 1
+    "total_trades_2025": 17,
+    "buys": 12,
+    "sells": 1,
+    "trims": 4,
+    "rule_triggered_trades": 5,
+    "notes": "Active year. Built portfolio from scratch (Feb-Nov). One full exit (Honda - profit rotation). One full exit prior year (Shell - thesis failure). Four trims: BTI concentration, JNJ yield compression, Honda profit rotation, NESN.SW thesis downgrade."
   }
 }

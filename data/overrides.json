@@ -1,6 +1,50 @@
 {
-  "overrides": [],
+  "overrides": [
+    {
+      "override_id": "OVR-2025-001",
+      "date": "2025-10-12",
+      "ticker": "JNJ",
+      "rule_overridden": "S1",
+      "rule_name": "MCF Yield Floor",
+      "trigger_value": "MCF yield 7.6% (threshold 8.0%)",
+      "rationale": "MCF yield compression from modest price appreciation ($148 to $152), not MCF deterioration. Underlying MCF stable at $18.7B annualized. Selling here would exit a working thesis for marginal yield compression.",
+      "decision_trace_ref": "DT-2025-0014",
+      "follow_up_date": "2025-11-12",
+      "accountability_criteria": "If MCF deteriorates OR yield compresses further below 7%, will trim",
+      "outcome": "VALIDATED",
+      "outcome_date": "2025-11-15",
+      "outcome_notes": "JNJ continued to appreciate to $162+. MCF remained stable. Override avoided selling a winning position prematurely. Later trimmed in December (DT-2025-0018) when yield persisted below 8%.",
+      "value_added_bps": 450,
+      "status": "CLOSED"
+    },
+    {
+      "override_id": "OVR-2026-001",
+      "date": "2026-01-08",
+      "ticker": "ALV.DE",
+      "rule_overridden": "S2",
+      "rule_name": "MCF Critical Floor",
+      "trigger_value": "MCF yield 5.8% (threshold 6.0%)",
+      "rationale": "Position +27% from entry. MCF stable at EUR 14.6B. Yield compression entirely from price appreciation (success), not MCF deterioration. Insurance sector tailwinds persist. However, at 5.8% we ARE paying for growth - granting 60-day extension only.",
+      "decision_trace_ref": "DT-2026-0001",
+      "follow_up_date": "2026-03-08",
+      "accountability_criteria": "MUST trim by March 8 regardless of price action. Time-bound override, not indefinite.",
+      "outcome": null,
+      "outcome_date": null,
+      "outcome_notes": null,
+      "value_added_bps": null,
+      "status": "PENDING"
+    }
+  ],
+  "summary": {
+    "total_overrides": 2,
+    "validated": 1,
+    "cost_money": 0,
+    "pending": 1,
+    "success_rate_pct": 100.0,
+    "avg_value_added_bps": 450,
+    "notes": "Small sample size. Both overrides involve yield compression from price appreciation (success), not MCF deterioration. Framework distinction between 'good' compression (price up, MCF stable) and 'bad' compression (MCF declining) appears sound."
+  },
   "schema_version": "1.0",
   "description": "Sell discipline override log for accountability tracking",
-  "created_at": "2026-01-19T00:00:00Z"
+  "created_at": "2025-10-12T00:00:00Z"
 }

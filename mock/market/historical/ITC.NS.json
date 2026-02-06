@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "ITC.NS",
+  "name": "ITC Limited",
+  "currency": "INR",
+  "exchange": "NSE",
+  "history": [
+    {"date": "2026-01-17", "open": 495.00, "high": 500.50, "low": 493.00, "close": 498.50, "volume": 25000000, "adj_close": 498.50},
+    {"date": "2026-01-16", "open": 492.00, "high": 496.50, "low": 490.00, "close": 495.00, "volume": 22000000, "adj_close": 495.00},
+    {"date": "2026-01-15", "open": 488.00, "high": 493.50, "low": 487.00, "close": 492.00, "volume": 24500000, "adj_close": 492.00},
+    {"date": "2026-01-14", "open": 490.50, "high": 491.00, "low": 486.00, "close": 488.00, "volume": 21000000, "adj_close": 488.00},
+    {"date": "2026-01-13", "open": 485.00, "high": 491.50, "low": 483.00, "close": 490.50, "volume": 26000000, "adj_close": 490.50},
+    {"date": "2026-01-10", "open": 488.00, "high": 489.00, "low": 482.00, "close": 485.00, "volume": 28000000, "adj_close": 485.00},
+    {"date": "2026-01-09", "open": 482.00, "high": 490.00, "low": 480.00, "close": 488.00, "volume": 24000000, "adj_close": 488.00},
+    {"date": "2026-01-08", "open": 484.00, "high": 485.50, "low": 480.00, "close": 482.00, "volume": 20000000, "adj_close": 482.00},
+    {"date": "2026-01-07", "open": 480.00, "high": 485.00, "low": 478.00, "close": 484.00, "volume": 22000000, "adj_close": 484.00},
+    {"date": "2026-01-06", "open": 475.00, "high": 481.00, "low": 474.00, "close": 480.00, "volume": 25000000, "adj_close": 480.00},
+    {"date": "2026-01-03", "open": 472.00, "high": 476.00, "low": 471.00, "close": 475.00, "volume": 18000000, "adj_close": 475.00},
+    {"date": "2026-01-02", "open": 470.00, "high": 473.00, "low": 469.00, "close": 472.00, "volume": 16000000, "adj_close": 472.00},
+    {"date": "2025-12-31", "open": 471.00, "high": 472.00, "low": 469.00, "close": 470.00, "volume": 12000000, "adj_close": 470.00},
+    {"date": "2025-12-30", "open": 473.00, "high": 474.00, "low": 470.00, "close": 471.00, "volume": 15000000, "adj_close": 471.00},
+    {"date": "2025-12-27", "open": 470.00, "high": 474.00, "low": 469.00, "close": 473.00, "volume": 17000000, "adj_close": 473.00},
+    {"date": "2025-12-26", "open": 467.00, "high": 471.00, "low": 466.00, "close": 470.00, "volume": 14000000, "adj_close": 470.00},
+    {"date": "2025-12-24", "open": 465.00, "high": 468.00, "low": 464.00, "close": 467.00, "volume": 11000000, "adj_close": 467.00},
+    {"date": "2025-12-23", "open": 468.00, "high": 469.00, "low": 463.00, "close": 465.00, "volume": 18000000, "adj_close": 465.00},
+    {"date": "2025-12-20", "open": 463.00, "high": 469.00, "low": 462.00, "close": 468.00, "volume": 20000000, "adj_close": 468.00},
+    {"date": "2025-12-19", "open": 466.00, "high": 467.00, "low": 461.00, "close": 463.00, "volume": 19000000, "adj_close": 463.00}
+  ],
+  "statistics": {
+    "period_return_pct": 7.67,
+    "volatility_20d": 0.0135,
+    "avg_volume_20d": 19875000,
+    "high_20d": 500.50,
+    "low_20d": 461.00
+  }
+}

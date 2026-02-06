@@ -1,9 +1,248 @@
 {
   "_description": "MCF estimation accuracy tracking. Records method estimates at entry and actuals when disclosed, enabling measurement of estimation error by method, sector, and region.",
-  "_last_updated": "2026-02-06",
+  "_last_updated": "2026-01-17",
   "_schema_version": "1.0",
-  "estimates": [],
-  "actuals": [],
+  "estimates": [
+    {
+      "ticker": "BTI",
+      "recorded_date": "2025-03-10",
+      "quarter": "Q4-2024",
+      "sector": "Consumer Staples",
+      "country": "GB",
+      "market_cap_b": 63,
+      "methods": {
+        "depreciation_proxy": {
+          "estimate_m": 850,
+          "raw_depreciation_m": 820,
+          "replacement_cost_adjusted": true,
+          "replacement_cost_factor": 1.04,
+          "confidence": "HIGH"
+        },
+        "management_commentary": {
+          "estimate_m": 800,
+          "source": "2024 Annual Report - CapEx discussion",
+          "source_date": "2025-02-20",
+          "confidence": "HIGH"
+        },
+        "industry_benchmark": {
+          "estimate_m": 870,
+          "peers_used": ["PM", "MO", "JT"],
+          "peer_median_capex_depreciation": 1.05,
+          "confidence": "HIGH"
+        },
+        "historical_trough": {
+          "estimate_m": 780,
+          "trough_period": "2019-2020",
+          "inflation_adjusted": true,
+          "confidence": "HIGH"
+        }
+      },
+      "central_estimate_m": 850,
+      "estimation_method": "Median of four methods - tight clustering confirms HIGH clarity",
+      "confidence_range_pct": 8,
+      "capex_clarity": "HIGH",
+      "mcf_m": 11350,
+      "mcf_yield_nominal_pct": 13.2,
+      "mcf_yield_real_pct": 12.8,
+      "inflation_rate_used_pct": 2.8
+    },
+    {
+      "ticker": "NESN.SW",
+      "recorded_date": "2025-04-20",
+      "quarter": "Q4-2024",
+      "sector": "Consumer Staples",
+      "country": "CH",
+      "market_cap_b": 265,
+      "methods": {
+        "depreciation_proxy": {
+          "estimate_m": 3200,
+          "raw_depreciation_m": 3050,
+          "replacement_cost_adjusted": true,
+          "replacement_cost_factor": 1.05,
+          "confidence": "HIGH"
+        },
+        "management_commentary": {
+          "estimate_m": 3000,
+          "source": "2024 Annual Report - factory modernization section",
+          "source_date": "2025-02-15",
+          "confidence": "MEDIUM"
+        },
+        "industry_benchmark": {
+          "estimate_m": 3400,
+          "peers_used": ["ULVR.L", "PG", "KO"],
+          "peer_median_capex_depreciation": 1.08,
+          "confidence": "MEDIUM"
+        },
+        "historical_trough": {
+          "estimate_m": 2800,
+          "trough_period": "2018-2019",
+          "inflation_adjusted": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      "central_estimate_m": 3200,
+      "estimation_method": "Depreciation proxy as primary, validated against peers. NOTE: This was WRONG - did not include marketing as maintenance.",
+      "confidence_range_pct": 12,
+      "capex_clarity": "HIGH",
+      "mcf_m": 15300,
+      "mcf_yield_nominal_pct": 9.2,
+      "mcf_yield_real_pct": 8.8,
+      "inflation_rate_used_pct": 2.4
+    },
+    {
+      "ticker": "7203.T",
+      "recorded_date": "2025-06-15",
+      "quarter": "Q1-2025",
+      "sector": "Industrials",
+      "country": "JP",
+      "market_cap_b": 215,
+      "methods": {
+        "depreciation_proxy": {
+          "estimate_m": 1550000,
+          "raw_depreciation_m": 1480000,
+          "replacement_cost_adjusted": true,
+          "replacement_cost_factor": 1.05,
+          "confidence": "HIGH"
+        },
+        "management_commentary": {
+          "estimate_m": 1600000,
+          "source": "FY2025 Investor Day - EV investment breakout vs maintenance",
+          "source_date": "2025-05-10",
+          "confidence": "HIGH"
+        },
+        "industry_benchmark": {
+          "estimate_m": 1650000,
+          "peers_used": ["7267.T", "7269.T", "GM", "F"],
+          "peer_median_capex_depreciation": 1.08,
+          "confidence": "HIGH"
+        },
+        "historical_trough": {
+          "estimate_m": 1350000,
+          "trough_period": "2020-2021",
+          "inflation_adjusted": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      "central_estimate_m": 1600000,
+      "estimation_method": "Management commentary as primary - Toyota explicitly separates EV growth CapEx. Depreciation proxy confirms.",
+      "confidence_range_pct": 8,
+      "capex_clarity": "HIGH",
+      "mcf_m": 3200000,
+      "mcf_yield_nominal_pct": 11.8,
+      "mcf_yield_real_pct": 11.5,
+      "inflation_rate_used_pct": 3.2
+    },
+    {
+      "ticker": "HSBC",
+      "recorded_date": "2025-07-22",
+      "quarter": "Q2-2025",
+      "sector": "Financials",
+      "country": "GB",
+      "market_cap_b": 168,
+      "methods": {
+        "depreciation_proxy": {
+          "estimate_m": 3400,
+          "raw_depreciation_m": 3250,
+          "replacement_cost_adjusted": true,
+          "replacement_cost_factor": 1.05,
+          "confidence": "HIGH"
+        },
+        "management_commentary": {
+          "estimate_m": 3500,
+          "source": "2024 Annual Report - technology transformation section; regulatory capital analysis",
+          "source_date": "2025-02-21",
+          "confidence": "HIGH"
+        },
+        "industry_benchmark": {
+          "estimate_m": 3600,
+          "peers_used": ["JPM", "STAN.L", "DBS"],
+          "peer_median_capex_depreciation": 1.10,
+          "confidence": "HIGH"
+        },
+        "historical_trough": {
+          "estimate_m": 2900,
+          "trough_period": "2020-2021",
+          "inflation_adjusted": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      "central_estimate_m": 3400,
+      "estimation_method": "Regulatory capital requirements + IT maintenance provide clear baseline. Three methods cluster tightly.",
+      "confidence_range_pct": 10,
+      "capex_clarity": "HIGH",
+      "mcf_m": 21100,
+      "mcf_yield_nominal_pct": 10.6,
+      "mcf_yield_real_pct": 10.2,
+      "inflation_rate_used_pct": 3.0
+    },
+    {
+      "ticker": "ORAN",
+      "recorded_date": "2025-11-05",
+      "quarter": "Q3-2025",
+      "sector": "Telecom",
+      "country": "FR",
+      "market_cap_b": 29,
+      "methods": {
+        "depreciation_proxy": {
+          "estimate_m": 3200,
+          "raw_depreciation_m": 3050,
+          "replacement_cost_adjusted": true,
+          "replacement_cost_factor": 1.05,
+          "confidence": "LOW"
+        },
+        "management_commentary": {
+          "estimate_m": 2500,
+          "source": "Q3 2025 earnings call - fiber CapEx discussion; vague on maintenance vs expansion",
+          "source_date": "2025-10-25",
+          "confidence": "LOW"
+        },
+        "industry_benchmark": {
+          "estimate_m": 2800,
+          "peers_used": ["TEF", "DTE.DE", "VOD.L"],
+          "peer_median_capex_depreciation": 0.92,
+          "confidence": "MEDIUM"
+        },
+        "historical_trough": {
+          "estimate_m": 2200,
+          "trough_period": "2017-2018",
+          "inflation_adjusted": true,
+          "confidence": "LOW"
+        }
+      },
+      "central_estimate_m": 2900,
+      "estimation_method": "Judgment call between wide-ranging estimates. Telecom CapEx inherently ambiguous - fiber maintenance vs upgrade is subjective.",
+      "confidence_range_pct": 25,
+      "capex_clarity": "LOW",
+      "mcf_m": 1900,
+      "mcf_yield_nominal_pct": 8.2,
+      "mcf_yield_real_pct": 7.8,
+      "inflation_rate_used_pct": 2.2
+    }
+  ],
+  "actuals": [
+    {
+      "ticker": "NESN.SW",
+      "recorded_date": "2026-01-15",
+      "quarter": "FY-2025",
+      "source": "Devil's advocate stress test + Q3 2025 earnings analysis",
+      "actual_maintenance_capex_m": 11200,
+      "actual_operating_cf_m": 18500,
+      "actual_total_capex_m": 14500,
+      "disclosure_type": "DERIVED",
+      "notes": "CRITICAL LESSON: Original estimate of CHF 3,200M maintenance CapEx excluded CHF ~8,000M annual marketing spend required to defend brand equity against private label. When marketing is included as maintenance (it must be - cutting it would erode the business), true maintenance CapEx is CHF 11,200M. This reduced MCF from CHF 15.3B to CHF 7.3B, slashing yield from 8.8% to 4.2%. Pattern matches Shell exit (DT-2025-0012) - CapEx misestimation in ambiguous sectors."
+    },
+    {
+      "ticker": "BTI",
+      "recorded_date": "2025-12-20",
+      "quarter": "Q3-2025",
+      "source": "2025 Half-Year Report + Q3 Trading Update",
+      "actual_maintenance_capex_m": 870,
+      "actual_operating_cf_m": 12400,
+      "actual_total_capex_m": 1850,
+      "disclosure_type": "DERIVED",
+      "notes": "Actual maintenance CapEx confirmed within 3% of our estimate (870 vs 850). Growth CapEx (~980M) clearly identifiable as next-gen product investment. HIGH clarity rating validated. Tobacco maintenance is genuinely minimal - brand, not physical assets, drives the business."
+    }
+  ],
   "_estimate_schema": {
     "ticker": "string - ticker symbol",
     "recorded_date": "ISO 8601 date when estimates were recorded",
@@ -15,59 +254,59 @@
       "depreciation_proxy": {
         "estimate_m": "number - estimated maintenance capex in millions",
         "raw_depreciation_m": "number - unadjusted D&A",
-        "replacement_cost_adjusted": "boolean - whether replacement cost adjustment was applied",
-        "replacement_cost_factor": "number - multiplier used (e.g. 1.35 for 35% uplift)",
+        "replacement_cost_adjusted": "boolean",
+        "replacement_cost_factor": "number",
         "confidence": "HIGH/MEDIUM/LOW"
       },
       "management_commentary": {
-        "estimate_m": "number or null if not disclosed",
-        "source": "string - earnings call, 10-K, investor day, etc.",
+        "estimate_m": "number or null",
+        "source": "string",
         "source_date": "ISO 8601 date",
         "confidence": "HIGH/MEDIUM/LOW"
       },
       "industry_benchmark": {
-        "estimate_m": "number or null if no peers",
-        "peers_used": ["list of peer tickers"],
-        "peer_median_capex_depreciation": "number - peer median CapEx/Depreciation ratio",
+        "estimate_m": "number or null",
+        "peers_used": ["list"],
+        "peer_median_capex_depreciation": "number",
         "confidence": "HIGH/MEDIUM/LOW"
       },
       "historical_trough": {
-        "estimate_m": "number or null if no trough period found",
-        "trough_period": "string - e.g. 2019-2020",
+        "estimate_m": "number or null",
+        "trough_period": "string",
         "inflation_adjusted": "boolean",
         "confidence": "HIGH/MEDIUM/LOW"
       }
     },
-    "central_estimate_m": "number - final triangulated maintenance capex estimate",
-    "estimation_method": "string - how central estimate was derived (weighted avg, median, judgment)",
-    "confidence_range_pct": "number - +/- percentage around central estimate",
+    "central_estimate_m": "number",
+    "estimation_method": "string",
+    "confidence_range_pct": "number",
     "capex_clarity": "HIGH/MEDIUM/LOW/AMBIGUOUS",
-    "mcf_m": "number - calculated MCF in millions",
+    "mcf_m": "number",
     "mcf_yield_nominal_pct": "number",
     "mcf_yield_real_pct": "number",
     "inflation_rate_used_pct": "number"
   },
   "_actual_schema": {
     "ticker": "string",
-    "recorded_date": "ISO 8601 date when actual was recorded",
-    "quarter": "string - quarter the actual applies to",
-    "source": "string - how we learned the actual (earnings call, 10-K, investor day)",
-    "actual_maintenance_capex_m": "number - disclosed/confirmed maintenance capex",
-    "actual_operating_cf_m": "number - reported operating cash flow",
-    "actual_total_capex_m": "number - reported total capex",
-    "disclosure_type": "EXPLICIT/DERIVED - whether company explicitly broke out maintenance capex or we derived it from disclosed info",
-    "notes": "string - any context about the disclosure"
+    "recorded_date": "ISO 8601 date",
+    "quarter": "string",
+    "source": "string",
+    "actual_maintenance_capex_m": "number",
+    "actual_operating_cf_m": "number",
+    "actual_total_capex_m": "number",
+    "disclosure_type": "EXPLICIT/DERIVED",
+    "notes": "string"
   },
   "_accuracy_metrics": {
     "_description": "Calculated on demand by mcf_tracker.py accuracy command. Not stored here.",
     "fields": {
-      "method": "string - which estimation method",
-      "sector": "string - GICS sector",
-      "region": "string - geographic region",
-      "n_observations": "number - sample size",
-      "mean_absolute_error_pct": "number - MAE as percentage of actual",
-      "mean_bias_pct": "number - positive = overestimate, negative = underestimate",
-      "best_method_for_sector": "string - which method has lowest MAE for this sector"
+      "method": "string",
+      "sector": "string",
+      "region": "string",
+      "n_observations": "number",
+      "mean_absolute_error_pct": "number",
+      "mean_bias_pct": "number",
+      "best_method_for_sector": "string"
     }
   }
 }

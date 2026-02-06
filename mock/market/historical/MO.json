@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "MO",
+  "name": "Altria Group Inc",
+  "currency": "USD",
+  "exchange": "NYSE",
+  "history": [
+    {"date": "2026-01-17", "open": 48.50, "high": 48.85, "low": 48.30, "close": 48.75, "volume": 6800000, "adj_close": 48.75},
+    {"date": "2026-01-16", "open": 48.65, "high": 48.78, "low": 48.35, "close": 48.50, "volume": 6200000, "adj_close": 48.50},
+    {"date": "2026-01-15", "open": 48.30, "high": 48.72, "low": 48.20, "close": 48.65, "volume": 7100000, "adj_close": 48.65},
+    {"date": "2026-01-14", "open": 48.45, "high": 48.55, "low": 48.10, "close": 48.30, "volume": 6500000, "adj_close": 48.30},
+    {"date": "2026-01-13", "open": 48.10, "high": 48.50, "low": 47.95, "close": 48.45, "volume": 7200000, "adj_close": 48.45},
+    {"date": "2026-01-10", "open": 48.30, "high": 48.40, "low": 47.85, "close": 48.10, "volume": 7800000, "adj_close": 48.10},
+    {"date": "2026-01-09", "open": 47.90, "high": 48.35, "low": 47.80, "close": 48.30, "volume": 6900000, "adj_close": 48.30},
+    {"date": "2026-01-08", "open": 47.70, "high": 48.00, "low": 47.60, "close": 47.90, "volume": 6400000, "adj_close": 47.90},
+    {"date": "2026-01-07", "open": 47.85, "high": 47.95, "low": 47.50, "close": 47.70, "volume": 7000000, "adj_close": 47.70},
+    {"date": "2026-01-06", "open": 47.40, "high": 47.90, "low": 47.35, "close": 47.85, "volume": 7500000, "adj_close": 47.85},
+    {"date": "2026-01-03", "open": 47.20, "high": 47.50, "low": 47.10, "close": 47.40, "volume": 5800000, "adj_close": 47.40},
+    {"date": "2026-01-02", "open": 47.00, "high": 47.28, "low": 46.90, "close": 47.20, "volume": 5200000, "adj_close": 47.20},
+    {"date": "2025-12-31", "open": 47.10, "high": 47.18, "low": 46.90, "close": 47.00, "volume": 4200000, "adj_close": 47.00},
+    {"date": "2025-12-30", "open": 47.20, "high": 47.30, "low": 47.00, "close": 47.10, "volume": 5500000, "adj_close": 47.10},
+    {"date": "2025-12-27", "open": 47.00, "high": 47.25, "low": 46.90, "close": 47.20, "volume": 5800000, "adj_close": 47.20},
+    {"date": "2025-12-26", "open": 46.80, "high": 47.05, "low": 46.70, "close": 47.00, "volume": 4800000, "adj_close": 47.00},
+    {"date": "2025-12-24", "open": 46.60, "high": 46.85, "low": 46.50, "close": 46.80, "volume": 3500000, "adj_close": 46.80},
+    {"date": "2025-12-23", "open": 46.80, "high": 46.90, "low": 46.45, "close": 46.60, "volume": 6200000, "adj_close": 46.60},
+    {"date": "2025-12-20", "open": 46.40, "high": 46.85, "low": 46.35, "close": 46.80, "volume": 7000000, "adj_close": 46.80},
+    {"date": "2025-12-19", "open": 46.60, "high": 46.70, "low": 46.25, "close": 46.40, "volume": 6500000, "adj_close": 46.40}
+  ],
+  "statistics": {
+    "period_return_pct": 5.06,
+    "volatility_20d": 0.0072,
+    "avg_volume_20d": 6200000,
+    "high_20d": 48.85,
+    "low_20d": 46.25
+  }
+}

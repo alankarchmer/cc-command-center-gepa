@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "BASF.DE",
+  "name": "BASF SE",
+  "currency": "EUR",
+  "exchange": "XETRA",
+  "history": [
+    {"date": "2026-01-17", "open": 45.50, "high": 45.95, "low": 45.30, "close": 45.80, "volume": 5200000, "adj_close": 45.80},
+    {"date": "2026-01-16", "open": 45.20, "high": 45.60, "low": 45.05, "close": 45.50, "volume": 4800000, "adj_close": 45.50},
+    {"date": "2026-01-15", "open": 44.80, "high": 45.30, "low": 44.70, "close": 45.20, "volume": 5500000, "adj_close": 45.20},
+    {"date": "2026-01-14", "open": 45.00, "high": 45.10, "low": 44.60, "close": 44.80, "volume": 4900000, "adj_close": 44.80},
+    {"date": "2026-01-13", "open": 44.50, "high": 45.10, "low": 44.30, "close": 45.00, "volume": 5800000, "adj_close": 45.00},
+    {"date": "2026-01-10", "open": 44.80, "high": 44.90, "low": 44.20, "close": 44.50, "volume": 6200000, "adj_close": 44.50},
+    {"date": "2026-01-09", "open": 44.20, "high": 44.90, "low": 44.10, "close": 44.80, "volume": 5500000, "adj_close": 44.80},
+    {"date": "2026-01-08", "open": 44.40, "high": 44.55, "low": 44.00, "close": 44.20, "volume": 4800000, "adj_close": 44.20},
+    {"date": "2026-01-07", "open": 44.00, "high": 44.50, "low": 43.85, "close": 44.40, "volume": 5200000, "adj_close": 44.40},
+    {"date": "2026-01-06", "open": 43.50, "high": 44.10, "low": 43.40, "close": 44.00, "volume": 5800000, "adj_close": 44.00},
+    {"date": "2026-01-03", "open": 43.20, "high": 43.60, "low": 43.10, "close": 43.50, "volume": 4200000, "adj_close": 43.50},
+    {"date": "2026-01-02", "open": 42.90, "high": 43.30, "low": 42.80, "close": 43.20, "volume": 3800000, "adj_close": 43.20},
+    {"date": "2025-12-31", "open": 43.00, "high": 43.10, "low": 42.80, "close": 42.90, "volume": 2800000, "adj_close": 42.90},
+    {"date": "2025-12-30", "open": 43.20, "high": 43.30, "low": 42.90, "close": 43.00, "volume": 3500000, "adj_close": 43.00},
+    {"date": "2025-12-27", "open": 42.80, "high": 43.25, "low": 42.70, "close": 43.20, "volume": 4000000, "adj_close": 43.20},
+    {"date": "2025-12-26", "open": 42.50, "high": 42.90, "low": 42.40, "close": 42.80, "volume": 3200000, "adj_close": 42.80},
+    {"date": "2025-12-24", "open": 42.30, "high": 42.60, "low": 42.20, "close": 42.50, "volume": 2200000, "adj_close": 42.50},
+    {"date": "2025-12-23", "open": 42.60, "high": 42.70, "low": 42.10, "close": 42.30, "volume": 4500000, "adj_close": 42.30},
+    {"date": "2025-12-20", "open": 42.00, "high": 42.70, "low": 41.90, "close": 42.60, "volume": 5500000, "adj_close": 42.60},
+    {"date": "2025-12-19", "open": 42.30, "high": 42.40, "low": 41.80, "close": 42.00, "volume": 5000000, "adj_close": 42.00}
+  ],
+  "statistics": {
+    "period_return_pct": 9.05,
+    "volatility_20d": 0.0125,
+    "avg_volume_20d": 4600000,
+    "high_20d": 45.95,
+    "low_20d": 41.80
+  }
+}

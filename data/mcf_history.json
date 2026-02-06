@@ -1,6 +1,406 @@
 {
-  "positions": {},
-  "last_updated": null,
+  "positions": {
+    "JNJ": {
+      "currency": "USD",
+      "quarters": [
+        {
+          "quarter": "Q1-2025",
+          "period_end": "2025-03-31",
+          "operating_cf_m": 5625,
+          "maintenance_capex_m": 950,
+          "mcf_m": 4675,
+          "price": 151.00,
+          "market_cap_b": 363,
+          "mcf_yield_pct": 8.0,
+          "qoq_change_pct": null,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q2-2025",
+          "period_end": "2025-06-30",
+          "operating_cf_m": 5700,
+          "maintenance_capex_m": 960,
+          "mcf_m": 4740,
+          "price": 153.50,
+          "market_cap_b": 369,
+          "mcf_yield_pct": 7.9,
+          "qoq_change_pct": 1.4,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_m": 5550,
+          "maintenance_capex_m": 940,
+          "mcf_m": 4610,
+          "price": 155.00,
+          "market_cap_b": 373,
+          "mcf_yield_pct": 7.6,
+          "qoq_change_pct": -2.7,
+          "trend": "DECLINING"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 5800,
+          "maintenance_capex_m": 970,
+          "mcf_m": 4830,
+          "price": 161.00,
+          "market_cap_b": 387,
+          "mcf_yield_pct": 7.3,
+          "qoq_change_pct": 4.8,
+          "trend": "STABLE"
+        }
+      ],
+      "cv_pct": 3.2,
+      "annualized_mcf_m": 18855,
+      "latest_mcf_yield_pct": 7.3,
+      "notes": "MCF stable but yield compressing from price appreciation. Q3 dip was one-time; Q4 recovered. Position in 'watch' category due to persistent yield below 8%."
+    },
+    "BTI": {
+      "currency": "USD",
+      "quarters": [
+        {
+          "quarter": "Q1-2025",
+          "period_end": "2025-03-31",
+          "operating_cf_m": 3050,
+          "maintenance_capex_m": 210,
+          "mcf_m": 2840,
+          "price": 29.80,
+          "market_cap_b": 66,
+          "mcf_yield_pct": 12.5,
+          "qoq_change_pct": null,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q2-2025",
+          "period_end": "2025-06-30",
+          "operating_cf_m": 3100,
+          "maintenance_capex_m": 215,
+          "mcf_m": 2885,
+          "price": 30.50,
+          "market_cap_b": 68,
+          "mcf_yield_pct": 12.8,
+          "qoq_change_pct": 1.6,
+          "trend": "IMPROVING"
+        },
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_m": 3150,
+          "maintenance_capex_m": 218,
+          "mcf_m": 2932,
+          "price": 31.20,
+          "market_cap_b": 69,
+          "mcf_yield_pct": 13.0,
+          "qoq_change_pct": 1.6,
+          "trend": "IMPROVING"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 3200,
+          "maintenance_capex_m": 220,
+          "mcf_m": 2980,
+          "price": 31.80,
+          "market_cap_b": 71,
+          "mcf_yield_pct": 13.1,
+          "qoq_change_pct": 1.6,
+          "trend": "IMPROVING"
+        }
+      ],
+      "cv_pct": 2.1,
+      "annualized_mcf_m": 11637,
+      "latest_mcf_yield_pct": 13.1,
+      "notes": "Textbook stable MCF. Low CV, improving yield as earnings grow faster than price appreciation. Pricing power offsetting volume declines exactly as thesis predicted."
+    },
+    "NESN.SW": {
+      "currency": "CHF",
+      "quarters": [
+        {
+          "quarter": "Q2-2025",
+          "period_end": "2025-06-30",
+          "operating_cf_m": 4650,
+          "maintenance_capex_m": 800,
+          "mcf_m": 3850,
+          "price_chf": 97.50,
+          "market_cap_b_chf": 268,
+          "mcf_yield_pct": 8.6,
+          "qoq_change_pct": null,
+          "trend": "STABLE",
+          "notes": "Initial assessment using depreciation proxy"
+        },
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_m": 4200,
+          "maintenance_capex_m": 810,
+          "mcf_m": 3390,
+          "price_chf": 90.80,
+          "market_cap_b_chf": 250,
+          "mcf_yield_pct": 7.8,
+          "qoq_change_pct": -11.9,
+          "trend": "DECLINING",
+          "notes": "China organic growth -10.4%. MCF deterioration signal. Marketing spend reclassification pending."
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 4400,
+          "maintenance_capex_m": 2800,
+          "mcf_m": 1600,
+          "price_chf": 96.50,
+          "market_cap_b_chf": 265,
+          "mcf_yield_pct": 4.5,
+          "qoq_change_pct": -52.8,
+          "trend": "DECLINING",
+          "notes": "RESTATED: Including CHF 8B annual marketing as maintenance. True MCF yield is ~4.2-4.5%. Thesis downgraded."
+        }
+      ],
+      "cv_pct": 42.8,
+      "annualized_mcf_m": 7300,
+      "latest_mcf_yield_pct": 4.5,
+      "notes": "PROBLEM POSITION. CapEx reclassification dramatically changed MCF picture. Original 8.8% yield was illusory - marketing spend is maintenance. China deterioration compounding the issue. Position reduced to 'show me' size."
+    },
+    "7203.T": {
+      "currency": "JPY",
+      "quarters": [
+        {
+          "quarter": "Q2-2025",
+          "period_end": "2025-06-30",
+          "operating_cf_b": 1.20,
+          "maintenance_capex_b": 0.40,
+          "mcf_b": 0.80,
+          "price": 2200,
+          "market_cap_b_usd": 220,
+          "mcf_yield_pct": 11.4,
+          "qoq_change_pct": null,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_b": 1.25,
+          "maintenance_capex_b": 0.41,
+          "mcf_b": 0.84,
+          "price": 2320,
+          "market_cap_b_usd": 232,
+          "mcf_yield_pct": 11.3,
+          "qoq_change_pct": 5.0,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_b": 1.22,
+          "maintenance_capex_b": 0.40,
+          "mcf_b": 0.82,
+          "price": 2380,
+          "market_cap_b_usd": 238,
+          "mcf_yield_pct": 11.1,
+          "qoq_change_pct": -2.4,
+          "trend": "STABLE"
+        }
+      ],
+      "cv_pct": 2.5,
+      "annualized_mcf_b": 3.28,
+      "latest_mcf_yield_pct": 11.1,
+      "notes": "Rock-solid MCF. HIGH CapEx clarity validated - Toyota's EV investment clearly separated from maintenance. TSE governance reforms driving improved capital returns. Core holding."
+    },
+    "MO": {
+      "currency": "USD",
+      "quarters": [
+        {
+          "quarter": "Q2-2025",
+          "period_end": "2025-06-30",
+          "operating_cf_m": 2450,
+          "maintenance_capex_m": 55,
+          "mcf_m": 2395,
+          "price": 46.80,
+          "market_cap_b": 81,
+          "mcf_yield_pct": 9.6,
+          "qoq_change_pct": null,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_m": 2500,
+          "maintenance_capex_m": 56,
+          "mcf_m": 2444,
+          "price": 47.50,
+          "market_cap_b": 82,
+          "mcf_yield_pct": 9.9,
+          "qoq_change_pct": 2.0,
+          "trend": "IMPROVING"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 2520,
+          "maintenance_capex_m": 54,
+          "mcf_m": 2466,
+          "price": 48.20,
+          "market_cap_b": 83,
+          "mcf_yield_pct": 10.1,
+          "qoq_change_pct": 0.9,
+          "trend": "IMPROVING"
+        }
+      ],
+      "cv_pct": 1.5,
+      "annualized_mcf_m": 9705,
+      "latest_mcf_yield_pct": 10.1,
+      "notes": "Near-perfect MCF machine. Lowest CV in portfolio. Pricing power drives MCF growth despite volume declines. Maintenance CapEx is negligible - brand is the asset, not factories."
+    },
+    "HSBC": {
+      "currency": "USD",
+      "quarters": [
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_m": 6100,
+          "maintenance_capex_m": 850,
+          "mcf_m": 5250,
+          "price": 44.20,
+          "market_cap_b": 173,
+          "mcf_yield_pct": 10.0,
+          "qoq_change_pct": null,
+          "trend": "STABLE"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 6250,
+          "maintenance_capex_m": 860,
+          "mcf_m": 5390,
+          "price": 45.10,
+          "market_cap_b": 177,
+          "mcf_yield_pct": 9.9,
+          "qoq_change_pct": 2.7,
+          "trend": "STABLE"
+        }
+      ],
+      "cv_pct": 1.9,
+      "annualized_mcf_m": 21280,
+      "latest_mcf_yield_pct": 9.9,
+      "notes": "Strong MCF driven by Asia rate environment. Regulatory CapEx requirements make maintenance highly predictable. Buyback program demonstrates confidence in MCF sustainability."
+    },
+    "9984.T": {
+      "currency": "JPY",
+      "quarters": [
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_b": 0.36,
+          "maintenance_capex_b": 0.11,
+          "mcf_b": 0.25,
+          "price": 7800,
+          "market_cap_b_usd": 98,
+          "mcf_yield_pct": 9.2,
+          "qoq_change_pct": null,
+          "trend": "STABLE",
+          "notes": "Telecom subsidiary MCF; holding company level"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_b": 0.35,
+          "maintenance_capex_b": 0.12,
+          "mcf_b": 0.23,
+          "price": 8100,
+          "market_cap_b_usd": 102,
+          "mcf_yield_pct": 8.8,
+          "qoq_change_pct": -8.0,
+          "trend": "STABLE",
+          "notes": "MCF dip is seasonal; telecom base stable. ARM contribution not included in MCF."
+        }
+      ],
+      "cv_pct": 5.8,
+      "annualized_mcf_b": 0.96,
+      "latest_mcf_yield_pct": 8.8,
+      "notes": "Holding company MCF is based on telecom subsidiary cash flows only. ARM and Vision Fund are excluded as growth optionality. MEDIUM clarity appropriate - telecom clear but holding company structure adds complexity."
+    },
+    "BASF.DE": {
+      "currency": "EUR",
+      "quarters": [
+        {
+          "quarter": "Q3-2025",
+          "period_end": "2025-09-30",
+          "operating_cf_m": 1400,
+          "maintenance_capex_m": 520,
+          "mcf_m": 880,
+          "price_eur": 43.50,
+          "market_cap_b_eur": 38,
+          "mcf_yield_pct": 8.8,
+          "qoq_change_pct": null,
+          "trend": "IMPROVING",
+          "notes": "Early cyclical recovery - energy costs normalizing"
+        },
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 1550,
+          "maintenance_capex_m": 530,
+          "mcf_m": 1020,
+          "price_eur": 45.20,
+          "market_cap_b_eur": 40,
+          "mcf_yield_pct": 9.3,
+          "qoq_change_pct": 15.9,
+          "trend": "IMPROVING",
+          "notes": "Strong recovery. Chemical margins expanding. Battery materials JV progressing."
+        }
+      ],
+      "cv_pct": 10.5,
+      "annualized_mcf_m": 3800,
+      "latest_mcf_yield_pct": 9.3,
+      "notes": "Cyclical recovery driving MCF improvement. Higher CV expected for cyclical business. Importantly, maintenance CapEx stable through cycle - Ludwigshafen complex upkeep is consistent. Growth CapEx (battery materials) clearly separated."
+    },
+    "ITC.NS": {
+      "currency": "INR",
+      "quarters": [
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_b_inr": 57.5,
+          "maintenance_capex_b_inr": 4.5,
+          "mcf_b_inr": 53.0,
+          "price_inr": 490,
+          "market_cap_b_inr": 6125,
+          "mcf_yield_pct": 12.6,
+          "qoq_change_pct": null,
+          "trend": "STABLE",
+          "notes": "First full quarter. Cigarette MCF dominant; FMCG now contributing positively."
+        }
+      ],
+      "cv_pct": null,
+      "annualized_mcf_b_inr": 212,
+      "latest_mcf_yield_pct": 12.6,
+      "notes": "Early days - one quarter of history. Cigarette business generating extraordinary MCF with negligible CapEx. FMCG division turning profitable adds to base. Highest MCF yield in portfolio."
+    },
+    "ORAN": {
+      "currency": "EUR",
+      "quarters": [
+        {
+          "quarter": "Q4-2025",
+          "period_end": "2025-12-31",
+          "operating_cf_m": 1200,
+          "maintenance_capex_m": 720,
+          "mcf_m": 480,
+          "price_eur": 10.55,
+          "market_cap_b_eur": 28,
+          "mcf_yield_pct": 8.0,
+          "qoq_change_pct": null,
+          "trend": "STABLE",
+          "notes": "First full quarter. Fiber CapEx normalization thesis being tested - maintenance vs growth still ambiguous."
+        }
+      ],
+      "cv_pct": null,
+      "annualized_mcf_m": 1920,
+      "latest_mcf_yield_pct": 8.0,
+      "notes": "Single quarter history. LOW CapEx clarity remains the key uncertainty. Fiber investment declining as France build-out completes, but Africa expansion blurs the picture. Position sized conservatively at 2.1%."
+    }
+  },
+  "last_updated": "2026-01-17T00:00:00Z",
   "schema_version": "1.0",
   "description": "Quarterly MCF history for deterioration detection"
 }

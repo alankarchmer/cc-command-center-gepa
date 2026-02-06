@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "HSBC",
+  "name": "HSBC Holdings PLC",
+  "currency": "USD",
+  "exchange": "NYSE",
+  "history": [
+    {"date": "2026-01-17", "open": 45.20, "high": 45.75, "low": 45.05, "close": 45.60, "volume": 9500000, "adj_close": 45.60},
+    {"date": "2026-01-16", "open": 45.40, "high": 45.55, "low": 44.90, "close": 45.20, "volume": 8800000, "adj_close": 45.20},
+    {"date": "2026-01-15", "open": 44.80, "high": 45.50, "low": 44.70, "close": 45.40, "volume": 10200000, "adj_close": 45.40},
+    {"date": "2026-01-14", "open": 45.10, "high": 45.20, "low": 44.60, "close": 44.80, "volume": 9100000, "adj_close": 44.80},
+    {"date": "2026-01-13", "open": 44.60, "high": 45.18, "low": 44.45, "close": 45.10, "volume": 10500000, "adj_close": 45.10},
+    {"date": "2026-01-10", "open": 44.90, "high": 45.00, "low": 44.30, "close": 44.60, "volume": 11200000, "adj_close": 44.60},
+    {"date": "2026-01-09", "open": 44.30, "high": 45.05, "low": 44.20, "close": 44.90, "volume": 9800000, "adj_close": 44.90},
+    {"date": "2026-01-08", "open": 44.50, "high": 44.65, "low": 44.10, "close": 44.30, "volume": 8500000, "adj_close": 44.30},
+    {"date": "2026-01-07", "open": 44.20, "high": 44.60, "low": 44.05, "close": 44.50, "volume": 9200000, "adj_close": 44.50},
+    {"date": "2026-01-06", "open": 43.80, "high": 44.30, "low": 43.70, "close": 44.20, "volume": 10100000, "adj_close": 44.20},
+    {"date": "2026-01-03", "open": 43.50, "high": 43.90, "low": 43.40, "close": 43.80, "volume": 7800000, "adj_close": 43.80},
+    {"date": "2026-01-02", "open": 43.20, "high": 43.60, "low": 43.10, "close": 43.50, "volume": 7200000, "adj_close": 43.50},
+    {"date": "2025-12-31", "open": 43.30, "high": 43.40, "low": 43.10, "close": 43.20, "volume": 5500000, "adj_close": 43.20},
+    {"date": "2025-12-30", "open": 43.50, "high": 43.60, "low": 43.20, "close": 43.30, "volume": 6800000, "adj_close": 43.30},
+    {"date": "2025-12-27", "open": 43.20, "high": 43.55, "low": 43.10, "close": 43.50, "volume": 7500000, "adj_close": 43.50},
+    {"date": "2025-12-26", "open": 42.90, "high": 43.30, "low": 42.80, "close": 43.20, "volume": 6200000, "adj_close": 43.20},
+    {"date": "2025-12-24", "open": 42.70, "high": 43.00, "low": 42.60, "close": 42.90, "volume": 4800000, "adj_close": 42.90},
+    {"date": "2025-12-23", "open": 43.00, "high": 43.10, "low": 42.55, "close": 42.70, "volume": 8200000, "adj_close": 42.70},
+    {"date": "2025-12-20", "open": 42.50, "high": 43.10, "low": 42.40, "close": 43.00, "volume": 9500000, "adj_close": 43.00},
+    {"date": "2025-12-19", "open": 42.80, "high": 42.90, "low": 42.35, "close": 42.50, "volume": 8800000, "adj_close": 42.50}
+  ],
+  "statistics": {
+    "period_return_pct": 7.29,
+    "volatility_20d": 0.0112,
+    "avg_volume_20d": 8285000,
+    "high_20d": 45.75,
+    "low_20d": 42.35
+  }
+}

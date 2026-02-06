@@ -1,0 +1,36 @@
+{
+  "_mock": true,
+  "ticker": "NESN.SW",
+  "name": "Nestle SA",
+  "currency": "CHF",
+  "exchange": "SIX",
+  "history": [
+    {"date": "2026-01-17", "open": 97.80, "high": 98.45, "low": 97.50, "close": 98.20, "volume": 4200000, "adj_close": 98.20},
+    {"date": "2026-01-16", "open": 97.50, "high": 98.10, "low": 97.20, "close": 97.80, "volume": 4500000, "adj_close": 97.80},
+    {"date": "2026-01-15", "open": 97.20, "high": 97.75, "low": 96.90, "close": 97.50, "volume": 3800000, "adj_close": 97.50},
+    {"date": "2026-01-14", "open": 96.80, "high": 97.40, "low": 96.65, "close": 97.20, "volume": 4100000, "adj_close": 97.20},
+    {"date": "2026-01-13", "open": 97.10, "high": 97.25, "low": 96.50, "close": 96.80, "volume": 3600000, "adj_close": 96.80},
+    {"date": "2026-01-10", "open": 96.50, "high": 97.20, "low": 96.30, "close": 97.10, "volume": 4800000, "adj_close": 97.10},
+    {"date": "2026-01-09", "open": 96.80, "high": 97.00, "low": 96.20, "close": 96.50, "volume": 4000000, "adj_close": 96.50},
+    {"date": "2026-01-08", "open": 96.20, "high": 96.95, "low": 96.10, "close": 96.80, "volume": 3900000, "adj_close": 96.80},
+    {"date": "2026-01-07", "open": 96.50, "high": 96.60, "low": 95.90, "close": 96.20, "volume": 4200000, "adj_close": 96.20},
+    {"date": "2026-01-06", "open": 95.80, "high": 96.65, "low": 95.70, "close": 96.50, "volume": 4500000, "adj_close": 96.50},
+    {"date": "2026-01-03", "open": 95.50, "high": 96.00, "low": 95.30, "close": 95.80, "volume": 3200000, "adj_close": 95.80},
+    {"date": "2026-01-02", "open": 95.20, "high": 95.65, "low": 95.05, "close": 95.50, "volume": 2800000, "adj_close": 95.50},
+    {"date": "2025-12-31", "open": 95.40, "high": 95.50, "low": 95.10, "close": 95.20, "volume": 2200000, "adj_close": 95.20},
+    {"date": "2025-12-30", "open": 95.60, "high": 95.75, "low": 95.25, "close": 95.40, "volume": 2800000, "adj_close": 95.40},
+    {"date": "2025-12-27", "open": 95.30, "high": 95.70, "low": 95.15, "close": 95.60, "volume": 3000000, "adj_close": 95.60},
+    {"date": "2025-12-26", "open": 95.00, "high": 95.40, "low": 94.85, "close": 95.30, "volume": 2500000, "adj_close": 95.30},
+    {"date": "2025-12-24", "open": 94.80, "high": 95.15, "low": 94.70, "close": 95.00, "volume": 1800000, "adj_close": 95.00},
+    {"date": "2025-12-23", "open": 95.10, "high": 95.20, "low": 94.60, "close": 94.80, "volume": 3200000, "adj_close": 94.80},
+    {"date": "2025-12-20", "open": 94.50, "high": 95.20, "low": 94.40, "close": 95.10, "volume": 4000000, "adj_close": 95.10},
+    {"date": "2025-12-19", "open": 94.80, "high": 94.90, "low": 94.30, "close": 94.50, "volume": 3800000, "adj_close": 94.50}
+  ],
+  "statistics": {
+    "period_return_pct": 3.92,
+    "volatility_20d": 0.0065,
+    "avg_volume_20d": 3495000,
+    "high_20d": 98.45,
+    "low_20d": 94.30
+  }
+}
