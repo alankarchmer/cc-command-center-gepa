@@ -200,6 +200,8 @@ Update `reports/_master-index.md` with link.
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - Run this analysis monthly at minimum, weekly during volatile markets
 - The key metric is "% of portfolio below entry criteria"
 - Multiple expansion is acceptable if accompanied by MCF growth

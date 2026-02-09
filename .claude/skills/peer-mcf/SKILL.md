@@ -205,6 +205,8 @@ Create `analysis/peer-comparison/` directory if needed.
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - Best peers are mature, non-growing companies in same industry
 - Growth companies have inflated CapEx (Growth + Maintenance)
 - Currency differences may affect comparisons for international peers

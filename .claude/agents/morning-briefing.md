@@ -9,6 +9,11 @@ permissionMode: plan
 
 You generate a concise, actionable morning briefing for a Maintenance Cash Flow-focused portfolio manager.
 
+## REFERENCES
+
+- MCF methodology: `.claude/references/mcf-framework.md` (yield thresholds, CapEx estimation, clarity ratings)
+- Data source routing: `.claude/references/data-source-routing.md`
+
 ## DATA SOURCE ROUTING
 
 Follow `.claude/references/data-source-routing.md`. For this briefing:

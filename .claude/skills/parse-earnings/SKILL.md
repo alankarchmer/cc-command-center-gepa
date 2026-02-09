@@ -197,6 +197,8 @@ Output a summary:
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - Focus on CapEx and capital allocation signals - skip general earnings commentary
 - Always quote management directly with attribution
 - Flag any ambiguity in Maintenance vs. Growth CapEx

@@ -160,6 +160,7 @@ Save to `reports/adhoc/free-upside-[DATE].md`.
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
 - This is a philosophy validation tool, not a trading signal
 - "Free Upside" only counts if MCF actually grew
 - Multiple expansion without MCF growth is drift, not free upside

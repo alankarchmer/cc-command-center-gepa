@@ -140,6 +140,7 @@ If any HARD RULE violations exist, output a clear action list:
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
 - Hard rule violations require action or documented override
 - All overrides are tracked in `data/overrides.json` for accountability
 - Override success rates are calculated at 30-day follow-up

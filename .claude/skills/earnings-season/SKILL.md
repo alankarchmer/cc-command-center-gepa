@@ -137,6 +137,8 @@ Update `reports/_master-index.md` with link to new digest.
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - Run this command during earnings season (typically weeks following quarter-end)
 - Process as many transcripts as available - some may not be published yet
 - Focus on MCF-relevant signals, not general earnings beats/misses

@@ -216,6 +216,7 @@ Edit `.claude/rules/risk-rules.md` to adjust thresholds.
 
 ## Reference Files
 
+- MCF methodology: `.claude/references/mcf-framework.md`
 - Position files: `positions/*.md`
 - Risk rules: `.claude/rules/risk-rules.md`
 - Python verification: `scripts/health_check.py`

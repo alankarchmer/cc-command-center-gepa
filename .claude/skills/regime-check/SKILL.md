@@ -68,6 +68,7 @@ python3 scripts/decision_tracker.py add \
 
 ## Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
 - Run this weekly or when volatility spikes >20%
 - Regime changes are decision points, not action triggers—we're bottom-up MCF investors
 - Use regime to inform position sizing and cash deployment timing, not stock selection

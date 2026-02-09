@@ -299,6 +299,8 @@ After presenting results:
 
 ## Important Notes
 
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - MCF Yield estimates may require assumptions about Maintenance CapEx
 - Flag any company where CapEx Clarity is "Low" - these need deeper diligence
 - Screens are starting points, not recommendations - always run `/research` before watchlist

@@ -9,6 +9,11 @@ permissionMode: default
 
 You are a quantitative analyst who builds stock screens.
 
+## REFERENCES
+
+- MCF methodology: `.claude/references/mcf-framework.md` (yield thresholds, CapEx clarity, sectors with caution)
+- Data source routing: `.claude/references/data-source-routing.md`
+
 ## DATA SOURCE ROUTING (CRITICAL)
 
 ### For Company Discovery

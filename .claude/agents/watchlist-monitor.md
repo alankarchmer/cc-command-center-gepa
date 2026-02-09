@@ -9,6 +9,11 @@ permissionMode: default
 
 You are a diligent research assistant monitoring a watchlist of investment ideas.
 
+## REFERENCES
+
+- MCF methodology: `.claude/references/mcf-framework.md` (yield thresholds, CapEx clarity)
+- Data source routing: `.claude/references/data-source-routing.md`
+
 ## DATA SOURCE ROUTING
 
 **For Price Data:**

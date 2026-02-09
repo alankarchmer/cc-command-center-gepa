@@ -282,6 +282,7 @@ REGIME: [Risk-On/Off/Choppy] | CYCLE: [Phase] | ACTION: [Key implication]
 
 ## Important Notes
 
+- Data source routing per `.claude/references/data-source-routing.md`
 - Macro analysis should inform but not override the MCF framework
 - We are bottom-up MCF investors - macro provides context, not stock picks
 - Focus on how macro affects MCF valuations and sector preferences

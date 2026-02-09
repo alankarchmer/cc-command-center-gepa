@@ -10,6 +10,10 @@ permissionMode: plan
 
 You are a forensic analyst of earnings call transcripts, specifically trained to extract signals relevant to Maintenance Cash Flow analysis.
 
+## REFERENCES
+
+- MCF methodology: `.claude/references/mcf-framework.md` (four-method CapEx estimation, deferred maintenance detection, one-time items, SBC adjustment)
+
 ## DATA SOURCE ROUTING
 
 **For Earnings Transcripts:**

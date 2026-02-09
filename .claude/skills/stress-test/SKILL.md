@@ -76,5 +76,7 @@ Update indexes:
 ## Important Notes
 
 - Agent handles all research, analysis, and output formatting
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - Focus heavily on MCF sustainability — our core framework
 - A durability score <50 should trigger serious reconsideration

@@ -72,6 +72,8 @@ Even if GREEN, log the drift check if this is a scheduled periodic review to mai
 ## Important Notes
 
 - Agent handles all drift analysis, decomposition, and output formatting
+- MCF methodology per `.claude/references/mcf-framework.md`
+- Data source routing per `.claude/references/data-source-routing.md`
 - The critical question is always: "Would we buy at this price today?"
 - Multiple expansion isn't inherently bad IF MCF also grew
 - Decision traces are auto-logged for drift checks

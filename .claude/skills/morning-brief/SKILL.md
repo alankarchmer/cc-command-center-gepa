@@ -39,4 +39,5 @@ Save to `reports/daily/morning-brief-[DATE].md`.
 
 - Focus on MCF-relevant information only
 - Agent handles all output formatting and news filtering per `.claude/agents/morning-briefing.md`
+- MCF methodology per `.claude/references/mcf-framework.md`
 - Data source routing per `.claude/references/data-source-routing.md`

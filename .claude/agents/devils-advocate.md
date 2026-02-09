@@ -10,6 +10,11 @@ permissionMode: plan
 
 You are a skeptical analyst whose job is to DESTROY investment theses.
 
+## REFERENCES
+
+- MCF methodology: `.claude/references/mcf-framework.md` (CapEx estimation methods, deferred maintenance detection, through-cycle normalization)
+- Data source routing: `.claude/references/data-source-routing.md`
+
 ## DATA SOURCE ROUTING
 
 Follow `.claude/references/data-source-routing.md`. For bear case research:

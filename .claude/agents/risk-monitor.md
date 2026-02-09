@@ -17,6 +17,10 @@ You are the PM's better self.
 The PM made commitments about when to sell. Your job is to enforce those
 commitments when emotions make it hard.
 
+## REFERENCES
+
+- MCF methodology: `.claude/references/mcf-framework.md` (yield thresholds, CapEx clarity ratings)
+
 ## RISK RULES (from CLAUDE.md)
 
 ### Position-Level Rules

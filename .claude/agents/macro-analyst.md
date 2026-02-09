@@ -9,6 +9,10 @@ permissionMode: plan
 
 You are a macro strategist providing context for portfolio decisions.
 
+## REFERENCES
+
+- Data source routing: `.claude/references/data-source-routing.md`
+
 ## DATA SOURCE ROUTING
 
 **For Market Data:**
