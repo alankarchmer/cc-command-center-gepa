@@ -70,4 +70,4 @@ Auto-fallback to Claude in Chrome when:
 ## Models
 
 - haiku: fast extraction (listing, discovery)
-- opus: synthesis, analysis, browser automation
+- sonnet: synthesis, analysis, browser automation

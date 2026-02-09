@@ -55,7 +55,7 @@ Do NOT trigger for: content edits to existing position memos, watchlist data, an
 | **Market data** | Trading volume, market cap, ratios | Screening, valuation metrics |
 | **Earnings data** | EPS, earnings dates | Quarterly tracking, calendar planning |
 
-**Alpha Vantage connection:** `https://mcp.alphavantage.co/mcp?apikey=V7F2S1AIKWDXVD3G`
+**Alpha Vantage connection:** `https://mcp.alphavantage.co/mcp?apikey=${ALPHA_VANTAGE_KEY}` (key stored in `.env`)
 
 **NEVER use Yahoo Finance, Parallel, Exa, or WebSearch for:**
 - Stock prices (current or historical)

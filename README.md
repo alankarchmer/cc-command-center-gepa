@@ -147,6 +147,10 @@ Invoke these with `/name`. The system includes 40 skills organized by function:
 │   │   └── watchlist-monitor.md     # Daily surveillance
 │   ├── skills/                      # All capabilities (40 skills)
 │   ├── screens/                     # Saved screen definitions
+│   ├── references/                   # Shared reference files
+│   │   ├── mcf-framework.md         # MCF calculation methodology (single source of truth)
+│   │   ├── data-source-routing.md   # MCP tool routing rules
+│   │   └── compounder-framework.md  # Asymmetric Compounder framework
 │   ├── rules/                       # Risk rules and constraints
 │   └── laboratory/                  # Framework evolution system
 │       ├── FRAMEWORK_CHANGELOG.md
@@ -483,7 +487,7 @@ Four MCP servers are configured in `.mcp.json`:
 - **Deep synthesis** (comprehensive reports) → Parallel Task `createDeepResearch`
 - **Batch enrichment** (multiple companies) → Parallel Task `createTaskGroup`
 
-See `.claude/QUICK_REFERENCE_DATA_SOURCES.md` for detailed routing guide.
+See `.claude/references/data-source-routing.md` for detailed routing guide.
 
 ---
 
@@ -549,4 +553,4 @@ python scripts/precedent_matcher.py cluster
 
 Proprietary - Polaris Capital Management
 
-*Last Updated: February 2026*
+*Last Updated: February 8, 2026*

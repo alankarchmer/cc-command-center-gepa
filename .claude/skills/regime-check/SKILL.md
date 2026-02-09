@@ -20,22 +20,13 @@ disable-model-invocation: true
 
 ## Quick Check Procedure
 
-```bash
-# 1. Check VIX (fear gauge)
-curl -s "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=5d" | jq '.chart.result[0].meta.regularMarketPrice'
+Use Alpha Vantage MCP (per `.claude/references/data-source-routing.md`) and WebSearch:
 
-# 2. Check credit spreads (use HYG vs TLT as proxy)
-# Rising HYG/TLT = risk-on; falling = risk-off
-
-# 3. Check Value vs Growth (IVE vs IVW)
-# Value outperforming = risk-off or inflation; Growth outperforming = risk-on
-
-# 4. Commodities (DBC)
-# Rising = inflation concerns
-
-# 5. Dollar strength (DXY)
-# Rising = risk-off or US exceptionalism
-```
+1. **VIX (fear gauge):** Use WebSearch for current VIX level
+2. **Credit spreads (HYG vs TLT):** Use Alpha Vantage quote endpoint for HYG and TLT prices
+3. **Value vs Growth (IVE vs IVW):** Use Alpha Vantage quote endpoint for IVE and IVW
+4. **Commodities (DBC):** Use Alpha Vantage quote endpoint for DBC
+5. **Dollar strength (DXY):** Use WebSearch for current DXY level
 
 ## Output Format
 

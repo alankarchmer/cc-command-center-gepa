@@ -37,7 +37,7 @@ You should see:
 **Configuration:**
 ```bash
 # Already configured via:
-claude mcp add -t http alphavantage "https://mcp.alphavantage.co/mcp?apikey=V7F2S1AIKWDXVD3G"
+claude mcp add -t http alphavantage "https://mcp.alphavantage.co/mcp?apikey=$ALPHA_VANTAGE_KEY"
 ```
 
 ---
@@ -145,7 +145,7 @@ Uses **Parallel Task MCP** for comprehensive report
 
 2. If missing, re-add:
    ```bash
-   claude mcp add -t http alphavantage "https://mcp.alphavantage.co/mcp?apikey=V7F2S1AIKWDXVD3G"
+   claude mcp add -t http alphavantage "https://mcp.alphavantage.co/mcp?apikey=$ALPHA_VANTAGE_KEY"
    ```
 
 3. Restart Claude Code
@@ -170,7 +170,7 @@ All should point to Alpha Vantage now.
 - Need context/narrative? → Exa → Parallel if deeper needed
 - Need quick fact? → Anthropic WebSearch
 
-See `.claude/QUICK_REFERENCE_DATA_SOURCES.md` for detailed decision matrix.
+See `.claude/references/data-source-routing.md` for detailed decision matrix.
 
 ---
 
