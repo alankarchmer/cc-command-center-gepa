@@ -1,0 +1,941 @@
+
+╭─── Claude Code v2.1.37 ──────────────────────────────────────────────────────╮
+│                                                 │ Tips for getting started   │
+│                Welcome back Alan!               │ Run /init to create a CLA… │
+│                                                 │ ────────────────────────── │
+│                     ▐▛███▜▌                     │ Recent activity            │
+│                    ▝▜█████▛▘                    │ No recent activity         │
+│                      ▘▘ ▝▝                      │                            │
+│                                                 │                            │
+│              Opus 4.6 · Claude Pro              │                            │
+│   ~/CC-command-center-finance-skills-refactor   │                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+❯ /clear 
+  ⎿  (no content)
+
+❯ /research HII 
+
+⏺ I'll research HII (Huntington Ingalls Industries) using the Polaris MCF
+  framework. Let me start by gathering financial data and qualitative context in
+   parallel.
+
+⏺ alphavantage - TOOL_GET (MCP)(tool_name: ["GLOBAL_QUOTE","OVERVIEW","INCOME_ST
+                               ATEMENT","CASH_FLOW","BALANCE_SHEET"])
+  ⎿ Error: Tools not found: OVERVIEW. Available tools include: ['TIME_SERIE
+    S_INTRADAY', 'TIME_SERIES_DAILY', 'TIME_SERIES_DAILY_ADJUSTED', 'TIME_S
+    ERIES_WEEKLY', 'TIME_SERIES_WEEKLY_ADJUSTED', 'TIME_SERIES_MONTHLY', 'T
+    … +2 lines (ctrl+o to expand)
+
+
+
+
+⏺ Read 1 file (ctrl+o to expand)
+  ⎿  Loaded .claude/CLAUDE.md
+
+⏺ Let me get the full list of Alpha Vantage tools and fetch the inflation data.
+
+⏺ alphavantage - TOOL_LIST (MCP)
+  ⎿  [
+       {
+         "name": "TIME_SERIES_INTRADAY",
+     … +599 lines (ctrl+o to expand)
+
+⏺ Read 1 file (ctrl+o to expand)
+
+⏺ Good — US inflation is 2.8%. Now let me get the tool schemas and fetch all the
+   financial data for HII in parallel.
+
+⏺ alphavantage - TOOL_GET (MCP)(tool_name: ["GLOBAL_QUOTE","COMPANY_OVERVIEW","I
+                               NCOME_STATEMENT","CASH_FLOW","BALANCE_SHEET"])
+  ⎿  [
+       {
+         "name": "GLOBAL_QUOTE",
+     … +122 lines (ctrl+o to expand)
+
+⏺ Now let me fetch all the financial data and qualitative research in parallel.
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "GLOBAL_QUOTE", arguments:
+                                {"symbol":"HII","datatype":"json"})
+  ⎿  {
+       "Global Quote": {
+         "01. symbol": "HII",
+     … +11 lines (ctrl+o to expand)
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "COMPANY_OVERVIEW", arguments:
+                                {"symbol":"HII"})
+  ⎿ {
+        "Information": "Thank you for using Alpha Vantage! Please consider
+    spreading out your free API requests more sparingly (1 request per seco
+    … +5 lines (ctrl+o to expand)
+
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "INCOME_STATEMENT", arguments:
+                                {"symbol":"HII"})
+  ⎿ {
+        "Information": "Thank you for using Alpha Vantage! Please consider
+    spreading out your free API requests more sparingly (1 request per seco
+    … +5 lines (ctrl+o to expand)
+
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "CASH_FLOW", arguments:
+                                {"symbol":"HII"})
+  ⎿  {
+       "preview": true,
+       "data_type": "csv",
+     … +65 lines (ctrl+o to expand)
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "BALANCE_SHEET", arguments:
+                                {"symbol":"HII"})
+  ⎿ {
+        "Information": "Thank you for using Alpha Vantage! Please consider
+    spreading out your free API requests more sparingly (1 request per seco
+    … +5 lines (ctrl+o to expand)
+
+
+⏺ exa - company_research_exa (MCP)(companyName: "Huntington Ingalls Industries
+                                  HII", numResults: 5)
+  ⎿  ⚠ Large MCP response (~11.1k tokens), this can fill up context quickly
+  ⎿  {
+       "requestId": "4edc77843374327c218328b878b888d4",
+       "resolvedSearchType": "neural",
+     … +821 lines (ctrl+o to expand)
+
+⏺ exa - web_search_advanced_exa (MCP)(query: "Huntington Ingalls Industries HII
+                                     capital expenditure maintenance capex 2025
+                                     2026", numResults: 5, startPublishedDate:
+                                     "2025-01-01", enableSummary: true)
+  ⎿  Title: Huntington Ingalls (HII) Earnings Call Transcript
+     Author: Motley Fool Transcribing
+     Published Date: 2026-02-05T20:27:19.964Z
+     … +256 lines (ctrl+o to expand)
+
+⏺ I have good data from the cash flow statement and the earnings call. Let me
+  get the remaining financial data that was rate-limited, and fetch the full
+  earnings call transcript for CapEx details.
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "COMPANY_OVERVIEW", arguments:
+                                {"symbol":"HII"})
+  ⎿  {
+         "Symbol": "HII",
+         "AssetType": "Common Stock",
+     … +64 lines (ctrl+o to expand)
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "INCOME_STATEMENT", arguments:
+                                {"symbol":"HII"})
+  ⎿ {
+        "Information": "Thank you for using Alpha Vantage! Please consider
+    spreading out your free API requests more sparingly (1 request per seco
+    … +5 lines (ctrl+o to expand)
+
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "BALANCE_SHEET", arguments:
+                                {"symbol":"HII"})
+  ⎿  {
+       "preview": true,
+       "data_type": "csv",
+     … +63 lines (ctrl+o to expand)
+
+⏺ Parallel-Search-MCP - Web fetch (MCP)(urls: ["https://www.fool.com/earnings/ca
+                                       ll-transcripts/2026/02/05/huntington-inga
+                                       lls-hii-earnings-call-transcript/","https
+                                       ://www.ainvest.com/news/huntington-ingall
+                                       s-raises-guidance-shipbuilding-momentum-a
+                                       ccelerates-2602/"], objective: "Extract
+                                       all capital expenditure details,
+                                       maintenance capex vs growth capex
+                                       commentary, free cash flow guidance,
+                                       depreciation, operating cash flow, CapEx
+                                       guidance for 2026, infrastructure
+                                       investment details, and any management
+                                       breakdown of sustaining vs growth
+                                       capital")
+  ⎿  {
+       "extract_id": "extract_4ad4124099fc45f7bd54bc61005f805a",
+       "results": [
+     … +452 lines (ctrl+o to expand)
+
+⏺ Excellent. I now have comprehensive data. Let me also retry the income
+  statement that was rate-limited, and then dispatch the equity-researcher agent
+   with all the data.
+
+⏺ alphavantage - TOOL_CALL (MCP)(tool_name: "INCOME_STATEMENT", arguments:
+                                {"symbol":"HII"})
+  ⎿  {
+       "preview": true,
+       "data_type": "csv",
+     … +61 lines (ctrl+o to expand)
+
+⏺ I now have all the key financial data. Let me compile everything and dispatch
+  the equity-researcher agent.
+
+  Key Data Collected:
+  - Price: $397.77 | Market Cap: $15.6B | Shares Out: 39.3M
+  - FY2025: Revenue $12.5B, Net Income $605M, OCF $1.196B, CapEx $402M (3.2% of
+  sales), D&A $329M, FCF $800M
+  - FY2024: Revenue $11.5B, OCF $393M, CapEx $367M, D&A $326M
+  - Balance Sheet: Total Debt $3.15B, Cash $774M, Net Debt ~$2.37B, PP&E $3.99B
+  - 2026 Guidance: CapEx 4-5% of sales ($500-600M), FCF $500-600M
+
+  Let me now dispatch the full research agent.
+
+⏺ equity-researcher(HII MCF equity research) Sonnet 4.5
+  ⎿  Done (10 tool uses · 66.5k tokens · 3m 14s)
+
+⏺ The research agent has produced a comprehensive memo. Let me now create the
+  watchlist file, record MCF accuracy data, and archive the report.
+
+⏺ Searched for 3 patterns, read 1 file (ctrl+o to expand)
+
+⏺ There's already a watchlist file for HII. Let me read the existing files to
+  update them appropriately.
+
+⏺ Read 3 files (ctrl+o to expand)
+
+⏺ Good — there's already an existing HII watchlist file from Jan 21. Now I need
+  to update it with the new FY2025 actuals, save the research report, update the
+   MCF accuracy data, and update the indexes. Let me do this in parallel.
+
+⏺ Write(watchlist/HII.md)
+  ⎿  Added 165 lines, removed 183 lines
+       1  # Huntington Ingalls Industries (HII) - Watchlist
+       2  
+       3 -**Status:** WATCHLIST (Do Not Enter Above $240)                
+       3 +**Status:** WATCHLIST (Do Not Enter Above $220)                
+       4  **Framework:** Polaris MCF
+       5 -**Analysis Date:** January 21, 2026                            
+       6 -**Current Price:** $415                                        
+       7 -**Market Cap:** $16.3B                                         
+       5 +**Analysis Date:** February 9, 2026                            
+       6 +**Current Price:** $397.77                                     
+       7 +**Market Cap:** $15.6B                                         
+       8  
+       9  ---
+      10  
+     ...
+       12  
+       13  | Metric | Value | Polaris Target | Status |
+       14  |--------|-------|----------------|--------|
+       15 -| **MCF Yield** | 3.47% | 8-10% | ❌ FAIL |                   
+       16 -| **P/MCF** | 28.8x | <12.5x | ❌ FAIL |                      
+       17 -| **CapEx Clarity** | MEDIUM | HIGH | ⚠️ Acceptable |         
+       18 -| **Net Debt/MCF** | 1.6x | <3x | ✅ PASS |                   
+       19 -| **Moat** | 10/10 | Strong | ✅ PASS |                       
+       15 +| **MCF Yield (Real)** | 2.7% | 8-10% | FAIL |                
+       16 +| **MCF Yield (Nominal)** | 5.5% | 10.8%+ | FAIL |            
+       17 +| **P/MCF** | 18.1x | <12.5x | FAIL |                         
+       18 +| **CapEx Clarity** | LOW | HIGH | FAIL |                     
+       19 +| **Net Debt/MCF** | 2.7x | <3x | PASS |                      
+       20 +| **Moat** | 10/10 | Strong | PASS |                          
+       21  
+       22  ---
+       23  
+       23 -## MCF Calculation (Normalized 2025)                          
+       24 +## Position Summary                                           
+       25  
+       25 -```                                                           
+       26 -Operating Cash Flow:     $900M   (2025 guidance-based)        
+       27 -Less: Maintenance CapEx: $335M   (Polaris estimate, MEDIUM con
+          -fidence)                                                      
+       28 -─────────────────────────────                                 
+       29 -Maintenance Cash Flow:   $565M                                
+       30 -÷ Market Cap:            $16.3B                               
+       31 -─────────────────────────────                                 
+       32 -MCF Yield:               3.47%  ❌ (Target: 8-10%)            
+       33 -```                                                           
+       26 +- **Ticker:** HII (NYSE)                                      
+       27 +- **Sector:** Industrials / Aerospace & Defense               
+       28 +- **Country:** US                                             
+       29 +- **MCF Yield (Real):** 2.7%                                  
+       30 +- **P/MCF:** 18.1x                                            
+       31 +- **Recommendation:** PASS - Does not meet Polaris entry crite
+          +ria at current price                                          
+       32  
+       35 -**MCF Quality: MEDIUM**                                       
+       36 -- Maintenance CapEx estimated from depreciation, historical tr
+          -ough, and peer comparison                                     
+       37 -- HII doesn't disclose maintenance vs. growth split           
+       38 -- $1B modernization program includes catch-up maintenance (und
+          -erstates historical needs)                                    
+       39 -                                                              
+       33  ---
+       34  
+       42 -## Investment Thesis (When Price Is Right)                    
+       35 +## MCF Calculation (FY2025 Actuals)                           
+       36  
+       44 -### The Good (Quality Score: 8/10)                            
+       45 -- **Monopoly in aircraft carriers:** 100% market share, sole-s
+          -ource for nuclear carriers                                    
+       46 -- **Duopoly in submarines:** 50% share with General Dynamics, 
+          -legislatively protected                                       
+       47 -- **Extreme moat:** Nuclear certification takes 15-20 years, $
+          -5B+ facilities, impossible to replicate                       
+       48 -- **Multi-decade backlog:** $48.7B (4+ years of revenue), Gera
+          -ld R. Ford class = $130B+ program over 50 years               
+       49 -- **Predictable MCF:** Physical assets with identifiable maint
+          -enance needs (dry docks, cranes, facilities)                  
+       37 +```                                                           
+       38 +Revenue:                 $12,484M                             
+       39 +Operating Cash Flow:     $1,196M   (FY2025 actual)            
+       40 +Less: SBC Adjustment:    $0        (SBC < 3% of OCF threshold)
+       41 +Less: One-Time Items:    $0        (none material)            
+       42 +─────────────────────────────────                             
+       43 +Adjusted Operating CF:   $1,196M                              
+       44 +Less: Maintenance CapEx: $330M     (Central estimate, LOW conf
+          +idence)                                                       
+       45 +─────────────────────────────────                             
+       46 +Maintenance Cash Flow:   $866M                                
+       47 +÷ Market Cap:            $15,632M                             
+       48 +─────────────────────────────────                             
+       49 +MCF Yield (Nominal):     5.5%                                 
+       50 +Less: US Inflation:      2.8%                                 
+       51 +─────────────────────────────────                             
+       52 +MCF Yield (Real):        2.7%  FAIL (Target: 8-10%)           
+       53 +P/MCF:                   18.1x  FAIL (Target: <12.5x)         
+       54 +```                                                           
+       55  
+       51 -### The Bad (Growth Score: 2/10)                              
+       52 -- **Zero real growth:** 3% revenue growth = inflation only    
+       53 -- **TAM capped by Congress:** Defense budget is political, not
+          - market-driven                                                
+       54 -- **Margins capped:** Government contracts limit to 5-7% opera
+          -ting margin                                                   
+       55 -- **Low ROIIC:** 5.8% return on growth capex (barely above inf
+          -lation)                                                       
+       56 -- **Working capital intensive:** Must finance ship constructio
+          -n before Navy payment                                         
+       56 +**MCF Quality: LOW**                                          
+       57 +- Maintenance CapEx estimated at $330M but confidence is LOW  
+       58 +- Four methods diverge significantly ($250M-$536M range)      
+       59 +- Company in active capacity expansion cycle — growth/maintena
+          +nce split impossible to cleanly determine                     
+       60 +- Management provides zero breakdown between maintenance and g
+          +rowth CapEx                                                   
+       61  
+       58 -### The Ugly (At Current Price)                               
+       59 -- **MCF yield = 3.47%** at $415 (need 8-10%)                  
+       60 -- **Trading at 17x P/E, 29x P/MCF** (should be 10-12x P/E, 12x
+          - P/MCF)                                                       
+       61 -- **Market pricing as compounder, should be priced as value st
+          -ock**                                                         
+       62 -                                                              
+       62  ---
+       63  
+       65 -## Entry Strategy                                             
+       64 +## MCF Breakdown (Four-Method CapEx Triangulation)            
+       65  
+       67 -### Price Targets                                             
+       66 +| Method | Estimate | Confidence | Notes |                    
+       67 +|--------|----------|------------|-------|                    
+       68 +| 1. Depreciation Proxy (Adjusted) | $536M | Medium | ~17.5yr 
+          +asset age, 1.63x replacement factor |                         
+       69 +| 2. Management Commentary | $250-300M | Medium | No explicit 
+          +breakdown; pre-expansion baseline |                           
+       70 +| 3. Industry Benchmarking | $312M | Low | No mature non-growi
+          +ng peers (all expanding) |                                    
+       71 +| 4. Historical Trough | $309M | Medium-High | FY2023 baseline
+          + inflation-adjusted |                                         
+       72  
+       69 -| Entry Price | MCF Yield | Position Size | Rationale |       
+       70 -|-------------|-----------|---------------|-----------|       
+       71 -| **$150** | 9.6% | 5% (full) | Distressed valuation, high mar
+          -gin of safety |                                               
+       72 -| **$180** | 8.0% | 4% (core) | Meets Polaris minimum threshol
+          -d |                                                           
+       73 -| **$240** | 6.0% | 2-3% (starter) | Below target but acceptab
+          -le if high conviction |                                       
+       74 -| **$280+** | <5% | PASS | No margin of safety |              
+       73 +**Range:** $250M - $536M                                      
+       74 +**Central Estimate:** $330M (avg of Methods 2-4; Method 1 incl
+          +udes growth asset depreciation)                               
+       75 +**CapEx Clarity:** LOW (methods diverge >50%)                 
+       76  
+       76 -**Current Price ($415): PASS** - 57% overvalued relative to MC
+          -F framework                                                   
+       77 +---                                                           
+       78  
+       78 -### Entry Triggers                                            
+       79 +## Deferred Maintenance Check                                 
+       80  
+       80 -**Automatic Buy Triggers:**                                   
+       81 -- [ ] Price drops to $240 → Initiate 2% starter position (requ
+          -ires Q1 2025 FCF confirmation >$100M)                         
+       82 -- [ ] Price drops to $180 → Build to 4% position              
+       83 -- [ ] Price drops below $150 → Build to 5% max position       
+       81 +| # | Check | Result | Status |                               
+       82 +|---|-------|--------|--------|                               
+       83 +| 1 | CapEx/Depreciation <0.8 for 2+ years | 1.22x (FY2025) | 
+          +PASS |                                                        
+       84 +| 2 | Net PPE/Gross PPE declining | Data not available | N/A |
+       85 +| 3 | Margin expansion without revenue growth | Revenue +8.2%,
+          + margins +70bp | PASS |                                       
+       86 +| 4 | Management language: "defer"/"delay" | Language is "inve
+          +st"/"expand" | PASS |                                         
+       87 +| 5 | CapEx/Revenue >20% below peers | 3.2% vs peers ~3.5-4% |
+          + PASS |                                                       
+       88 +| 6 | Asset turnover declining | FY25 3.13x vs FY24 2.95x (imp
+          +roving) | PASS |                                              
+       89  
+       85 -**Fundamental Triggers:**                                     
+       86 -- [ ] 2025 full-year FCF > $600M (proves bull case) → Lower en
+          -try price to $200                                             
+       87 -- [ ] 2025 FCF < $450M (bear case) → Remove from watchlist ent
+          -irely                                                         
+       90 +**Traffic Light: PASS (0 flags)** — No deferred maintenance. C
+          +ompany is SPENDING, not deferring.                            
+       91  
+       92  ---
+       93  
+       91 -## Bull / Base / Bear Cases                                   
+       94 +## Valuation                                                  
+       95  
+       93 -### Bull Case (25% probability): $650M MCF                    
+       94 -**Entry at $240 → Expected return: 9-10% real annually**      
+       96 +| Metric | HII Actual | Polaris Minimum | Polaris Preferred | 
+       97 +|--------|-----------|----------------|-------------------|   
+       98 +| MCF Yield (Real) | 2.7% | 8% | 10%+ |                       
+       99 +| P/MCF | 18.1x | <12.5x | <10x |                             
+      100 +| Net Debt / MCF | 2.7x | <3x | <2x |                         
+      101 +| CapEx Clarity | LOW | HIGH | HIGH |                         
+      102  
+       96 -**Assumptions:**                                              
+       97 -- 2025 FCF delivers $550M+ (recovery proven)                  
+       98 -- Operating margins reach 6%+ by 2027                         
+       99 -- Mission Technologies grows 10%+ annually                    
+      100 -- China naval competition sustains defense budget growth      
+      103 +**Sensitivity: Even with lowest maintenance CapEx estimate ($2
+          +50M):**                                                       
+      104 +- MCF = $946M, Nominal Yield = 6.1%, Real Yield = 3.3% — **Sti
+          +ll FAILS**                                                    
+      105  
+      102 -**Price target:** $260 in 3 years (8% MCF yield on $650M = $8.
+          -1B market cap)                                                
+      103 -                                                              
+      104 -### Base Case (50% probability): $565M MCF                    
+      105 -**Entry at $180 → Expected return: 9-10% real annually**      
+      106 -                                                              
+      107 -**Assumptions:**                                              
+      108 -- OCF stabilizes at $900M (5.5% operating margin)             
+      109 -- Working capital normalizes (no repeat of 2024 disaster)     
+      110 -- Navy budget grows at inflation + 1%                         
+      111 -- Duopoly structure remains intact                            
+      112 -                                                              
+      113 -**Price target:** $180 (fair value, return from cash flow not 
+          -appreciation)                                                 
+      114 -                                                              
+      115 -### Bear Case (25% probability): $250M MCF                    
+      116 -**Entry at $180 → Downside to $100-120 (-33% to -45%)**       
+      117 -                                                              
+      118 -**Triggers:**                                                 
+      119 -- 2025 FCF < $450M (working capital issues persist)           
+      120 -- Operating margins compress to 4% (government margin pressure
+          -)                                                             
+      121 -- Navy budget cuts or contract losses                         
+      122 -- Mission Technologies margin compression                     
+      123 -                                                              
+      124 -**Price target:** $100-120 (8-10% MCF yield on $250M MCF)     
+      125 -                                                              
+      106  ---
+      107  
+      128 -## Key Risks                                                  
+      108 +## Investment Thesis (When Price Is Right)                    
+      109  
+      130 -### Risk 1: Maintenance CapEx Understated                     
+      131 -- **Current estimate:** $335M                                 
+      132 -- **Risk:** True maintenance is $400M+ (HII deferred maintenan
+          -ce for years)                                                 
+      133 -- **Impact:** If true maintenance = $400M, MCF = $500M → Need 
+          -$180 entry becomes $160                                       
+      110 +### Bull Case (Quality Score: 9/10)                           
+      111 +- **Monopoly in aircraft carriers:** 100% market share, sole-s
+          +ource for nuclear carriers                                    
+      112 +- **Duopoly in submarines:** 50% share with GD Electric Boat, 
+          +legislatively protected                                       
+      113 +- **Extreme moat:** Nuclear certification takes 15-20 years, $
+          +5B+ facilities, impossible to replicate                       
+      114 +- **Record backlog:** $57B (4.6x revenue) with unprecedented C
+          +ongressional support                                          
+      115 +- **Operational inflection:** 14% throughput improvement, 6,60
+          +0 hires, outsourcing doubled                                  
+      116 +- **FCF recovery confirmed:** FY2025 FCF $800M (vs. $40M in FY
+          +2024) — proves cash generation power                          
+      117  
+      135 -### Risk 2: 2024 FCF Wasn't Trough                            
+      136 -- **2024 actual:** $40M FCF (0.35% margin)                    
+      137 -- **Risk:** Working capital issues are structural, not cyclica
+          -l                                                             
+      138 -- **Impact:** If normalized OCF is $700M (not $900M), MCF = $3
+          -65M → Need $120 entry                                         
+      118 +### Bear Case (At Current Price)                              
+      119 +- **MCF yield = 2.7% real** at $397.77 — need 8-10%           
+      120 +- **Elevated CapEx:** $500-600M guided for FY2026 (4-5% of sal
+          +es), explicitly growth-driven                                 
+      121 +- **CapEx trap risk:** Years of $500M+ CapEx without clear ROI
+          +C evidence                                                    
+      122 +- **Newport News margins still depressed:** Pre-COVID legacy c
+          +ontracts drag profitability                                   
+      123 +- **Low CapEx clarity:** Cannot confidently separate maintenan
+          +ce from growth                                                
+      124  
+      140 -### Risk 3: Government Margin Compression                     
+      141 -- **Risk:** Cost-plus contracts under political pressure, Navy
+          - pushes fixed-price                                           
+      142 -- **Impact:** If operating margin drops to 4.5%, MCF = $365M →
+          - Major downside                                               
+      143 -                                                              
+      144 -### Risk 4: Growth CapEx is Actually Maintenance              
+      145 -- **Risk:** $1B Ingalls modernization is catch-up maintenance,
+          - not expansion                                                
+      146 -- **Impact:** Maintenance CapEx could be $400M+, reducing MCF 
+          -to $500M                                                      
+      147 -                                                              
+      125  ---
+      126  
+      150 -## Monitoring Checklist (Quarterly)                           
+      127 +## Key Financial Data (FY2025 Actuals)                        
+      128  
+      152 -### Hard Triggers (Require Action)                            
+      153 -- [ ] **MCF < $450M for 2 consecutive quarters** → Halve posit
+          -ion or exit                                                   
+      154 -- [ ] **MCF Yield < 6% on price appreciation** → Trim to 3%   
+      155 -- [ ] **Operating margin < 4% for 2 consecutive quarters** → E
+          -xit position                                                  
+      156 -- [ ] **CapEx > $450M/year sustained** → Reassess maintenance 
+          -estimate upward                                               
+      129 +| Metric | FY2025 | FY2024 | YoY Change |                     
+      130 +|--------|--------|--------|------------|                     
+      131 +| Revenue | $12,484M | $11,535M | +8.2% |                     
+      132 +| Operating Income | $608M | $535M | +13.6% |                 
+      133 +| Operating Margin | 4.87% | 4.64% | +23bp |                  
+      134 +| Net Income | $605M | $550M | +10.0% |                       
+      135 +| Operating CF | $1,196M | $393M | +204% |                    
+      136 +| CapEx | $402M | $367M | +9.5% |                             
+      137 +| Free Cash Flow | $800M | $40M | +1900% |                    
+      138 +| D&A | $329M | $326M | +0.9% |                               
+      139 +| EPS | $15.39 | $13.96 | +10.2% |                            
+      140 +| Dividends | $213M | - | - |                                 
+      141 +| Share Repurchases | $0 | - | - |                            
+      142  
+      158 -### Soft Triggers (Review Required)                           
+      159 -- [ ] **FCF volatility >40% Q/Q** → Investigate working capita
+          -l issues                                                      
+      160 -- [ ] **Book-to-bill < 1.0x for 3 quarters** → Reassess growth
+          - assumptions                                                  
+      161 -- [ ] **Mission Tech margin < 6%** → Reassess consolidated mar
+          -gin                                                           
+      162 -- [ ] **Navy budget flat or declining** → Reduce position to 2
+          -%                                                             
+      143 +**Balance Sheet (FY2025):** Cash $774M | Total Debt $3,146M | 
+          +Net Debt $2,372M | Equity $5,073M                             
+      144  
+      164 -### Key Metrics to Track                                      
+      165 -| Metric | 2024 Actual | 2025 Target | Red Flag |             
+      166 -|--------|-------------|-------------|----------|             
+      167 -| Operating Cash Flow | $393M | $900M+ | < $700M |            
+      168 -| Free Cash Flow | $40M | $550M+ | < $450M |                  
+      169 -| Operating Margin | 4.6% | 5.5-6.5% | < 4.5% |               
+      170 -| Backlog | $48.7B | Growing | Declining 3Q |                 
+      171 -| Mission Tech Margin | 7.5% | 7-8% | < 6% |                  
+      145 +**2026 Guidance:** Revenue $12.7-13.1B | Shipbuilding Margin 5
+          +.5-6.5% | FCF $500-600M | CapEx $500-600M                     
+      146  
+      147  ---
+      148  
+      175 -## Catalysts & Timeline                                       
+      149 +## Entry Strategy                                             
+      150  
+      177 -| Catalyst | Date | Impact | Watch For |                      
+      178 -|----------|------|--------|-----------|                      
+      179 -| Q1 2025 Earnings | April 2025 | First FCF recovery proof | F
+          -CF >$100M |                                                   
+      180 -| Full-Year 2025 Results | Feb 2026 | Validates $550M FCF guid
+          -ance | FCF $550M+ |                                           
+      181 -| FY2027 Defense Budget | Feb 2026 | Signals sustained naval s
+          -pending | 355-ship Navy commitment |                          
+      182 -| Price Decline to $240 | Unknown | Creates starter entry | Ma
+          -rket selloff |                                                
+      183 -| Price Decline to $180 | Unknown | Creates core entry | Defen
+          -se sector rotation |                                          
+      151 +### Price Targets (Updated with FY2025 MCF of $866M)          
+      152  
+      185 ----                                                           
+      153 +| Entry Price | MCF Yield (Real) | Position Size | Rationale |
+      154 +|-------------|-------------------|---------------|-----------
+          +|                                                             
+      155 +| **$150** | 10.8% | 5% (full) | Distressed, exceptional yield
+          + |                                                            
+      156 +| **$180** | 8.0% | 4% (core) | Meets Polaris minimum |       
+      157 +| **$220** | 5.5% | 2% (starter) | Below target, high convicti
+          +on only |                                                     
+      158 +| **$300+** | <3.5% | PASS | No margin of safety |            
+      159  
+      187 -## Expected Returns (Base Case)                               
+      160 +**Current Price ($397.77): PASS** — 50%+ overvalued relative t
+          +o MCF framework                                               
+      161  
+      189 -**Entry at $180 (8% MCF yield):**                             
+      190 -- MCF Yield: 8.0% ($565M annual cash flow)                    
+      191 -- Real Growth: 0-1% (inflation-matched)                       
+      192 -- Dividend: 1.3%                                              
+      193 -- **Total Real Return: 9-10% annually**                       
+      162 +### Entry Triggers                                            
+      163 +- [ ] Price drops to $220 -> Initiate 2% starter (requires sus
+          +tained MCF >$800M)                                            
+      164 +- [ ] Price drops to $180 -> Build to 4% core position        
+      165 +- [ ] Price drops below $150 -> Build to 5% max position      
+      166  
+      195 -**This is EXACTLY the Polaris target:** High single-digit real
+          - returns from current cash generation, not price appreciation.
+      167 +### Fundamental Triggers                                      
+      168 +- [ ] CapEx normalizes to <$350M (capacity expansion complete)
+          + -> Revisit MCF estimate                                      
+      169 +- [ ] Margins expand to 7%+ sustained -> Revisit OCF estimate 
+          +upward                                                        
+      170 +- [ ] Management provides explicit maintenance/growth CapEx sp
+          +lit -> Improve CapEx clarity                                  
+      171  
+      172  ---
+      173  
+      199 -## Why Not Buy at $415?                                       
+      174 +## Monitoring Checklist (Quarterly)                           
+      175  
+      201 -**Current valuation:**                                        
+      202 -- MCF Yield: 3.47% (need 8-10%)                               
+      203 -- P/MCF: 28.8x (need <12.5x)                                  
+      204 -- **Overvalued by 57-65% relative to MCF framework**          
+      176 +### Hard Triggers                                             
+      177 +- [ ] **CapEx > $500M sustained for 3+ years** -> Reassess mai
+          +ntenance estimate upward                                      
+      178 +- [ ] **Operating margin < 4.5% for 2 quarters** -> Remove fro
+          +m watchlist                                                   
+      179 +- [ ] **FCF < $400M sustained** -> Bear case materializing    
+      180  
+      206 -**Market is pricing HII as:**                                 
+      207 -- Growth compounder (17x P/E typical for 10%+ growers)        
+      208 -- Quality premium (paying for the moat without adequate cash f
+          -low yield)                                                    
+      181 +### Key Metrics to Track                                      
+      182 +| Metric | FY2025 Actual | FY2026 Target | Red Flag |         
+      183 +|--------|---------------|---------------|----------|         
+      184 +| Operating Cash Flow | $1,196M | $1,000M+ | < $800M |        
+      185 +| Free Cash Flow | $800M | $500-600M | < $400M |              
+      186 +| CapEx | $402M (3.2%) | $500-600M (4-5%) | > $600M |         
+      187 +| Operating Margin | 5.9% | 5.5-6.5% | < 4.5% |               
+      188 +| Backlog | $57B | Growing | Declining 3Q |                   
+      189 +| D&A | $329M | ~$340M | - |                                  
+      190  
+      210 -**Polaris framework says:**                                   
+      211 -- Moat is great, but we don't pay for moats - we pay for cash 
+          -flows                                                         
+      212 -- 3% growth doesn't justify 17x P/E - that's a 3.5% earnings y
+          -ield on a zero-growth business                                
+      213 -- Need 8-10% MCF yield to compensate for government dependence
+          - risk                                                         
+      214 -                                                              
+      215 -**Simple math:**                                              
+      216 -- $565M MCF ÷ $415 price ÷ 39.2M shares = 3.47% yield ❌      
+      217 -- $565M MCF ÷ 8% target yield = $7.06B market cap = **$180/sha
+          -re** ✅                                                       
+      218 -                                                              
+      191  ---
+      192  
+      221 -## Next Steps                                                 
+      193 +## Thesis Keywords (Drift Detection)                          
+      194 +- Maintenance CapEx                                           
+      195 +- Growth CapEx                                                
+      196 +- Shipbuilding margins                                        
+      197 +- Newport News profitability                                  
+      198 +- Columbia-class contract                                     
+      199 +- Virginia-class throughput                                   
+      200 +- Operating leverage                                          
+      201 +- Cost-plus pricing                                           
+      202 +- Backlog conversion                                          
+      203 +- CapEx normalization                                         
+      204 +- Submarine production rate                                   
+      205  
+      223 -1. **Monitor Q1 2025 earnings (April)** - First test of FCF re
+          -covery                                                        
+      224 -2. **Set price alerts:**                                      
+      225 -   - $280: Begin detailed review                              
+      226 -   - $240: Prepare entry analysis                             
+      227 -   - $180: Execute entry                                      
+      228 -3. **Track defense budget:** FY2027 Navy budget (Feb 2026) sig
+          -nals sustained demand                                         
+      229 -4. **Quarterly devil's advocate:** Is MCF estimate still valid
+          -? Any signs of bear case?                                     
+      230 -                                                              
+      206  ---
+      207  
+      233 -## Comparison to Exploratory Research                         
+      208 +## Catalysts & Timeline                                       
+      209  
+      235 -HII was previously analyzed (Jan 21, 2026) using the **Asymmet
+          -ric Compounder framework**. That analysis correctly concluded:
+          - "HII is the wrong company for that framework. It's a value pl
+          -ay masquerading as a compounder."                             
+      210 +| Catalyst | Date | Impact | Watch For |                      
+      211 +|----------|------|--------|-----------|                      
+      212 +| Q1 2026 Earnings | May 2026 | CapEx ramp confirmation | CapE
+          +x/Revenue % |                                                 
+      213 +| Virginia Block 6 Award | H1 2026 | Contract terms/pricing | 
+          +Fixed vs cost-plus |                                          
+      214 +| Columbia Build 2 Award | H1 2026 | Margin profile | Incentiv
+          +e fee structure |                                             
+      215 +| FY2026 Full Results | Feb 2027 | FCF vs $500-600M guide | Va
+          +lidate CapEx guidance |                                       
+      216 +| Price Decline to $220 | Unknown | Starter entry opportunity 
+          +| Market selloff |                                            
+      217 +| CapEx Normalization | 2028-2029 | MCF reassessment | CapEx d
+          +rops to <$350M |                                              
+      218  
+      237 -**This MCF analysis refines that conclusion:**                
+      238 -- Compounder framework said: "Wait for $280-320 for value play
+          -"                                                             
+      239 -- MCF framework says: "Wait for $180-240 for 8-10% MCF yield" 
+      240 -                                                              
+      241 -**The MCF lens is more precise** because it focuses on steady-
+          -state cash generation, which is exactly what HII is: a mature,
+          - high-quality cash flow annuity with zero real growth.        
+      242 -                                                              
+      219  ---
+      220  
+      245 -**Full Analysis:** `/reports/research/HII/mcf-analysis.md`    
+      221 +## Comparison to Prior Analysis                               
+      222  
+      247 -**Status:** WATCHLIST - Do not enter above $240. Target entry 
+          -$180 for 8% MCF yield.                                        
+      223 +**Jan 21, 2026 Analysis (at $415):** MCF Yield 3.47%, P/MCF 28
+          +.8x, CapEx Clarity MEDIUM, Target $180                        
+      224 +**Feb 9, 2026 Update (at $397.77):** MCF Yield 2.7% (real), P/
+          +MCF 18.1x, CapEx Clarity LOW, Target $180-220                 
+      225  
+      249 -**Conviction (at right price):** Medium-High (great business, 
+          -predictable cash flows, but government-dependent)             
+      226 +**Key changes with FY2025 actuals:**                          
+      227 +- OCF massively better than expected: $1,196M vs $900M assumed
+          + prior                                                        
+      228 +- MCF higher: $866M vs $565M prior estimate (OCF recovery was 
+          +the driver)                                                   
+      229 +- BUT CapEx clarity downgraded to LOW: $500-600M FY2026 guided
+          + CapEx is explicitly growth                                   
+      230 +- Entry price raised to $220 from $240 (higher MCF but lower c
+          +onfidence)                                                    
+      231 +- Market cap declined slightly ($15.6B vs $16.3B)             
+      232  
+      251 -**Position Size (at entry):** 3-4% at $180, 2-3% at $240, 5% b
+          -elow $150                                                     
+      233 +**Conclusion:** Better fundamentals, but price still far above
+          + entry threshold. MAINTAIN WATCHLIST.                         
+      234  
+      235  ---
+      236  
+      255 -*Last Updated: January 21, 2026*                              
+      256 -*Next Review: April 2025 (Q1 earnings)*                       
+      237 +*Last Updated: February 9, 2026*                              
+      238 +*Next Review: May 2026 (Q1 earnings)*                         
+
+⏺ Bash(mkdir -p /Users/alankarchmer/CC-command-center-finance-skills-refactor/re
+      ports/research/HII)
+  ⎿  (No content)
+
+⏺ Write(reports/research/HII/2026-02-09-research.md)
+  ⎿  Wrote 189 lines to reports/research/HII/2026-02-09-research.md
+       1 ---
+       2 ticker: HII
+       3 company: Huntington Ingalls Industries
+       4 date: 2026-02-09
+       5 type: mcf-research
+       6 framework: polaris-mcf
+       7 status: PASS
+       8 mcf_yield_real: 2.7
+       9 mcf_yield_nominal: 5.5
+      10 p_mcf: 18.1
+     … +179 lines (ctrl+o to expand)
+
+⏺ Read 1 file (ctrl+o to expand)
+
+⏺ Now let me update the MCF accuracy data and the index files.
+
+⏺ Update(data/mcf_accuracy.json)
+  ⎿  Added 1 line, removed 1 line
+      1  {
+      2    "_description": "MCF estimation accuracy tracking. Records met
+         hod estimates at entry and actuals when disclosed, enabling meas
+         urement of estimation error by method, sector, and region.",
+      3 -  "_last_updated": "2026-01-17",                                
+      3 +  "_last_updated": "2026-02-09",                                
+      4    "_schema_version": "1.0",
+      5    "estimates": [
+      6      {
+
+⏺ Update(data/mcf_accuracy.json)
+  ⎿  Added 43 lines
+      217        "mcf_yield_nominal_pct": 8.2,
+      218        "mcf_yield_real_pct": 7.8,
+      219        "inflation_rate_used_pct": 2.2
+      220 +    },                                                        
+      221 +    {                                                         
+      222 +      "ticker": "HII",                                        
+      223 +      "recorded_date": "2026-02-09",                          
+      224 +      "quarter": "Q4-2025",                                   
+      225 +      "sector": "Industrials",                                
+      226 +      "country": "US",                                        
+      227 +      "market_cap_b": 15.6,                                   
+      228 +      "methods": {                                            
+      229 +        "depreciation_proxy": {                               
+      230 +          "estimate_m": 536,                                  
+      231 +          "raw_depreciation_m": 329,                          
+      232 +          "replacement_cost_adjusted": true,                  
+      233 +          "replacement_cost_factor": 1.63,                    
+      234 +          "confidence": "MEDIUM"                              
+      235 +        },                                                    
+      236 +        "management_commentary": {                            
+      237 +          "estimate_m": 275,                                  
+      238 +          "source": "Q4 2025 Earnings Call - no explicit break
+          +down; pre-expansion baseline estimated",                      
+      239 +          "source_date": "2026-02-05",                        
+      240 +          "confidence": "MEDIUM"                              
+      241 +        },                                                    
+      242 +        "industry_benchmark": {                               
+      243 +          "estimate_m": 312,                                  
+      244 +          "peers_used": ["GD", "BAH", "NOC"],                 
+      245 +          "peer_median_capex_depreciation": 0.95,             
+      246 +          "confidence": "LOW"                                 
+      247 +        },                                                    
+      248 +        "historical_trough": {                                
+      249 +          "estimate_m": 309,                                  
+      250 +          "trough_period": "2022-2023",                       
+      251 +          "inflation_adjusted": true,                         
+      252 +          "confidence": "MEDIUM"                              
+      253 +        }                                                     
+      254 +      },                                                      
+      255 +      "central_estimate_m": 330,                              
+      256 +      "estimation_method": "Average of Methods 2-4; Method 1 e
+          +xcluded as primary due to growth asset depreciation inclusion.
+          + Methods 2-4 cluster at $275-312M. Central estimate at $330M p
+          +rovides conservative buffer.",                                
+      257 +      "confidence_range_pct": 25,                             
+      258 +      "capex_clarity": "LOW",                                 
+      259 +      "mcf_m": 866,                                           
+      260 +      "mcf_yield_nominal_pct": 5.5,                           
+      261 +      "mcf_yield_real_pct": 2.7,                              
+      262 +      "inflation_rate_used_pct": 2.8                          
+      263      }
+      264    ],
+      265    "actuals": [
+
+⏺ Now update the index files.
+
+⏺ Write(reports/research/_index.md)
+  ⎿  Added 2 lines, removed 1 line
+       4  
+       5  | Ticker | Company | Last Research | Last Stress Test | MCF Yie
+          ld | Status |
+       6  |--------|---------|---------------|------------------|--------
+          ---|--------|
+       7 -| HII | Huntington Ingalls Industries | 2026-01-21 | - | 3.5% @
+         - $415 (Target: 8% @ $180) | Watchlist - PASS |                 
+       7 +| HII | Huntington Ingalls Industries | 2026-02-09 | - | 2.7% r
+         +eal @ $398 (Target: 8% @ $180-220) | Watchlist - PASS |        
+       8  | VST | Vistra Corp | 2026-01-21 | - | 5.9% | Watchlist |
+       9  
+      10  ## Chronological
+      11  
+      12  | Date | Ticker | Type | Key Metric | Link |
+      13  |------|--------|------|------------|------|
+      14 +| 2026-02-09 | HII | mcf-research | MCF Yield 2.7% real (FAIL -
+         + need $180-220 for 8%) | [HII/2026-02-09-research.md](HII/2026-
+         +02-09-research.md) |                                           
+      15  | 2026-01-21 | HII | mcf-analysis | MCF Yield 3.5% (FAIL - need
+           $180 for 8%) | [HII/mcf-analysis.md](HII/mcf-analysis.md) |
+      16  | 2026-01-21 | VST | research | MCF Yield 5.9% | [VST/2026-01-2
+          1-research.md](VST/2026-01-21-research.md) |
+
+⏺ Write(reports/_master-index.md)
+  ⎿  Added 3 lines, removed 2 lines
+      1  # Research & Reports Index
+      2  
+      3 -*Last updated: 2026-01-21*                                      
+      3 +*Last updated: 2026-02-09*                                      
+      4  
+      5  ## Quick Stats
+      6 -- Research reports: 2                                           
+      6 +- Research reports: 3                                           
+      7  - Screens saved: 0
+      8  - Last health check: -
+      9  - Last macro assessment: -
+     ...
+      12  
+      13  | Date | Type | Subject | Key Finding | Link |
+      14  |------|------|---------|-------------|------|
+      15 +| 2026-02-09 | research | HII | MCF Yield 2.7% real @ $398 - PA
+         +SS (Target: $180-220 for 8%) | [Link](research/HII/2026-02-09-r
+         +esearch.md) |                                                  
+      16  | 2026-01-21 | research | HII | MCF Yield 3.5% @ $415 - PASS (T
+          arget: $180 for 8%) | [Link](research/HII/mcf-analysis.md) |
+      17  | 2026-01-21 | explore | HII | 2/7 Compounder Score - Framework
+           mismatch | [Link](research-exploratory/HII/2026-01-21-explore.
+          md) |
+      18  | 2026-01-21 | research | VST | MCF Yield 5.9% - WATCHLIST | [L
+          ink](research/VST/2026-01-21-research.md) |
+
+⏺ All files updated. Here's the summary:
+
+  ---
+  HII Research Summary — PASS
+
+  MCF Yield: 2.7% real (5.5% nominal) | P/MCF: 18.1x | CapEx Clarity: LOW
+
+  Does not meet Polaris entry criteria. Real MCF yield is 70% below the 8%
+  minimum threshold.
+
+  Key Numbers (FY2025 Actuals)
+  ┌──────────────────────────┬─────────┐
+  │          Metric          │  Value  │
+  ├──────────────────────────┼─────────┤
+  │ Price                    │ $397.77 │
+  ├──────────────────────────┼─────────┤
+  │ Market Cap               │ $15.6B  │
+  ├──────────────────────────┼─────────┤
+  │ Operating CF             │ $1,196M │
+  ├──────────────────────────┼─────────┤
+  │ Maintenance CapEx (est.) │ $330M   │
+  ├──────────────────────────┼─────────┤
+  │ MCF                      │ $866M   │
+  ├──────────────────────────┼─────────┤
+  │ MCF Yield (Real)         │ 2.7%    │
+  ├──────────────────────────┼─────────┤
+  │ P/MCF                    │ 18.1x   │
+  ├──────────────────────────┼─────────┤
+  │ Net Debt/MCF             │ 2.7x    │
+  ├──────────────────────────┼─────────┤
+  │ FCF (reported)           │ $800M   │
+  └──────────────────────────┴─────────┘
+  What Changed vs. Jan 21 Analysis
+
+  - OCF massively beat expectations: $1,196M vs. $900M assumed prior
+  - MCF revised up: $866M vs. $565M (driven by OCF recovery)
+  - CapEx clarity downgraded to LOW: FY2026 guided CapEx of $500-600M is
+  explicitly for growth (capacity expansion, new facilities)
+  - Still nowhere near entry: 2.7% real yield vs. 8% target
+
+  CapEx Triangulation
+
+  Four methods ranged from $250M to $536M — too wide for HIGH confidence.
+  Central estimate $330M. Management provides zero maintenance/growth breakdown
+  and is in active capacity expansion mode.
+
+  Entry Price
+
+  - $180-220 for 8% real MCF yield
+  - Current price is 50%+ above entry threshold
+  - Revisit in 2028-2029 when CapEx may normalize post-expansion
+
+  Files Updated
+
+  - watchlist/HII.md — refreshed with FY2025 actuals
+  - reports/research/HII/2026-02-09-research.md — full memo archived
+  - reports/research/_index.md and reports/_master-index.md — indexes updated
+  - data/mcf_accuracy.json — four-method estimates recorded for tracking
+
+✻ Baked for 7m 57s

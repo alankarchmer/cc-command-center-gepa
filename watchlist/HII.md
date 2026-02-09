@@ -1,10 +1,10 @@
 # Huntington Ingalls Industries (HII) - Watchlist
 
-**Status:** WATCHLIST (Do Not Enter Above $240)
+**Status:** WATCHLIST (Do Not Enter Above $220)
 **Framework:** Polaris MCF
-**Analysis Date:** January 21, 2026
-**Current Price:** $415
-**Market Cap:** $16.3B
+**Analysis Date:** February 9, 2026
+**Current Price:** $397.77
+**Market Cap:** $15.6B
 
 ---
 
@@ -12,163 +12,196 @@
 
 | Metric | Value | Polaris Target | Status |
 |--------|-------|----------------|--------|
-| **MCF Yield** | 3.47% | 8-10% | ❌ FAIL |
-| **P/MCF** | 28.8x | <12.5x | ❌ FAIL |
-| **CapEx Clarity** | MEDIUM | HIGH | ⚠️ Acceptable |
-| **Net Debt/MCF** | 1.6x | <3x | ✅ PASS |
-| **Moat** | 10/10 | Strong | ✅ PASS |
+| **MCF Yield (Real)** | 2.7% | 8-10% | FAIL |
+| **MCF Yield (Nominal)** | 5.5% | 10.8%+ | FAIL |
+| **P/MCF** | 18.1x | <12.5x | FAIL |
+| **CapEx Clarity** | LOW | HIGH | FAIL |
+| **Net Debt/MCF** | 2.7x | <3x | PASS |
+| **Moat** | 10/10 | Strong | PASS |
 
 ---
 
-## MCF Calculation (Normalized 2025)
+## Position Summary
+
+- **Ticker:** HII (NYSE)
+- **Sector:** Industrials / Aerospace & Defense
+- **Country:** US
+- **MCF Yield (Real):** 2.7%
+- **P/MCF:** 18.1x
+- **Recommendation:** PASS - Does not meet Polaris entry criteria at current price
+
+---
+
+## MCF Calculation (FY2025 Actuals)
 
 ```
-Operating Cash Flow:     $900M   (2025 guidance-based)
-Less: Maintenance CapEx: $335M   (Polaris estimate, MEDIUM confidence)
-─────────────────────────────
-Maintenance Cash Flow:   $565M
-÷ Market Cap:            $16.3B
-─────────────────────────────
-MCF Yield:               3.47%  ❌ (Target: 8-10%)
+Revenue:                 $12,484M
+Operating Cash Flow:     $1,196M   (FY2025 actual)
+Less: SBC Adjustment:    $0        (SBC < 3% of OCF threshold)
+Less: One-Time Items:    $0        (none material)
+─────────────────────────────────
+Adjusted Operating CF:   $1,196M
+Less: Maintenance CapEx: $330M     (Central estimate, LOW confidence)
+─────────────────────────────────
+Maintenance Cash Flow:   $866M
+÷ Market Cap:            $15,632M
+─────────────────────────────────
+MCF Yield (Nominal):     5.5%
+Less: US Inflation:      2.8%
+─────────────────────────────────
+MCF Yield (Real):        2.7%  FAIL (Target: 8-10%)
+P/MCF:                   18.1x  FAIL (Target: <12.5x)
 ```
 
-**MCF Quality: MEDIUM**
-- Maintenance CapEx estimated from depreciation, historical trough, and peer comparison
-- HII doesn't disclose maintenance vs. growth split
-- $1B modernization program includes catch-up maintenance (understates historical needs)
+**MCF Quality: LOW**
+- Maintenance CapEx estimated at $330M but confidence is LOW
+- Four methods diverge significantly ($250M-$536M range)
+- Company in active capacity expansion cycle — growth/maintenance split impossible to cleanly determine
+- Management provides zero breakdown between maintenance and growth CapEx
+
+---
+
+## MCF Breakdown (Four-Method CapEx Triangulation)
+
+| Method | Estimate | Confidence | Notes |
+|--------|----------|------------|-------|
+| 1. Depreciation Proxy (Adjusted) | $536M | Medium | ~17.5yr asset age, 1.63x replacement factor |
+| 2. Management Commentary | $250-300M | Medium | No explicit breakdown; pre-expansion baseline |
+| 3. Industry Benchmarking | $312M | Low | No mature non-growing peers (all expanding) |
+| 4. Historical Trough | $309M | Medium-High | FY2023 baseline inflation-adjusted |
+
+**Range:** $250M - $536M
+**Central Estimate:** $330M (avg of Methods 2-4; Method 1 includes growth asset depreciation)
+**CapEx Clarity:** LOW (methods diverge >50%)
+
+---
+
+## Deferred Maintenance Check
+
+| # | Check | Result | Status |
+|---|-------|--------|--------|
+| 1 | CapEx/Depreciation <0.8 for 2+ years | 1.22x (FY2025) | PASS |
+| 2 | Net PPE/Gross PPE declining | Data not available | N/A |
+| 3 | Margin expansion without revenue growth | Revenue +8.2%, margins +70bp | PASS |
+| 4 | Management language: "defer"/"delay" | Language is "invest"/"expand" | PASS |
+| 5 | CapEx/Revenue >20% below peers | 3.2% vs peers ~3.5-4% | PASS |
+| 6 | Asset turnover declining | FY25 3.13x vs FY24 2.95x (improving) | PASS |
+
+**Traffic Light: PASS (0 flags)** — No deferred maintenance. Company is SPENDING, not deferring.
+
+---
+
+## Valuation
+
+| Metric | HII Actual | Polaris Minimum | Polaris Preferred |
+|--------|-----------|----------------|-------------------|
+| MCF Yield (Real) | 2.7% | 8% | 10%+ |
+| P/MCF | 18.1x | <12.5x | <10x |
+| Net Debt / MCF | 2.7x | <3x | <2x |
+| CapEx Clarity | LOW | HIGH | HIGH |
+
+**Sensitivity: Even with lowest maintenance CapEx estimate ($250M):**
+- MCF = $946M, Nominal Yield = 6.1%, Real Yield = 3.3% — **Still FAILS**
 
 ---
 
 ## Investment Thesis (When Price Is Right)
 
-### The Good (Quality Score: 8/10)
+### Bull Case (Quality Score: 9/10)
 - **Monopoly in aircraft carriers:** 100% market share, sole-source for nuclear carriers
-- **Duopoly in submarines:** 50% share with General Dynamics, legislatively protected
+- **Duopoly in submarines:** 50% share with GD Electric Boat, legislatively protected
 - **Extreme moat:** Nuclear certification takes 15-20 years, $5B+ facilities, impossible to replicate
-- **Multi-decade backlog:** $48.7B (4+ years of revenue), Gerald R. Ford class = $130B+ program over 50 years
-- **Predictable MCF:** Physical assets with identifiable maintenance needs (dry docks, cranes, facilities)
+- **Record backlog:** $57B (4.6x revenue) with unprecedented Congressional support
+- **Operational inflection:** 14% throughput improvement, 6,600 hires, outsourcing doubled
+- **FCF recovery confirmed:** FY2025 FCF $800M (vs. $40M in FY2024) — proves cash generation power
 
-### The Bad (Growth Score: 2/10)
-- **Zero real growth:** 3% revenue growth = inflation only
-- **TAM capped by Congress:** Defense budget is political, not market-driven
-- **Margins capped:** Government contracts limit to 5-7% operating margin
-- **Low ROIIC:** 5.8% return on growth capex (barely above inflation)
-- **Working capital intensive:** Must finance ship construction before Navy payment
+### Bear Case (At Current Price)
+- **MCF yield = 2.7% real** at $397.77 — need 8-10%
+- **Elevated CapEx:** $500-600M guided for FY2026 (4-5% of sales), explicitly growth-driven
+- **CapEx trap risk:** Years of $500M+ CapEx without clear ROIC evidence
+- **Newport News margins still depressed:** Pre-COVID legacy contracts drag profitability
+- **Low CapEx clarity:** Cannot confidently separate maintenance from growth
 
-### The Ugly (At Current Price)
-- **MCF yield = 3.47%** at $415 (need 8-10%)
-- **Trading at 17x P/E, 29x P/MCF** (should be 10-12x P/E, 12x P/MCF)
-- **Market pricing as compounder, should be priced as value stock**
+---
+
+## Key Financial Data (FY2025 Actuals)
+
+| Metric | FY2025 | FY2024 | YoY Change |
+|--------|--------|--------|------------|
+| Revenue | $12,484M | $11,535M | +8.2% |
+| Operating Income | $608M | $535M | +13.6% |
+| Operating Margin | 4.87% | 4.64% | +23bp |
+| Net Income | $605M | $550M | +10.0% |
+| Operating CF | $1,196M | $393M | +204% |
+| CapEx | $402M | $367M | +9.5% |
+| Free Cash Flow | $800M | $40M | +1900% |
+| D&A | $329M | $326M | +0.9% |
+| EPS | $15.39 | $13.96 | +10.2% |
+| Dividends | $213M | - | - |
+| Share Repurchases | $0 | - | - |
+
+**Balance Sheet (FY2025):** Cash $774M | Total Debt $3,146M | Net Debt $2,372M | Equity $5,073M
+
+**2026 Guidance:** Revenue $12.7-13.1B | Shipbuilding Margin 5.5-6.5% | FCF $500-600M | CapEx $500-600M
 
 ---
 
 ## Entry Strategy
 
-### Price Targets
+### Price Targets (Updated with FY2025 MCF of $866M)
 
-| Entry Price | MCF Yield | Position Size | Rationale |
-|-------------|-----------|---------------|-----------|
-| **$150** | 9.6% | 5% (full) | Distressed valuation, high margin of safety |
-| **$180** | 8.0% | 4% (core) | Meets Polaris minimum threshold |
-| **$240** | 6.0% | 2-3% (starter) | Below target but acceptable if high conviction |
-| **$280+** | <5% | PASS | No margin of safety |
+| Entry Price | MCF Yield (Real) | Position Size | Rationale |
+|-------------|-------------------|---------------|-----------|
+| **$150** | 10.8% | 5% (full) | Distressed, exceptional yield |
+| **$180** | 8.0% | 4% (core) | Meets Polaris minimum |
+| **$220** | 5.5% | 2% (starter) | Below target, high conviction only |
+| **$300+** | <3.5% | PASS | No margin of safety |
 
-**Current Price ($415): PASS** - 57% overvalued relative to MCF framework
+**Current Price ($397.77): PASS** — 50%+ overvalued relative to MCF framework
 
 ### Entry Triggers
+- [ ] Price drops to $220 -> Initiate 2% starter (requires sustained MCF >$800M)
+- [ ] Price drops to $180 -> Build to 4% core position
+- [ ] Price drops below $150 -> Build to 5% max position
 
-**Automatic Buy Triggers:**
-- [ ] Price drops to $240 → Initiate 2% starter position (requires Q1 2025 FCF confirmation >$100M)
-- [ ] Price drops to $180 → Build to 4% position
-- [ ] Price drops below $150 → Build to 5% max position
-
-**Fundamental Triggers:**
-- [ ] 2025 full-year FCF > $600M (proves bull case) → Lower entry price to $200
-- [ ] 2025 FCF < $450M (bear case) → Remove from watchlist entirely
-
----
-
-## Bull / Base / Bear Cases
-
-### Bull Case (25% probability): $650M MCF
-**Entry at $240 → Expected return: 9-10% real annually**
-
-**Assumptions:**
-- 2025 FCF delivers $550M+ (recovery proven)
-- Operating margins reach 6%+ by 2027
-- Mission Technologies grows 10%+ annually
-- China naval competition sustains defense budget growth
-
-**Price target:** $260 in 3 years (8% MCF yield on $650M = $8.1B market cap)
-
-### Base Case (50% probability): $565M MCF
-**Entry at $180 → Expected return: 9-10% real annually**
-
-**Assumptions:**
-- OCF stabilizes at $900M (5.5% operating margin)
-- Working capital normalizes (no repeat of 2024 disaster)
-- Navy budget grows at inflation + 1%
-- Duopoly structure remains intact
-
-**Price target:** $180 (fair value, return from cash flow not appreciation)
-
-### Bear Case (25% probability): $250M MCF
-**Entry at $180 → Downside to $100-120 (-33% to -45%)**
-
-**Triggers:**
-- 2025 FCF < $450M (working capital issues persist)
-- Operating margins compress to 4% (government margin pressure)
-- Navy budget cuts or contract losses
-- Mission Technologies margin compression
-
-**Price target:** $100-120 (8-10% MCF yield on $250M MCF)
-
----
-
-## Key Risks
-
-### Risk 1: Maintenance CapEx Understated
-- **Current estimate:** $335M
-- **Risk:** True maintenance is $400M+ (HII deferred maintenance for years)
-- **Impact:** If true maintenance = $400M, MCF = $500M → Need $180 entry becomes $160
-
-### Risk 2: 2024 FCF Wasn't Trough
-- **2024 actual:** $40M FCF (0.35% margin)
-- **Risk:** Working capital issues are structural, not cyclical
-- **Impact:** If normalized OCF is $700M (not $900M), MCF = $365M → Need $120 entry
-
-### Risk 3: Government Margin Compression
-- **Risk:** Cost-plus contracts under political pressure, Navy pushes fixed-price
-- **Impact:** If operating margin drops to 4.5%, MCF = $365M → Major downside
-
-### Risk 4: Growth CapEx is Actually Maintenance
-- **Risk:** $1B Ingalls modernization is catch-up maintenance, not expansion
-- **Impact:** Maintenance CapEx could be $400M+, reducing MCF to $500M
+### Fundamental Triggers
+- [ ] CapEx normalizes to <$350M (capacity expansion complete) -> Revisit MCF estimate
+- [ ] Margins expand to 7%+ sustained -> Revisit OCF estimate upward
+- [ ] Management provides explicit maintenance/growth CapEx split -> Improve CapEx clarity
 
 ---
 
 ## Monitoring Checklist (Quarterly)
 
-### Hard Triggers (Require Action)
-- [ ] **MCF < $450M for 2 consecutive quarters** → Halve position or exit
-- [ ] **MCF Yield < 6% on price appreciation** → Trim to 3%
-- [ ] **Operating margin < 4% for 2 consecutive quarters** → Exit position
-- [ ] **CapEx > $450M/year sustained** → Reassess maintenance estimate upward
-
-### Soft Triggers (Review Required)
-- [ ] **FCF volatility >40% Q/Q** → Investigate working capital issues
-- [ ] **Book-to-bill < 1.0x for 3 quarters** → Reassess growth assumptions
-- [ ] **Mission Tech margin < 6%** → Reassess consolidated margin
-- [ ] **Navy budget flat or declining** → Reduce position to 2%
+### Hard Triggers
+- [ ] **CapEx > $500M sustained for 3+ years** -> Reassess maintenance estimate upward
+- [ ] **Operating margin < 4.5% for 2 quarters** -> Remove from watchlist
+- [ ] **FCF < $400M sustained** -> Bear case materializing
 
 ### Key Metrics to Track
-| Metric | 2024 Actual | 2025 Target | Red Flag |
-|--------|-------------|-------------|----------|
-| Operating Cash Flow | $393M | $900M+ | < $700M |
-| Free Cash Flow | $40M | $550M+ | < $450M |
-| Operating Margin | 4.6% | 5.5-6.5% | < 4.5% |
-| Backlog | $48.7B | Growing | Declining 3Q |
-| Mission Tech Margin | 7.5% | 7-8% | < 6% |
+| Metric | FY2025 Actual | FY2026 Target | Red Flag |
+|--------|---------------|---------------|----------|
+| Operating Cash Flow | $1,196M | $1,000M+ | < $800M |
+| Free Cash Flow | $800M | $500-600M | < $400M |
+| CapEx | $402M (3.2%) | $500-600M (4-5%) | > $600M |
+| Operating Margin | 5.9% | 5.5-6.5% | < 4.5% |
+| Backlog | $57B | Growing | Declining 3Q |
+| D&A | $329M | ~$340M | - |
+
+---
+
+## Thesis Keywords (Drift Detection)
+- Maintenance CapEx
+- Growth CapEx
+- Shipbuilding margins
+- Newport News profitability
+- Columbia-class contract
+- Virginia-class throughput
+- Operating leverage
+- Cost-plus pricing
+- Backlog conversion
+- CapEx normalization
+- Submarine production rate
 
 ---
 
@@ -176,81 +209,30 @@ MCF Yield:               3.47%  ❌ (Target: 8-10%)
 
 | Catalyst | Date | Impact | Watch For |
 |----------|------|--------|-----------|
-| Q1 2025 Earnings | April 2025 | First FCF recovery proof | FCF >$100M |
-| Full-Year 2025 Results | Feb 2026 | Validates $550M FCF guidance | FCF $550M+ |
-| FY2027 Defense Budget | Feb 2026 | Signals sustained naval spending | 355-ship Navy commitment |
-| Price Decline to $240 | Unknown | Creates starter entry | Market selloff |
-| Price Decline to $180 | Unknown | Creates core entry | Defense sector rotation |
+| Q1 2026 Earnings | May 2026 | CapEx ramp confirmation | CapEx/Revenue % |
+| Virginia Block 6 Award | H1 2026 | Contract terms/pricing | Fixed vs cost-plus |
+| Columbia Build 2 Award | H1 2026 | Margin profile | Incentive fee structure |
+| FY2026 Full Results | Feb 2027 | FCF vs $500-600M guide | Validate CapEx guidance |
+| Price Decline to $220 | Unknown | Starter entry opportunity | Market selloff |
+| CapEx Normalization | 2028-2029 | MCF reassessment | CapEx drops to <$350M |
 
 ---
 
-## Expected Returns (Base Case)
+## Comparison to Prior Analysis
 
-**Entry at $180 (8% MCF yield):**
-- MCF Yield: 8.0% ($565M annual cash flow)
-- Real Growth: 0-1% (inflation-matched)
-- Dividend: 1.3%
-- **Total Real Return: 9-10% annually**
+**Jan 21, 2026 Analysis (at $415):** MCF Yield 3.47%, P/MCF 28.8x, CapEx Clarity MEDIUM, Target $180
+**Feb 9, 2026 Update (at $397.77):** MCF Yield 2.7% (real), P/MCF 18.1x, CapEx Clarity LOW, Target $180-220
 
-**This is EXACTLY the Polaris target:** High single-digit real returns from current cash generation, not price appreciation.
+**Key changes with FY2025 actuals:**
+- OCF massively better than expected: $1,196M vs $900M assumed prior
+- MCF higher: $866M vs $565M prior estimate (OCF recovery was the driver)
+- BUT CapEx clarity downgraded to LOW: $500-600M FY2026 guided CapEx is explicitly growth
+- Entry price raised to $220 from $240 (higher MCF but lower confidence)
+- Market cap declined slightly ($15.6B vs $16.3B)
 
----
-
-## Why Not Buy at $415?
-
-**Current valuation:**
-- MCF Yield: 3.47% (need 8-10%)
-- P/MCF: 28.8x (need <12.5x)
-- **Overvalued by 57-65% relative to MCF framework**
-
-**Market is pricing HII as:**
-- Growth compounder (17x P/E typical for 10%+ growers)
-- Quality premium (paying for the moat without adequate cash flow yield)
-
-**Polaris framework says:**
-- Moat is great, but we don't pay for moats - we pay for cash flows
-- 3% growth doesn't justify 17x P/E - that's a 3.5% earnings yield on a zero-growth business
-- Need 8-10% MCF yield to compensate for government dependence risk
-
-**Simple math:**
-- $565M MCF ÷ $415 price ÷ 39.2M shares = 3.47% yield ❌
-- $565M MCF ÷ 8% target yield = $7.06B market cap = **$180/share** ✅
+**Conclusion:** Better fundamentals, but price still far above entry threshold. MAINTAIN WATCHLIST.
 
 ---
 
-## Next Steps
-
-1. **Monitor Q1 2025 earnings (April)** - First test of FCF recovery
-2. **Set price alerts:**
-   - $280: Begin detailed review
-   - $240: Prepare entry analysis
-   - $180: Execute entry
-3. **Track defense budget:** FY2027 Navy budget (Feb 2026) signals sustained demand
-4. **Quarterly devil's advocate:** Is MCF estimate still valid? Any signs of bear case?
-
----
-
-## Comparison to Exploratory Research
-
-HII was previously analyzed (Jan 21, 2026) using the **Asymmetric Compounder framework**. That analysis correctly concluded: "HII is the wrong company for that framework. It's a value play masquerading as a compounder."
-
-**This MCF analysis refines that conclusion:**
-- Compounder framework said: "Wait for $280-320 for value play"
-- MCF framework says: "Wait for $180-240 for 8-10% MCF yield"
-
-**The MCF lens is more precise** because it focuses on steady-state cash generation, which is exactly what HII is: a mature, high-quality cash flow annuity with zero real growth.
-
----
-
-**Full Analysis:** `/reports/research/HII/mcf-analysis.md`
-
-**Status:** WATCHLIST - Do not enter above $240. Target entry $180 for 8% MCF yield.
-
-**Conviction (at right price):** Medium-High (great business, predictable cash flows, but government-dependent)
-
-**Position Size (at entry):** 3-4% at $180, 2-3% at $240, 5% below $150
-
----
-
-*Last Updated: January 21, 2026*
-*Next Review: April 2025 (Q1 earnings)*
+*Last Updated: February 9, 2026*
+*Next Review: May 2026 (Q1 earnings)*

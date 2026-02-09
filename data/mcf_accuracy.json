@@ -1,6 +1,6 @@
 {
   "_description": "MCF estimation accuracy tracking. Records method estimates at entry and actuals when disclosed, enabling measurement of estimation error by method, sector, and region.",
-  "_last_updated": "2026-01-17",
+  "_last_updated": "2026-02-09",
   "_schema_version": "1.0",
   "estimates": [
     {
@@ -217,6 +217,49 @@
       "mcf_yield_nominal_pct": 8.2,
       "mcf_yield_real_pct": 7.8,
       "inflation_rate_used_pct": 2.2
+    },
+    {
+      "ticker": "HII",
+      "recorded_date": "2026-02-09",
+      "quarter": "Q4-2025",
+      "sector": "Industrials",
+      "country": "US",
+      "market_cap_b": 15.6,
+      "methods": {
+        "depreciation_proxy": {
+          "estimate_m": 536,
+          "raw_depreciation_m": 329,
+          "replacement_cost_adjusted": true,
+          "replacement_cost_factor": 1.63,
+          "confidence": "MEDIUM"
+        },
+        "management_commentary": {
+          "estimate_m": 275,
+          "source": "Q4 2025 Earnings Call - no explicit breakdown; pre-expansion baseline estimated",
+          "source_date": "2026-02-05",
+          "confidence": "MEDIUM"
+        },
+        "industry_benchmark": {
+          "estimate_m": 312,
+          "peers_used": ["GD", "BAH", "NOC"],
+          "peer_median_capex_depreciation": 0.95,
+          "confidence": "LOW"
+        },
+        "historical_trough": {
+          "estimate_m": 309,
+          "trough_period": "2022-2023",
+          "inflation_adjusted": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      "central_estimate_m": 330,
+      "estimation_method": "Average of Methods 2-4; Method 1 excluded as primary due to growth asset depreciation inclusion. Methods 2-4 cluster at $275-312M. Central estimate at $330M provides conservative buffer.",
+      "confidence_range_pct": 25,
+      "capex_clarity": "LOW",
+      "mcf_m": 866,
+      "mcf_yield_nominal_pct": 5.5,
+      "mcf_yield_real_pct": 2.7,
+      "inflation_rate_used_pct": 2.8
     }
   ],
   "actuals": [
