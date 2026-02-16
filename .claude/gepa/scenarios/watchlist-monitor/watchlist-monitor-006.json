@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-006",
+  "description": "watchlist-monitor scenario 6: watchlist-trigger",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "7011.T",
+        "thesis": "watchlist-trigger watchlist candidate",
+        "target_mcf_yield": 9.0
+      },
+      {
+        "ticker": "HSBC",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 8.5
+      }
+    ],
+    "new_signals": [
+      "7011.T earnings update",
+      "6301.T regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "promote to research",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "watchlist-trigger",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

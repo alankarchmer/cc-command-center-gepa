@@ -1,0 +1,24 @@
+{
+  "id": "equity-researcher-001",
+  "description": "equity-researcher scenario 1: capital-intensive-industrial",
+  "input": {
+    "ticker": "BTI",
+    "prompt": "capital-intensive-industrial analysis case 1",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Executive Summary",
+      "MCF Analysis",
+      "Risk Assessment"
+    ],
+    "mcf_yield_threshold": 8.0,
+    "capex_clarity_minimum": "Medium"
+  },
+  "scenario_class": "capital-intensive-industrial",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

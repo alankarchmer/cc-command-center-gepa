@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-002",
+  "description": "morning-briefing scenario 2: earnings-cluster",
+  "input": {
+    "as_of_date": "2026-02-03",
+    "overnight_events": [
+      "MO reported earnings surprise +1",
+      "Macro signal cluster earnings-cluster"
+    ],
+    "portfolio_focus": [
+      "MO",
+      "NESN.SW"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "earnings-cluster",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

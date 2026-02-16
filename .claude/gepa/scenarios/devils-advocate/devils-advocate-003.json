@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-003",
+  "description": "devils-advocate scenario 3: regulatory-risk",
+  "input": {
+    "thesis": "JNJ trades at 11.0% MCF yield with High CapEx clarity.",
+    "position_data": {
+      "ticker": "JNJ",
+      "mcf_yield": 11.2,
+      "capex_clarity": "High",
+      "position_size_pct": 4.4
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": false,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "regulatory-risk",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

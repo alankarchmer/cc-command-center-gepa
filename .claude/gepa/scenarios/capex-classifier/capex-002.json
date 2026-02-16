@@ -1,0 +1,23 @@
+{
+  "id": "capex-002",
+  "description": "Capital-intensive heavy industrial with stable replacement cycles",
+  "input": {
+    "company": "6301.T",
+    "financial_data": {
+      "total_capex": 620000,
+      "depreciation": 410000,
+      "intangible_pct": 0.08,
+      "disclosed_maintenance": null
+    },
+    "context": "Mature industrial fleet maintenance with moderate growth projects"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [360000, 430000],
+    "expected_method_preference": "depreciation_proxy with peer cross-check",
+    "capex_clarity": "High",
+    "known_pitfall": "Underestimating maintenance need in cyclical trough years"
+  },
+  "scenario_class": "capital-intensive-industrial",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

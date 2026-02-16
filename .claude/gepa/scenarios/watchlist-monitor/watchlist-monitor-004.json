@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-004",
+  "description": "watchlist-monitor scenario 4: valuation-move",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "NESN.SW",
+        "thesis": "valuation-move watchlist candidate",
+        "target_mcf_yield": 8.0
+      },
+      {
+        "ticker": "7011.T",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 8.9
+      }
+    ],
+    "new_signals": [
+      "NESN.SW earnings update",
+      "7203.T regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "promote to research",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "valuation-move",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

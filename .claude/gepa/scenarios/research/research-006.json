@@ -1,0 +1,21 @@
+{
+  "id": "research-006",
+  "description": "research scenario 6: mid-transition",
+  "input": {
+    "command": "/research",
+    "ticker": "7011.T",
+    "thesis": "mid-transition thesis stress case 6"
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Executive Summary",
+      "MCF Analysis",
+      "Risk Assessment"
+    ],
+    "mcf_yield_threshold": 8.0,
+    "capex_clarity_minimum": "Medium"
+  },
+  "scenario_class": "mid-transition",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

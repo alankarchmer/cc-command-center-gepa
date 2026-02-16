@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-010",
+  "description": "watchlist-monitor scenario 10: news-driven-update",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "HII",
+        "thesis": "news-driven-update watchlist candidate",
+        "target_mcf_yield": 9.0
+      },
+      {
+        "ticker": "BASF.DE",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 8.9
+      }
+    ],
+    "new_signals": [
+      "HII earnings update",
+      "MSFT regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "promote to research",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "news-driven-update",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

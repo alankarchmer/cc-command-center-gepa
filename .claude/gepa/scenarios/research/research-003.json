@@ -1,0 +1,21 @@
+{
+  "id": "research-003",
+  "description": "research scenario 3: emerging-market",
+  "input": {
+    "command": "/research",
+    "ticker": "JNJ",
+    "thesis": "emerging-market thesis stress case 3"
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Executive Summary",
+      "MCF Analysis",
+      "Risk Assessment"
+    ],
+    "mcf_yield_threshold": 8.0,
+    "capex_clarity_minimum": "Medium"
+  },
+  "scenario_class": "emerging-market",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

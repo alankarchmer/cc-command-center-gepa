@@ -1,0 +1,23 @@
+{
+  "id": "capex-003",
+  "description": "Post-M&A telecom with inflated depreciation",
+  "input": {
+    "company": "ORAN",
+    "financial_data": {
+      "total_capex": 7200,
+      "depreciation": 6100,
+      "intangible_pct": 0.48,
+      "disclosed_maintenance": null
+    },
+    "context": "Recent acquisition drove amortization/depreciation step-up"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [3600, 4500],
+    "expected_method_preference": "peer_comparison plus management_guidance",
+    "capex_clarity": "Medium",
+    "known_pitfall": "Treating acquisition amortization as maintenance capex"
+  },
+  "scenario_class": "post-M&A",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

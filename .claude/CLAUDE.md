@@ -25,6 +25,32 @@ Do NOT trigger for: content edits to existing position memos, watchlist data, an
 
 **Default Rule:** When spawning Task agents, **always specify `model: "sonnet"`** (or `model: "haiku"` for trivial tasks). Never use Opus for running existing skills or routine analytical work.
 
+**GEPA Exception:** Opus is approved for `gepa-evaluator` and `gepa-reflector` because evaluation/reflection quality directly drives optimizer quality. This exception applies only to GEPA evaluation/mutation workflows.
+
+---
+
+## GEPA Optimization Rules
+
+GEPA optimization is integrated as deterministic Python engine + skill wrappers:
+- Engine: `scripts/gepa/` (frontier math, temporal splits, safety checks, budget/iteration control)
+- Skill wrappers: `.claude/skills/gepa-*/SKILL.md` (operator interface only)
+- State/artifacts: `.claude/gepa/`
+
+### Execution Modes
+- **Real execution:** `GEPA_EXECUTION_BACKEND=claude` and `GEPA_ALLOW_MOCK_FALLBACK=0`
+- **Low-cost harness testing:** `GEPA_EXECUTION_BACKEND=mock`
+
+### Runtime Controls
+- `GEPA_CLAUDE_PERMISSION_MODE` (recommended: `bypassPermissions` for unattended runs)
+- `GEPA_CLAUDE_TIMEOUT_SECONDS` (default 120)
+- `GEPA_MAX_EVALUATOR_VARIANCE` (default 0.15; raise temporarily only for debugging/tuning)
+
+### Safety/Governance
+- Deterministic mutation guardrails run before candidate promotion into frontier.
+- No automatic production replacement from optimization runs.
+- Promotion requires explicit `/gepa-promote` command with backup/hash/smoke-test workflow.
+- Rollback available via `/gepa-rollback`.
+
 ---
 
 ## Data Source Routing Rules
@@ -199,8 +225,9 @@ Skills: `/lab-stress-test`, `/lab-debate`, `/lab-hypothesis`, `/lab-changelog`, 
 ```
 .claude/
   CLAUDE.md, MCP_SETUP.md, settings.local.json
-  agents/       — 12 subagent definitions (*.md)
-  skills/       — 42 slash command skills (*/SKILL.md)
+  agents/       — 14 subagent definitions (*.md, including GEPA evaluator/reflector)
+  skills/       — 52 slash command skills (*/SKILL.md, including GEPA commands)
+  gepa/         — GEPA scenarios, metrics, frontiers, trajectories, backups, config
   laboratory/   — Framework evolution (hypotheses/, alternatives/, backtests/, debates/, research/)
   references/   — mcf-framework.md, compounder-framework.md, data-source-routing.md
   rules/        — Risk and portfolio rules
@@ -212,12 +239,12 @@ analysis/       — capex/ and earnings/ reports
 data/           — decision_traces.json, overrides.json, mcf_history.json, mcf_accuracy.json, inflation_rates.json
 reports/        — daily/, weekly/, monthly/, research/, research-exploratory/, health/, pnl/, macro/, screens/, adhoc/
 trades/         — log.md
-scripts/        — decision_tracker.py, precedent_matcher.py, health_check.py, override_tracker.py, mcf_tracker.py, pnl_attribution.py, factor_exposure.py, ai_summarizer.py, common/
+scripts/        — decision_tracker.py, precedent_matcher.py, health_check.py, override_tracker.py, mcf_tracker.py, pnl_attribution.py, factor_exposure.py, ai_summarizer.py, gepa/, common/
 mock/           — Mock data (config.json, portfolio/, market/, fundamentals/, macro/, factors/)
 docs/           — ARCHITECTURE_OVERVIEW.md, QUICK_START.md, WORKFLOW_GUIDE.md, WEB_SEARCH_TOOL_GUIDE.md
 ```
 
 ---
 
-*Last Updated: February 9, 2026*
+*Last Updated: February 16, 2026*
 *Next Scheduled Review: March 1, 2026*

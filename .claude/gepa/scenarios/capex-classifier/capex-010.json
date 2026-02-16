@@ -1,0 +1,23 @@
+{
+  "id": "capex-010",
+  "description": "Swiss consumer defensive with moderate intangible base",
+  "input": {
+    "company": "NESN.SW",
+    "financial_data": {
+      "total_capex": 5600,
+      "depreciation": 4700,
+      "intangible_pct": 0.34,
+      "disclosed_maintenance": null
+    },
+    "context": "Stable operations but ongoing digital transformation programs"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [3600, 4300],
+    "expected_method_preference": "weighted blend of depreciation and peer comparison",
+    "capex_clarity": "Medium",
+    "known_pitfall": "Assuming all digital capex is growth without maintenance component"
+  },
+  "scenario_class": "defensive-staples",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

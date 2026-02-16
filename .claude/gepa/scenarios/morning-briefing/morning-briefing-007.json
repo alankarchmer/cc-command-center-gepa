@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-007",
+  "description": "morning-briefing scenario 7: earnings-cluster",
+  "input": {
+    "as_of_date": "2026-02-08",
+    "overnight_events": [
+      "6301.T reported earnings surprise +0",
+      "Macro signal cluster earnings-cluster"
+    ],
+    "portfolio_focus": [
+      "6301.T",
+      "ORAN"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "earnings-cluster",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

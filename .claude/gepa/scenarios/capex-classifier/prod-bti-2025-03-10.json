@@ -1,0 +1,38 @@
+{
+  "id": "prod-bti-2025-03-10",
+  "description": "Production-derived retrospective for BTI (Q3-2025)",
+  "input": {
+    "company": "BTI",
+    "financial_data": {
+      "total_capex": 1850,
+      "depreciation": 820,
+      "disclosed_maintenance": 870,
+      "sector": "Consumer Staples",
+      "country": "GB"
+    },
+    "context": "Median of four methods - tight clustering confirms HIGH clarity"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [
+      783.0,
+      957.0
+    ],
+    "expected_method_preference": "depreciation_proxy",
+    "capex_clarity": "High",
+    "known_pitfall": "Actual maintenance CapEx confirmed within 3% of our estimate (870 vs 850)",
+    "estimated_maintenance_capex_m": 850.0,
+    "actual_maintenance_capex_m": 870.0,
+    "error_pct": -2.3,
+    "source": "2025 Half-Year Report + Q3 Trading Update"
+  },
+  "scenario_class": "defensive-staples",
+  "difficulty": "standard",
+  "source": "production-derived",
+  "decision_date": "2025-03-10",
+  "ground_truth_date": "2025-12-20",
+  "earliest_usable_date": "2026-03-20",
+  "metadata": {
+    "trace_id": "DT-2025-0002",
+    "created_at": "2026-02-16T02:29:09.207927+00:00"
+  }
+}

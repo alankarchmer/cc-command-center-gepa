@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-002",
+  "description": "devils-advocate scenario 2: weak-thesis-critical",
+  "input": {
+    "thesis": "MO trades at 10.0% MCF yield with Medium CapEx clarity.",
+    "position_data": {
+      "ticker": "MO",
+      "mcf_yield": 10.2,
+      "capex_clarity": "Medium",
+      "position_size_pct": 3.6
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": false,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "weak-thesis-critical",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

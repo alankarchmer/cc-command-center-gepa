@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-007",
+  "description": "devils-advocate scenario 7: weak-thesis-critical",
+  "input": {
+    "thesis": "6301.T trades at 9.0% MCF yield with High CapEx clarity.",
+    "position_data": {
+      "ticker": "6301.T",
+      "mcf_yield": 9.2,
+      "capex_clarity": "High",
+      "position_size_pct": 4.4
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": false,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "weak-thesis-critical",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "screener-005",
+  "description": "screener scenario 5: conglomerate",
+  "input": {
+    "ticker": "7203.T",
+    "prompt": "conglomerate analysis case 5",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "known_good_candidates": [
+        "7203.T",
+        "HSBC"
+      ],
+      "known_false_positives_to_avoid": [
+        "acquisition-distorted depreciation"
+      ],
+      "capex_clarity_should_be": "High or Medium for majority"
+    },
+    "result_count_range": [
+      3,
+      15
+    ]
+  },
+  "scenario_class": "conglomerate",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

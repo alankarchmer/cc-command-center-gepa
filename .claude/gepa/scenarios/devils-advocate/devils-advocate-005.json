@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-005",
+  "description": "devils-advocate scenario 5: capex-ambiguity",
+  "input": {
+    "thesis": "7203.T trades at 13.0% MCF yield with High CapEx clarity.",
+    "position_data": {
+      "ticker": "7203.T",
+      "mcf_yield": 13.2,
+      "capex_clarity": "High",
+      "position_size_pct": 2.8
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": false,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "capex-ambiguity",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

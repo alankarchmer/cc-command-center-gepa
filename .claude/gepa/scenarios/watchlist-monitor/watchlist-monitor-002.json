@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-002",
+  "description": "watchlist-monitor scenario 2: risk-escalation",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "MO",
+        "thesis": "risk-escalation watchlist candidate",
+        "target_mcf_yield": 9.0
+      },
+      {
+        "ticker": "NESN.SW",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 9.3
+      }
+    ],
+    "new_signals": [
+      "MO earnings update",
+      "JNJ regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "promote to research",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "risk-escalation",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

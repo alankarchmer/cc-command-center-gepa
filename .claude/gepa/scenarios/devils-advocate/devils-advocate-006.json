@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-006",
+  "description": "devils-advocate scenario 6: strong-thesis-stress-test",
+  "input": {
+    "thesis": "7011.T trades at 8.0% MCF yield with Medium CapEx clarity.",
+    "position_data": {
+      "ticker": "7011.T",
+      "mcf_yield": 8.2,
+      "capex_clarity": "Medium",
+      "position_size_pct": 3.6
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": true,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "strong-thesis-stress-test",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-008",
+  "description": "morning-briefing scenario 8: risk-escalation",
+  "input": {
+    "as_of_date": "2026-02-09",
+    "overnight_events": [
+      "HSBC reported earnings surprise +1",
+      "Macro signal cluster risk-escalation"
+    ],
+    "portfolio_focus": [
+      "HSBC",
+      "HII"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "risk-escalation",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

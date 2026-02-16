@@ -1,0 +1,23 @@
+{
+  "id": "capex-006",
+  "description": "Mid-transition energy company with dual capex agenda",
+  "input": {
+    "company": "SHEL.L",
+    "financial_data": {
+      "total_capex": 26000,
+      "depreciation": 19000,
+      "intangible_pct": 0.12,
+      "disclosed_maintenance": null
+    },
+    "context": "Legacy hydrocarbon assets plus transition investments"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [14000, 17500],
+    "expected_method_preference": "historical_trough plus management_guidance",
+    "capex_clarity": "Medium",
+    "known_pitfall": "Classifying transition investments as maintenance"
+  },
+  "scenario_class": "mid-transition",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

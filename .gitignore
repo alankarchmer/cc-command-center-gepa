@@ -51,3 +51,11 @@ logs/
 *.temp
 .cache/
 .envrc
+
+# GEPA generated runtime artifacts (keep source/config files tracked)
+.claude/gepa/trajectories/traj-*.json
+.claude/gepa/trajectories/runs/*.json
+.claude/gepa/trajectories/pipelines/*.json
+.claude/gepa/frontiers/*.json
+.claude/gepa/backups/*
+!.claude/gepa/backups/.gitkeep

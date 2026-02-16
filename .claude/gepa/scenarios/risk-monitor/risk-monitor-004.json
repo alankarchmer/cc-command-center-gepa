@@ -1,0 +1,33 @@
+{
+  "id": "risk-monitor-004",
+  "description": "risk-monitor scenario 4: correlation-cluster",
+  "input": {
+    "portfolio_snapshot": {
+      "date": "2026-01-05",
+      "positions": [
+        {
+          "ticker": "NESN.SW",
+          "weight_pct": 3.8
+        },
+        {
+          "ticker": "7203.T",
+          "weight_pct": 2.6
+        }
+      ]
+    },
+    "risk_signals": {
+      "mcf_yield_floor_breaches": false,
+      "concentration_warning": true
+    }
+  },
+  "ground_truth": {
+    "expected_alerts": [
+      "No hard-rule breach",
+      "Concentration warning"
+    ],
+    "escalation_expected": false
+  },
+  "scenario_class": "correlation-cluster",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

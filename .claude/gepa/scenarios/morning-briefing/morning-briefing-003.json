@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-003",
+  "description": "morning-briefing scenario 3: risk-escalation",
+  "input": {
+    "as_of_date": "2026-02-04",
+    "overnight_events": [
+      "JNJ reported earnings surprise -1",
+      "Macro signal cluster risk-escalation"
+    ],
+    "portfolio_focus": [
+      "JNJ",
+      "7203.T"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "risk-escalation",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

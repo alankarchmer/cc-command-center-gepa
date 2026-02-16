@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-001",
+  "description": "morning-briefing scenario 1: macro-shift",
+  "input": {
+    "as_of_date": "2026-02-02",
+    "overnight_events": [
+      "BTI reported earnings surprise +0",
+      "Macro signal cluster macro-shift"
+    ],
+    "portfolio_focus": [
+      "BTI",
+      "JNJ"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "macro-shift",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

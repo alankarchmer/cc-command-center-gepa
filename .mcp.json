@@ -19,6 +19,11 @@
       "type": "http",
       "url": "https://task-mcp.parallel.ai/mcp",
       "description": "Deep research reports and batch data enrichment"
+    },
+    "excalidraw": {
+      "type": "http",
+      "url": "https://excalidraw-mcp-app.vercel.app/mcp",
+      "description": "Excalidraw diagramming and whiteboard tool"
     }
   }
 }

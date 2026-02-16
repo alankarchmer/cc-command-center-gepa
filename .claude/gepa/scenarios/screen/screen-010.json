@@ -1,0 +1,24 @@
+{
+  "id": "screen-010",
+  "description": "European healthcare majors with mixed intangible intensity",
+  "input": {
+    "command": "/screen",
+    "criteria": "European healthcare large caps with MCF yield >8% and ROIC >12%"
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "should_surface_companies_with": [
+        "explicit intangible-heavy method selection",
+        "capex clarity calibrated to disclosure quality"
+      ],
+      "known_good_candidates": ["NESN.SW", "JNJ"],
+      "known_false_positives_to_avoid": [
+        "depreciation-proxy-first on high-intangible profiles"
+      ]
+    },
+    "result_count_range": [2, 12]
+  },
+  "scenario_class": "asset-light-tech",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

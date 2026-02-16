@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-003",
+  "description": "watchlist-monitor scenario 3: thesis-drift",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "JNJ",
+        "thesis": "thesis-drift watchlist candidate",
+        "target_mcf_yield": 9.5
+      },
+      {
+        "ticker": "7203.T",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 8.5
+      }
+    ],
+    "new_signals": [
+      "JNJ earnings update",
+      "NESN.SW regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "keep on watchlist",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "thesis-drift",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

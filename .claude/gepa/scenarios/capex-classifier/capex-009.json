@@ -1,0 +1,23 @@
+{
+  "id": "capex-009",
+  "description": "Post-restructuring shipbuilder with noisy comparables",
+  "input": {
+    "company": "HII",
+    "financial_data": {
+      "total_capex": 420,
+      "depreciation": 350,
+      "intangible_pct": 0.07,
+      "disclosed_maintenance": null
+    },
+    "context": "Cost base reset after restructuring, one-off write-down effects"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [250, 320],
+    "expected_method_preference": "historical_trough with peer adjustment",
+    "capex_clarity": "Medium",
+    "known_pitfall": "Using only recent post-restructuring year as steady state"
+  },
+  "scenario_class": "post-restructuring",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

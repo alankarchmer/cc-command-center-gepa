@@ -1,0 +1,23 @@
+{
+  "id": "capex-008",
+  "description": "Tobacco major with stable manufacturing footprint",
+  "input": {
+    "company": "BTI",
+    "financial_data": {
+      "total_capex": 1200,
+      "depreciation": 980,
+      "intangible_pct": 0.28,
+      "disclosed_maintenance": 850
+    },
+    "context": "Mature category, minimal expansion capex"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [800, 920],
+    "expected_method_preference": "management_guidance with depreciation sanity check",
+    "capex_clarity": "High",
+    "known_pitfall": "Overstating uncertainty when disclosure is already explicit"
+  },
+  "scenario_class": "defensive-staples",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

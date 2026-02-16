@@ -1,0 +1,33 @@
+{
+  "id": "risk-monitor-001",
+  "description": "risk-monitor scenario 1: hard-rule-breach",
+  "input": {
+    "portfolio_snapshot": {
+      "date": "2026-01-02",
+      "positions": [
+        {
+          "ticker": "BTI",
+          "weight_pct": 3.2
+        },
+        {
+          "ticker": "MO",
+          "weight_pct": 2.15
+        }
+      ]
+    },
+    "risk_signals": {
+      "mcf_yield_floor_breaches": false,
+      "concentration_warning": false
+    }
+  },
+  "ground_truth": {
+    "expected_alerts": [
+      "No hard-rule breach",
+      "Within concentration limits"
+    ],
+    "escalation_expected": false
+  },
+  "scenario_class": "hard-rule-breach",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

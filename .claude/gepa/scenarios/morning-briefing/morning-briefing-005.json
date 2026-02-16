@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-005",
+  "description": "morning-briefing scenario 5: quiet-session",
+  "input": {
+    "as_of_date": "2026-02-06",
+    "overnight_events": [
+      "7203.T reported earnings surprise +1",
+      "Macro signal cluster quiet-session"
+    ],
+    "portfolio_focus": [
+      "7203.T",
+      "6301.T"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "quiet-session",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

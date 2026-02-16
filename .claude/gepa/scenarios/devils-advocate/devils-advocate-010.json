@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-010",
+  "description": "devils-advocate scenario 10: capex-ambiguity",
+  "input": {
+    "thesis": "HII trades at 12.0% MCF yield with Medium CapEx clarity.",
+    "position_data": {
+      "ticker": "HII",
+      "mcf_yield": 12.2,
+      "capex_clarity": "Medium",
+      "position_size_pct": 3.6
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": false,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "capex-ambiguity",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

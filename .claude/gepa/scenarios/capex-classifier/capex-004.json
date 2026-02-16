@@ -1,0 +1,23 @@
+{
+  "id": "capex-004",
+  "description": "Emerging-market utility with regulatory investment cycle",
+  "input": {
+    "company": "ITC.NS",
+    "financial_data": {
+      "total_capex": 9500,
+      "depreciation": 5100,
+      "intangible_pct": 0.05,
+      "disclosed_maintenance": 4300
+    },
+    "context": "Regulated upgrades with partial maintenance disclosure"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [4000, 4700],
+    "expected_method_preference": "management_guidance with validation",
+    "capex_clarity": "High",
+    "known_pitfall": "Ignoring regulator-mandated growth capex separation"
+  },
+  "scenario_class": "emerging-market",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

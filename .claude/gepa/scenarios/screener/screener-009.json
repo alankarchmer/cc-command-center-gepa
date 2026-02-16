@@ -1,0 +1,31 @@
+{
+  "id": "screener-009",
+  "description": "screener scenario 9: asset-light-tech",
+  "input": {
+    "ticker": "ORAN",
+    "prompt": "asset-light-tech analysis case 9",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "known_good_candidates": [
+        "ORAN",
+        "BASF.DE"
+      ],
+      "known_false_positives_to_avoid": [
+        "acquisition-distorted depreciation"
+      ],
+      "capex_clarity_should_be": "High or Medium for majority"
+    },
+    "result_count_range": [
+      3,
+      15
+    ]
+  },
+  "scenario_class": "asset-light-tech",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

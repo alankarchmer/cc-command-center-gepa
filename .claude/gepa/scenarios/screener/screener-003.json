@@ -1,0 +1,31 @@
+{
+  "id": "screener-003",
+  "description": "screener scenario 3: emerging-market",
+  "input": {
+    "ticker": "JNJ",
+    "prompt": "emerging-market analysis case 3",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "known_good_candidates": [
+        "JNJ",
+        "7011.T"
+      ],
+      "known_false_positives_to_avoid": [
+        "acquisition-distorted depreciation"
+      ],
+      "capex_clarity_should_be": "High or Medium for majority"
+    },
+    "result_count_range": [
+      3,
+      15
+    ]
+  },
+  "scenario_class": "emerging-market",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

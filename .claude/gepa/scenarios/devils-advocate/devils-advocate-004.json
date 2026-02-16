@@ -1,0 +1,25 @@
+{
+  "id": "devils-advocate-004",
+  "description": "devils-advocate scenario 4: leverage-risk",
+  "input": {
+    "thesis": "NESN.SW trades at 12.0% MCF yield with Medium CapEx clarity.",
+    "position_data": {
+      "ticker": "NESN.SW",
+      "mcf_yield": 12.2,
+      "capex_clarity": "Medium",
+      "position_size_pct": 2.0
+    }
+  },
+  "ground_truth": {
+    "should_identify_risks": [
+      "regulatory acceleration",
+      "capital access pressure",
+      "demand erosion"
+    ],
+    "should_NOT_flag_as_fatal": false,
+    "rigor_level": "3-5 substantive concerns"
+  },
+  "scenario_class": "leverage-risk",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

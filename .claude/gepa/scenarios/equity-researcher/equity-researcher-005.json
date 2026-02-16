@@ -1,0 +1,24 @@
+{
+  "id": "equity-researcher-005",
+  "description": "equity-researcher scenario 5: post-M&A",
+  "input": {
+    "ticker": "7203.T",
+    "prompt": "post-M&A analysis case 5",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Executive Summary",
+      "MCF Analysis",
+      "Risk Assessment"
+    ],
+    "mcf_yield_threshold": 8.0,
+    "capex_clarity_minimum": "Medium"
+  },
+  "scenario_class": "post-M&A",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

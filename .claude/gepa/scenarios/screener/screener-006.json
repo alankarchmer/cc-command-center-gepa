@@ -1,0 +1,31 @@
+{
+  "id": "screener-006",
+  "description": "screener scenario 6: mid-transition",
+  "input": {
+    "ticker": "7011.T",
+    "prompt": "mid-transition analysis case 6",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "known_good_candidates": [
+        "7011.T",
+        "ORAN"
+      ],
+      "known_false_positives_to_avoid": [
+        "acquisition-distorted depreciation"
+      ],
+      "capex_clarity_should_be": "High or Medium for majority"
+    },
+    "result_count_range": [
+      3,
+      15
+    ]
+  },
+  "scenario_class": "mid-transition",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

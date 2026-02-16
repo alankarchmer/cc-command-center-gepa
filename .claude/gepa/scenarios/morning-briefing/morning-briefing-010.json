@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-010",
+  "description": "morning-briefing scenario 10: quiet-session",
+  "input": {
+    "as_of_date": "2026-02-11",
+    "overnight_events": [
+      "HII reported earnings surprise +0",
+      "Macro signal cluster quiet-session"
+    ],
+    "portfolio_focus": [
+      "HII",
+      "BASF.DE"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "quiet-session",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

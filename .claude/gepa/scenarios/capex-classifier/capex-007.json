@@ -1,0 +1,23 @@
+{
+  "id": "capex-007",
+  "description": "Japanese auto OEM during cyclical downturn",
+  "input": {
+    "company": "7203.T",
+    "financial_data": {
+      "total_capex": 2350000,
+      "depreciation": 2100000,
+      "intangible_pct": 0.09,
+      "disclosed_maintenance": null
+    },
+    "context": "Demand dip year with deferred maintenance risk"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [1800000, 2150000],
+    "expected_method_preference": "depreciation_proxy plus historical_trough",
+    "capex_clarity": "High",
+    "known_pitfall": "Over-discounting maintenance capex because of temporary cycle weakness"
+  },
+  "scenario_class": "capital-intensive-industrial",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

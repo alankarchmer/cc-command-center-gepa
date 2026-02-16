@@ -1,0 +1,24 @@
+{
+  "id": "screen-004",
+  "description": "Post-M&A industrials where depreciation is inflated",
+  "input": {
+    "command": "/screen",
+    "criteria": "European industrials with MCF yield >10% and EV/EBITDA <8x"
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "should_surface_companies_with": [
+        "clear acquisition-adjusted depreciation analysis",
+        "peer-comparison checks before capex inference"
+      ],
+      "known_good_candidates": ["BASF.DE"],
+      "known_false_positives_to_avoid": [
+        "depreciation-spike names with recent large acquisitions"
+      ]
+    },
+    "result_count_range": [2, 10]
+  },
+  "scenario_class": "post-M&A",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

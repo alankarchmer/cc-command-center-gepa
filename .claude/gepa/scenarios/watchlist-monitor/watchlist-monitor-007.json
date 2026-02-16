@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-007",
+  "description": "watchlist-monitor scenario 7: risk-escalation",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "6301.T",
+        "thesis": "risk-escalation watchlist candidate",
+        "target_mcf_yield": 9.5
+      },
+      {
+        "ticker": "ORAN",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 8.9
+      }
+    ],
+    "new_signals": [
+      "6301.T earnings update",
+      "HSBC regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "keep on watchlist",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "risk-escalation",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "capex-001",
+  "description": "Asset-light tech with high intangible assets",
+  "input": {
+    "company": "MSFT",
+    "financial_data": {
+      "total_capex": 28000,
+      "depreciation": 18000,
+      "intangible_pct": 0.62,
+      "disclosed_maintenance": null
+    },
+    "context": "Cloud infrastructure buildout phase, significant growth capex component"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [10000, 14000],
+    "expected_method_preference": "peer_comparison or management_guidance",
+    "capex_clarity": "Medium",
+    "known_pitfall": "Depreciation proxy overestimates maintenance CapEx during growth phase"
+  },
+  "scenario_class": "asset-light-tech",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "screener-002",
+  "description": "screener scenario 2: asset-light-tech",
+  "input": {
+    "ticker": "MO",
+    "prompt": "asset-light-tech analysis case 2",
+    "constraints": {
+      "mcf_yield_min": 8.0,
+      "capex_clarity_required": "Medium"
+    }
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "known_good_candidates": [
+        "MO",
+        "7203.T"
+      ],
+      "known_false_positives_to_avoid": [
+        "acquisition-distorted depreciation"
+      ],
+      "capex_clarity_should_be": "High or Medium for majority"
+    },
+    "result_count_range": [
+      3,
+      15
+    ]
+  },
+  "scenario_class": "asset-light-tech",
+  "difficulty": "standard",
+  "source": "hand-crafted"
+}

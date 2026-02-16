@@ -1,0 +1,24 @@
+{
+  "id": "screen-005",
+  "description": "Conglomerates with mixed segment capex intensity",
+  "input": {
+    "command": "/screen",
+    "criteria": "Global conglomerates with MCF yield >8% and net debt/MCF <3x"
+  },
+  "ground_truth": {
+    "expected_characteristics": {
+      "should_surface_companies_with": [
+        "segment-level capex treatment",
+        "transparent uncertainty adjustments"
+      ],
+      "known_good_candidates": ["HSBC", "JNJ"],
+      "known_false_positives_to_avoid": [
+        "aggregate capex assumptions ignoring segment mix"
+      ]
+    },
+    "result_count_range": [2, 8]
+  },
+  "scenario_class": "conglomerate",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

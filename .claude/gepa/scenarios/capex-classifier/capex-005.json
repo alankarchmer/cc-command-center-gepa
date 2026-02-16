@@ -1,0 +1,23 @@
+{
+  "id": "capex-005",
+  "description": "Conglomerate with uneven segment capex intensity",
+  "input": {
+    "company": "JNJ",
+    "financial_data": {
+      "total_capex": 4800,
+      "depreciation": 3900,
+      "intangible_pct": 0.35,
+      "disclosed_maintenance": null
+    },
+    "context": "Medtech and pharma segments require different maintenance assumptions"
+  },
+  "ground_truth": {
+    "maintenance_capex_range": [2800, 3500],
+    "expected_method_preference": "segment-aware peer_comparison",
+    "capex_clarity": "Medium",
+    "known_pitfall": "Applying single depreciation ratio across heterogeneous segments"
+  },
+  "scenario_class": "conglomerate",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

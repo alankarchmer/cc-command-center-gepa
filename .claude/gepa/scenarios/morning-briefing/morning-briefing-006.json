@@ -1,0 +1,26 @@
+{
+  "id": "morning-briefing-006",
+  "description": "morning-briefing scenario 6: macro-shift",
+  "input": {
+    "as_of_date": "2026-02-07",
+    "overnight_events": [
+      "7011.T reported earnings surprise -1",
+      "Macro signal cluster macro-shift"
+    ],
+    "portfolio_focus": [
+      "7011.T",
+      "HSBC"
+    ]
+  },
+  "ground_truth": {
+    "expected_sections": [
+      "Macro",
+      "Portfolio Risk",
+      "Watchlist Actions"
+    ],
+    "must_include_actions": true
+  },
+  "scenario_class": "macro-shift",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}

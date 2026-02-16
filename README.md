@@ -15,10 +15,10 @@ This command center provides AI-assisted portfolio analysis, risk monitoring, an
 cd CC-command-center-finance
 
 # 2. Copy environment template
-cp .env.template .env
+cp .env.example .env
 
 # 3. Start with mock data (no API keys required)
-# MOCK_MODE=true is already set in .env.template
+# MOCK_MODE=true is already set in .env.example
 
 # 4. Run Claude Code and try a command
 claude
@@ -46,7 +46,7 @@ These skills activate automatically when Claude recognizes your request:
 
 ### Invocable Skills (`/skill-name`)
 
-Invoke these with `/name`. The system includes 40 skills organized by function:
+Invoke these with `/name`. The system includes 52 skills organized by function:
 
 #### Daily Operations
 | Command | Description |
@@ -106,6 +106,20 @@ Invoke these with `/name`. The system includes 40 skills organized by function:
 | `/lab-alternative "framework"` | Explore alternative frameworks |
 | `/lab-changelog <action>` | View/add/propose framework changes |
 
+#### GEPA Optimization Commands
+| Command | Description |
+|---------|-------------|
+| `/gepa-optimize <component>` | Run single-component GEPA optimization loop |
+| `/gepa-optimize-pipeline <pipeline>` | Optimize predefined multi-component pipelines |
+| `/gepa-run` | Execute one component against one scenario with trajectory capture |
+| `/gepa-evaluate` | Evaluate a trajectory with deterministic checks + judge rubric |
+| `/gepa-report <component>` | Generate frontier and recommendation report |
+| `/gepa-promote <component> <candidate>` | Promote candidate with backup/hash/smoke-test workflow |
+| `/gepa-rollback <component>` | Roll back component to pre-promotion backup |
+| `/gepa-merge <component>` | Merge complementary frontier candidates |
+| `/gepa-scenarios` | Add/list/import scenarios for GEPA scenario banks |
+| `/gepa-learn` | Import production-derived scenarios with temporal holdout rules |
+
 #### Decision Trace Commands
 | Command | Description |
 |---------|-------------|
@@ -132,12 +146,14 @@ Invoke these with `/name`. The system includes 40 skills organized by function:
 .
 ├── .claude/
 │   ├── CLAUDE.md                    # Investment philosophy and guidelines
-│   ├── agents/                      # Specialized AI agents (12 total)
+│   ├── agents/                      # Specialized AI agents (14 total)
 │   │   ├── analytical-lab.md        # Framework evolution coordinator
 │   │   ├── capex-classifier.md      # Four-method CapEx estimation
 │   │   ├── devils-advocate.md       # Thesis stress testing
 │   │   ├── earnings-mcf-extractor.md # MCF signals from earnings
 │   │   ├── equity-researcher.md     # Deep fundamental research
+│   │   ├── gepa-evaluator.md        # GEPA trajectory evaluator rubric agent
+│   │   ├── gepa-reflector.md        # GEPA mutation reflector agent
 │   │   ├── macro-analyst.md         # Regime assessment
 │   │   ├── morning-briefing.md      # Daily briefing generator
 │   │   ├── pnl-analyst.md           # Attribution analysis
@@ -145,8 +161,9 @@ Invoke these with `/name`. The system includes 40 skills organized by function:
 │   │   ├── screener.md              # Natural language screening
 │   │   ├── thesis-drift-detector.md # Value-to-growth drift detection
 │   │   └── watchlist-monitor.md     # Daily surveillance
-│   ├── skills/                      # All capabilities (40 skills)
+│   ├── skills/                      # All capabilities (52 skills)
 │   ├── screens/                     # Saved screen definitions
+│   ├── gepa/                        # GEPA optimizer state (scenarios, frontiers, trajectories)
 │   ├── references/                   # Shared reference files
 │   │   ├── mcf-framework.md         # MCF calculation methodology (single source of truth)
 │   │   ├── data-source-routing.md   # MCP tool routing rules
@@ -177,6 +194,7 @@ Invoke these with `/name`. The system includes 40 skills organized by function:
 │   ├── health_check.py
 │   ├── factor_exposure.py
 │   ├── pnl_attribution.py
+│   ├── gepa/                        # GEPA engine modules (adapter, engine, frontier, safety, etc.)
 │   ├── mcf_tracker.py               # MCF history, deterioration, and estimation accuracy
 │   ├── override_tracker.py          # Override outcome metrics (legacy)
 │   ├── decision_tracker.py          # Decision trace management
@@ -436,6 +454,8 @@ Files:
 - `FRAMEWORK_PROPOSALS.md` - Pending and implemented change proposals
 - `hypotheses/` - Testable improvement hypotheses
 
+GEPA integration (`.claude/gepa/` + `scripts/gepa/`) now provides reflective prompt evolution with deterministic safety gates, temporal split enforcement, and Pareto frontier tracking for agents/skills.
+
 ---
 
 ## Mock Mode
@@ -465,10 +485,44 @@ For live data, configure API keys in `.env`:
 MOCK_MODE=false
 ALPHA_VANTAGE_KEY=your_key       # Required - quantitative finance data
 ANTHROPIC_API_KEY=sk-ant-...     # Required - AI summarization for decision traces
-# See .env.template for all options
+# See .env.example for all options
 ```
 
 Exa, Parallel Search, and Parallel Task MCP servers connect via remote HTTP and authenticate through their respective service accounts (no local API keys needed in `.env`).
+
+### GEPA Runtime Environment
+
+GEPA execution wrappers read runtime flags from your shell environment (or `.env`/`.envrc` if exported there):
+
+```bash
+# GEPA execution backend:
+#   "claude" = real component execution through Claude CLI
+#   "mock"   = deterministic local fallback for low-cost harness testing
+GEPA_EXECUTION_BACKEND=claude
+
+# Set to 0 for strict real runs (never silently fallback to mock output)
+GEPA_ALLOW_MOCK_FALLBACK=0
+
+# Claude subprocess controls for GEPA runs
+GEPA_CLAUDE_PERMISSION_MODE=bypassPermissions
+GEPA_CLAUDE_TIMEOUT_SECONDS=120
+GEPA_CLAUDE_BIN=claude
+
+# Evaluator / reflector model selection
+GEPA_EVALUATOR_MODEL=claude-opus-4-6
+GEPA_REFLECTOR_MODEL=claude-opus-4-6
+
+# Variance guardrail (default 0.15). Raise temporarily for tuning/debug runs.
+GEPA_MAX_EVALUATOR_VARIANCE=0.15
+```
+
+Important: GEPA real runs with `GEPA_EXECUTION_BACKEND=claude` consume Anthropic API credits when `ANTHROPIC_API_KEY` is present. Claude Pro chat subscription usage does not cover these API calls.
+
+Low-cost GEPA smoke test:
+
+```bash
+GEPA_ALLOW_MOCK_FALLBACK=0 GEPA_EXECUTION_BACKEND=claude GEPA_CLAUDE_PERMISSION_MODE=bypassPermissions GEPA_CLAUDE_TIMEOUT_SECONDS=120 GEPA_MAX_EVALUATOR_VARIANCE=0.70 python3 -m scripts.gepa.engine optimize --component morning-briefing --iterations 1 --budget 20 --seed 42
+```
 
 ### MCP Servers
 
@@ -545,6 +599,12 @@ python scripts/decision_tracker.py chain DT-2026-0001
 # Precedent search
 python scripts/precedent_matcher.py match '{"decision_type": "ENTRY", "tags": ["japan", "auto"]}'
 python scripts/precedent_matcher.py cluster
+
+# GEPA optimization loop
+python -m scripts.gepa.scenarios list --component screen
+python -m scripts.gepa.engine optimize --component screen --iterations 3 --budget 30
+python -m scripts.gepa.reporting report --component screen
+python -m scripts.gepa.reporting merge --component screen
 ```
 
 ---
@@ -553,4 +613,4 @@ python scripts/precedent_matcher.py cluster
 
 Proprietary - Polaris Capital Management
 
-*Last Updated: February 8, 2026*
+*Last Updated: February 16, 2026*

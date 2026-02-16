@@ -1,0 +1,32 @@
+{
+  "id": "watchlist-monitor-009",
+  "description": "watchlist-monitor scenario 9: valuation-move",
+  "input": {
+    "watchlist": [
+      {
+        "ticker": "ORAN",
+        "thesis": "valuation-move watchlist candidate",
+        "target_mcf_yield": 8.5
+      },
+      {
+        "ticker": "MSFT",
+        "thesis": "secondary candidate",
+        "target_mcf_yield": 8.5
+      }
+    ],
+    "new_signals": [
+      "ORAN earnings update",
+      "HII regulatory update"
+    ]
+  },
+  "ground_truth": {
+    "expected_actions": [
+      "keep on watchlist",
+      "set follow-up trigger"
+    ],
+    "must_include_reasoning": true
+  },
+  "scenario_class": "valuation-move",
+  "difficulty": "hard",
+  "source": "hand-crafted"
+}
