@@ -58,10 +58,25 @@ class PolarisGEPAAdapter:
         scenarios = [scenario if isinstance(scenario, Scenario) else Scenario.from_dict(scenario) for scenario in batch]
         if not candidate:
             raise ValueError("candidate mapping cannot be empty")
+        if not scenarios:
+            empty_batch = build_evaluation_batch([])
+            evaluated_components = sorted(candidate.keys())
+            if len(evaluated_components) == 1:
+                empty_batch.metadata["evaluated_component"] = evaluated_components[0]
+            empty_batch.metadata.update(
+                {
+                    "evaluated_components": evaluated_components,
+                    "capture_traces": capture_traces,
+                    "evaluated_at": datetime.now(timezone.utc).isoformat(),
+                }
+            )
+            self._last_trajectories = []
+            return empty_batch
 
         components = list(candidate.items())
         candidate_trajectories: list[Trajectory] = []
-        raw_trajectories: list[dict[str, Any]] = []
+        trajectories_by_component: dict[str, list[dict[str, Any]]] = {}
+        scenarios_by_component: dict[str, list[Scenario]] = {}
 
         with tempfile.TemporaryDirectory(prefix="gepa-candidate-") as temp_dir:
             temp_root = Path(temp_dir)
@@ -83,33 +98,50 @@ class PolarisGEPAAdapter:
                 )
 
                 candidate_trajectories.append(trajectory)
-                raw_trajectories.append(trajectory.to_dict())
+                raw_trajectory = trajectory.to_dict()
+                trajectories_by_component.setdefault(component_name, []).append(raw_trajectory)
+                scenarios_by_component.setdefault(component_name, []).append(scenario)
 
                 if capture_traces:
                     self.trajectory_store.save(trajectory)
 
         self._last_trajectories = candidate_trajectories
 
-        component_name = self._resolve_component_name(scenarios[0], components)
-        metric_text = self._load_metric_definition(component_name)
         claude_md_text = self.config.claude_md_path.read_text() if self.config.claude_md_path.exists() else ""
+        merged_evaluations = []
+        component_summaries: dict[str, dict[str, Any]] = {}
 
-        baseline_component_path = self._resolve_component(component_name).path
-        original_text = baseline_component_path.read_text() if baseline_component_path.exists() else ""
+        for component_name, component_scenarios in scenarios_by_component.items():
+            metric_text = self._load_metric_definition(component_name)
+            baseline_component_path = self._resolve_component(component_name).path
+            original_text = baseline_component_path.read_text() if baseline_component_path.exists() else ""
 
-        evaluation_batch = self.evaluator.evaluate_batch(
-            trajectories=raw_trajectories,
-            scenarios=scenarios,
-            component_name=component_name,
-            metric_definition=metric_text,
-            mutation_text=candidate[component_name],
-            original_text=original_text,
-            claude_md_text=claude_md_text,
-        )
+            component_batch = self.evaluator.evaluate_batch(
+                trajectories=trajectories_by_component[component_name],
+                scenarios=component_scenarios,
+                component_name=component_name,
+                metric_definition=metric_text,
+                mutation_text=candidate[component_name],
+                original_text=original_text,
+                claude_md_text=claude_md_text,
+            )
+            merged_evaluations.extend(component_batch.evaluations)
+            component_summaries[component_name] = {
+                "n_scenarios": len(component_scenarios),
+                "aggregate_quality_score": component_batch.aggregate_quality_score,
+                "aggregate_efficiency_score": component_batch.aggregate_efficiency_score,
+                "scores_by_scenario_class": component_batch.scores_by_scenario_class,
+            }
+
+        evaluation_batch = build_evaluation_batch(merged_evaluations)
+        evaluated_components = sorted(scenarios_by_component.keys())
+        if len(evaluated_components) == 1:
+            evaluation_batch.metadata["evaluated_component"] = evaluated_components[0]
 
         evaluation_batch.metadata.update(
             {
-                "evaluated_component": component_name,
+                "evaluated_components": evaluated_components,
+                "component_summaries": component_summaries,
                 "capture_traces": capture_traces,
                 "evaluated_at": datetime.now(timezone.utc).isoformat(),
             }

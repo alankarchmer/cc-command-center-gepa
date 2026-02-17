@@ -7,7 +7,15 @@ import pytest
 
 from scripts.gepa.costs import TokenUsage
 from scripts.gepa.scenarios import Scenario
-from scripts.gepa.trajectories import ExecutionResult, TrajectoryRunner
+from scripts.gepa.trajectories import (
+    ComponentSnapshot,
+    ExecutionResult,
+    ExecutionSummary,
+    TraceStep,
+    Trajectory,
+    TrajectoryRunner,
+    TrajectoryStore,
+)
 
 
 def _scenario() -> Scenario:
@@ -138,3 +146,40 @@ def test_run_claude_uses_verbose_with_stream_json(monkeypatch: pytest.MonkeyPatc
     assert "--output-format" in seen_commands[0]
     assert "stream-json" in seen_commands[0]
     assert "--verbose" in seen_commands[0]
+
+
+def test_generate_trajectory_id_is_unique_within_same_second() -> None:
+    runner = TrajectoryRunner()
+    first = runner._generate_trajectory_id("SKILL.md")  # pylint: disable=protected-access
+    second = runner._generate_trajectory_id("SKILL.md")  # pylint: disable=protected-access
+
+    assert first.startswith("traj-")
+    assert second.startswith("traj-")
+    assert first != second
+
+
+def test_trajectory_store_save_refuses_to_overwrite_existing_id(tmp_path: Path) -> None:
+    store = TrajectoryStore(tmp_path)
+    trajectory = Trajectory(
+        trajectory_id="traj-fixed",
+        component_tested=ComponentSnapshot(
+            type="skill",
+            path=".claude/skills/screen/SKILL.md",
+            version_hash="abc123",
+            content_snapshot="component content",
+        ),
+        scenario={"id": "screen-001", "class": "capital-intensive-industrial"},
+        execution_trace=ExecutionSummary(
+            steps=[TraceStep(step=1, action="final_output", output="ok")],
+            total_duration_ms=10,
+            tokens_used={"input": 1, "output": 1},
+            estimated_cost_usd=0.0,
+            errors=[],
+            tool_calls_count=0,
+            subagents_invoked=[],
+        ),
+    )
+
+    store.save(trajectory)
+    with pytest.raises(FileExistsError):
+        store.save(trajectory)

@@ -341,7 +341,10 @@ class GEPAEngine:
             if mutation_passed:
                 candidate_map = {component_name: mutation["content"]}
                 train_eval = self.adapter.evaluate(candidate_map, train_batch, capture_traces=True)
-                val_eval = self.adapter.evaluate(candidate_map, validation_batch, capture_traces=True)
+                if validation_batch:
+                    val_eval = self.adapter.evaluate(candidate_map, validation_batch, capture_traces=True)
+                else:
+                    val_eval = build_evaluation_batch([])
                 evaluations_used += len(train_batch) + len(validation_batch)
                 merged_eval = _merge_batches(train_eval, val_eval)
                 candidate = self._build_frontier_candidate(

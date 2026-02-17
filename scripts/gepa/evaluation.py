@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 import json
 import os
 from pathlib import Path
+import re
 from statistics import mean
 from typing import Any, Iterable, Protocol
 
@@ -481,16 +482,18 @@ def _extract_final_output(trajectory: dict[str, Any]) -> str:
 
 def _extract_dimension_names(metric_definition: str) -> list[str]:
     dimensions: list[str] = []
+    seen: set[str] = set()
+    pattern = re.compile(r"^\s*\d+[\.\)]\s*(.+?)\s*$")
     for line in metric_definition.splitlines():
-        stripped = line.strip()
-        if not stripped:
+        match = pattern.match(line)
+        if match is None:
             continue
-        if stripped[0].isdigit() and ":" in stripped:
-            dimension = stripped.split(":", 1)[0]
-            # Remove leading numbering and parenthesized score ranges.
-            dimension = dimension.split(".", 1)[-1]
-            dimension = dimension.rsplit("(", 1)[0].strip()
-            dimensions.append(dimension)
+        dimension = match.group(1).split(":", 1)[0].strip()
+        dimension = re.sub(r"\s*\([^)]*\)\s*$", "", dimension).strip()
+        if not dimension or dimension in seen:
+            continue
+        seen.add(dimension)
+        dimensions.append(dimension)
     return dimensions
 
 

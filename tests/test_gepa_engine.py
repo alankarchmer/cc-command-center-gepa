@@ -511,3 +511,110 @@ def test_optimize_rejected_mutation_is_not_added_to_frontier(
     assert record.added_to_frontier is False
     assert record.dominated_by == ["rejected_by_guardrails"]
     assert "Rejected by deterministic guardrails" in record.mutation_description
+
+
+def test_optimize_skips_validation_evaluate_when_validation_batch_empty(tmp_path: Path) -> None:
+    workspace = tmp_path
+    scenarios_root = workspace / "scenarios"
+    scenario_bank = ScenarioBank(scenarios_root)
+    train_scenarios = [
+        Scenario(
+            id=f"morning-briefing-{idx:03d}",
+            description="train case",
+            input={"command": "/morning-brief"},
+            ground_truth={},
+            scenario_class="macro-shift",
+            source="hand-crafted",
+        )
+        for idx in range(1, 8)
+    ]
+    for scenario in train_scenarios:
+        scenario_bank.save_scenario("morning-briefing", scenario)
+
+    component_path = workspace / ".claude" / "agents" / "morning-briefing.md"
+    component_path.parent.mkdir(parents=True, exist_ok=True)
+    component_path.write_text("Use Alpha Vantage for quantitative data.")
+    claude_md_path = workspace / ".claude" / "CLAUDE.md"
+    claude_md_path.parent.mkdir(parents=True, exist_ok=True)
+    claude_md_path.write_text("Minimum MCF yield threshold: 8%")
+
+    call_counter = {"sample": 0}
+
+    def _sample_batch(**kwargs):  # type: ignore[no-untyped-def]
+        split = kwargs["split"]
+        call_counter["sample"] += 1
+        if split == "validation":
+            return []
+        if call_counter["sample"] <= 3:
+            batch_size = kwargs["batch_size"]
+            return train_scenarios[:batch_size]
+        return []
+
+    scenario_bank.sample_batch = _sample_batch  # type: ignore[method-assign]
+
+    class _Adapter:
+        def __init__(self) -> None:
+            self.config = SimpleNamespace(
+                workspace_root=workspace,
+                claude_md_path=claude_md_path,
+            )
+            self.evaluate_calls: list[tuple[int, bool]] = []
+
+        @staticmethod
+        def _resolve_component(component_name: str) -> SimpleNamespace:
+            assert component_name == "morning-briefing"
+            return SimpleNamespace(name=component_name, path=component_path, component_type="agent")
+
+        def evaluate(self, candidate: dict[str, str], batch: list[Scenario], capture_traces: bool = False):
+            _ = candidate
+            self.evaluate_calls.append((len(batch), capture_traces))
+            evaluations = [
+                ScenarioEvaluation(
+                    scenario_id=scenario.id,
+                    scenario_class=scenario.scenario_class,
+                    deterministic_checks=[CheckResult(name="ok", passed=True, details="ok")],
+                    dimension_scores=[],
+                    quality_score=0.75,
+                    efficiency_score=0.8,
+                    textual_feedback=[],
+                    total_tokens=1000,
+                    duration_ms=1000,
+                    tool_calls=1,
+                    estimated_cost_usd=0.05,
+                )
+                for scenario in batch
+            ]
+            return build_evaluation_batch(evaluations)
+
+        def make_reflective_dataset(self, candidate, eval_batch, components_to_update):  # type: ignore[no-untyped-def]
+            _ = candidate, eval_batch, components_to_update
+            return {"morning-briefing": []}
+
+    adapter = _Adapter()
+    engine = GEPAEngine(
+        adapter=adapter,  # type: ignore[arg-type]
+        scenario_bank=scenario_bank,
+        temporal_split_manager=TemporalSplitManager(),
+        frontiers_root=workspace / "frontiers",
+        runs_root=workspace / "runs",
+    )
+
+    engine._reflect_and_mutate = lambda **_: {  # type: ignore[method-assign]
+        "mutation_description": "noop",
+        "new_lessons": [],
+        "content": component_path.read_text(),
+    }
+
+    result = engine.optimize(
+        GEPARunConfig(
+            component="morning-briefing",
+            iterations=1,
+            budget=30,
+            seed=5,
+            as_of_date="2026-02-16T00:00:00+00:00",
+        )
+    )
+
+    assert result.iterations_completed == 1
+    assert result.iteration_records[0].validation_scenario_ids == []
+    assert (0, True) not in adapter.evaluate_calls

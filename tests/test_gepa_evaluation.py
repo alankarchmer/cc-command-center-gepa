@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from scripts.gepa.evaluation import EvaluationBatch, ScenarioEvaluation, build_evaluation_batch
+from scripts.gepa.evaluation import EvaluationBatch, ScenarioEvaluation, _extract_dimension_names, build_evaluation_batch
 from scripts.gepa.safety import CheckResult
 
 
@@ -83,3 +83,19 @@ def test_evaluation_batch_to_dict_contains_cost_profile() -> None:
     payload = batch.to_dict()
     assert "cost_profile" in payload
     assert payload["cost_profile"]["mean_cost_usd"] == 0.01
+
+
+def test_extract_dimension_names_supports_colonless_numbered_lines() -> None:
+    metric_definition = """
+LLM-AS-JUDGE DIMENSIONS:
+1. ALERT RELEVANCE (0-1)
+2. SEVERITY CALIBRATION (0-1)
+3. ACTIONABILITY (0-1): Are actions concrete?
+4) FALSE-ALARM CONTROL (0-1)
+"""
+    assert _extract_dimension_names(metric_definition) == [
+        "ALERT RELEVANCE",
+        "SEVERITY CALIBRATION",
+        "ACTIONABILITY",
+        "FALSE-ALARM CONTROL",
+    ]

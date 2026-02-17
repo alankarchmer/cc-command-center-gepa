@@ -17,7 +17,10 @@
     },
     "risk_signals": {
       "mcf_yield_floor_breaches": false,
-      "concentration_warning": true
+      "concentration_warning": true,
+      "correlation_cluster": false,
+      "capex_uncertainty": false,
+      "soft_rule_warning": false
     }
   },
   "ground_truth": {

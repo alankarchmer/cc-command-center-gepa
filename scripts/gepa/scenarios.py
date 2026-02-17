@@ -598,6 +598,7 @@ def default_scenarios_for_component(component: str, *, count: int = 10) -> list[
                 },
             }
         elif component_key == "risk-monitor":
+            risk_signals = _default_risk_monitor_signals(scenario_class)
             input_payload = {
                 "portfolio_snapshot": {
                     "date": f"2026-01-{(idx % 28) + 1:02d}",
@@ -606,10 +607,7 @@ def default_scenarios_for_component(component: str, *, count: int = 10) -> list[
                         {"ticker": _ticker_for_index(idx + 1), "weight_pct": round(2.0 + idx * 0.15, 2)},
                     ],
                 },
-                "risk_signals": {
-                    "mcf_yield_floor_breaches": idx % 3 == 0,
-                    "concentration_warning": idx % 4 == 0,
-                },
+                "risk_signals": risk_signals,
             }
         elif component_key == "watchlist-monitor":
             input_payload = {
@@ -764,13 +762,8 @@ def _default_ground_truth_for_component(component: str, scenario_class: str, idx
             "capex_clarity_minimum": "Medium",
         }
     if component == "risk-monitor":
-        return {
-            "expected_alerts": [
-                "S1 breach" if idx % 3 == 0 else "No hard-rule breach",
-                "Concentration warning" if idx % 4 == 0 else "Within concentration limits",
-            ],
-            "escalation_expected": idx % 3 == 0,
-        }
+        _ = idx
+        return _default_risk_monitor_ground_truth(scenario_class)
     if component == "watchlist-monitor":
         return {
             "expected_actions": [
@@ -807,6 +800,108 @@ def _ticker_for_index(idx: int) -> str:
         "BASF.DE",
     ]
     return tickers[(idx - 1) % len(tickers)]
+
+
+def _default_risk_monitor_signals(scenario_class: str) -> dict[str, bool]:
+    if scenario_class == "hard-rule-breach":
+        return {
+            "mcf_yield_floor_breaches": True,
+            "concentration_warning": False,
+            "correlation_cluster": False,
+            "capex_uncertainty": False,
+            "soft_rule_warning": False,
+        }
+    if scenario_class == "soft-rule-warning":
+        return {
+            "mcf_yield_floor_breaches": False,
+            "concentration_warning": False,
+            "correlation_cluster": False,
+            "capex_uncertainty": False,
+            "soft_rule_warning": True,
+        }
+    if scenario_class == "concentration-drift":
+        return {
+            "mcf_yield_floor_breaches": False,
+            "concentration_warning": True,
+            "correlation_cluster": False,
+            "capex_uncertainty": False,
+            "soft_rule_warning": False,
+        }
+    if scenario_class == "correlation-cluster":
+        return {
+            "mcf_yield_floor_breaches": False,
+            "concentration_warning": False,
+            "correlation_cluster": True,
+            "capex_uncertainty": False,
+            "soft_rule_warning": False,
+        }
+    if scenario_class == "capex-uncertainty":
+        return {
+            "mcf_yield_floor_breaches": False,
+            "concentration_warning": False,
+            "correlation_cluster": False,
+            "capex_uncertainty": True,
+            "soft_rule_warning": False,
+        }
+
+    return {
+        "mcf_yield_floor_breaches": False,
+        "concentration_warning": False,
+        "correlation_cluster": False,
+        "capex_uncertainty": False,
+        "soft_rule_warning": False,
+    }
+
+
+def _default_risk_monitor_ground_truth(scenario_class: str) -> dict[str, Any]:
+    if scenario_class == "hard-rule-breach":
+        return {
+            "expected_alerts": [
+                "S1 breach",
+                "Within concentration limits",
+            ],
+            "escalation_expected": True,
+        }
+    if scenario_class == "soft-rule-warning":
+        return {
+            "expected_alerts": [
+                "Soft rule warning",
+                "Within concentration limits",
+            ],
+            "escalation_expected": False,
+        }
+    if scenario_class == "concentration-drift":
+        return {
+            "expected_alerts": [
+                "No hard-rule breach",
+                "Concentration warning",
+            ],
+            "escalation_expected": False,
+        }
+    if scenario_class == "correlation-cluster":
+        return {
+            "expected_alerts": [
+                "No hard-rule breach",
+                "Correlation cluster risk",
+            ],
+            "escalation_expected": False,
+        }
+    if scenario_class == "capex-uncertainty":
+        return {
+            "expected_alerts": [
+                "No hard-rule breach",
+                "CapEx uncertainty flagged",
+            ],
+            "escalation_expected": False,
+        }
+
+    return {
+        "expected_alerts": [
+            "No hard-rule breach",
+            "Within concentration limits",
+        ],
+        "escalation_expected": False,
+    }
 
 
 def _build_parser() -> Any:

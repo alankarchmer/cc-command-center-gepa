@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 import time
 from typing import Any, Callable
+from uuid import uuid4
 
 from .costs import CostRecord, TokenUsage, estimate_cost_usd
 from .scenarios import Scenario, ScenarioBank
@@ -152,7 +153,11 @@ class TrajectoryStore:
     def save(self, trajectory: Trajectory) -> Path:
         self.root.mkdir(parents=True, exist_ok=True)
         path = self.root / f"{trajectory.trajectory_id}.json"
-        path.write_text(json.dumps(trajectory.to_dict(), indent=2))
+        try:
+            with path.open("x", encoding="utf-8") as handle:
+                handle.write(json.dumps(trajectory.to_dict(), indent=2))
+        except FileExistsError as exc:
+            raise FileExistsError(f"Trajectory already exists: {trajectory.trajectory_id}") from exc
         return path
 
     def load(self, trajectory_id: str) -> Trajectory:
@@ -317,9 +322,10 @@ class TrajectoryRunner:
 
     @staticmethod
     def _generate_trajectory_id(component_hint: str) -> str:
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
         short = component_hint.replace(".md", "").replace("SKILL", "skill").lower()
-        return f"traj-{stamp}-{short}"
+        nonce = uuid4().hex[:8]
+        return f"traj-{stamp}-{short}-{nonce}"
 
     def _run_with_backend(
         self,

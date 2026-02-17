@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.gepa.scenarios import Scenario, TemporalSplitManager
+from scripts.gepa.scenarios import Scenario, TemporalSplitManager, default_scenarios_for_component
 
 
 def test_create_scenario_from_trace_enforces_holdout_window() -> None:
@@ -125,3 +125,41 @@ def test_validate_no_leakage_rejects_future_ground_truth() -> None:
 
     assert manager.validate_no_leakage(batch, candidate_creation_date="2026-01-15")
     assert not manager.validate_no_leakage(batch, candidate_creation_date="2026-01-01")
+
+
+def test_default_risk_monitor_scenarios_align_class_signals_and_ground_truth() -> None:
+    scenarios = default_scenarios_for_component("risk-monitor", count=10)
+
+    expected_signal_by_class = {
+        "hard-rule-breach": "mcf_yield_floor_breaches",
+        "soft-rule-warning": "soft_rule_warning",
+        "concentration-drift": "concentration_warning",
+        "correlation-cluster": "correlation_cluster",
+        "capex-uncertainty": "capex_uncertainty",
+    }
+    expected_alert_by_class = {
+        "hard-rule-breach": "S1 breach",
+        "soft-rule-warning": "Soft rule warning",
+        "concentration-drift": "Concentration warning",
+        "correlation-cluster": "Correlation cluster risk",
+        "capex-uncertainty": "CapEx uncertainty flagged",
+    }
+    escalation_expected_by_class = {
+        "hard-rule-breach": True,
+        "soft-rule-warning": False,
+        "concentration-drift": False,
+        "correlation-cluster": False,
+        "capex-uncertainty": False,
+    }
+
+    for scenario in scenarios:
+        signal_key = expected_signal_by_class[scenario.scenario_class]
+        signals = scenario.input["risk_signals"]
+        assert signals[signal_key] is True
+        for key, value in signals.items():
+            if key != signal_key:
+                assert value is False
+
+        ground_truth = scenario.ground_truth
+        assert expected_alert_by_class[scenario.scenario_class] in ground_truth["expected_alerts"]
+        assert ground_truth["escalation_expected"] is escalation_expected_by_class[scenario.scenario_class]
